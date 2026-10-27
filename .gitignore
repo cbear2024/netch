@@ -22,3 +22,6 @@ obj/
 
 # Logs
 *.log
+
+# Push helper (local only)
+/publish
