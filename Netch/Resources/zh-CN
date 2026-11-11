@@ -1,4 +1,4 @@
-{
+﻿{
   ": ": "：",
   "Information": "信息",
   "Error": "错误",
@@ -237,5 +237,12 @@
   "The {0} port is reserved by system.": "{0} 端口是系统保留端口",
 
   "{0} won't get developers' support, Please do not report any issues or seek help from developers.": "{0} 将不会得到开发者的支持，请不要报告任何问题或寻求开发人员的帮助。",
-  "No Support": "不受支持"
+  "No Support": "不受支持",
+  "Usage": "已用流量",
+  "Expire": "到期时间",
+  "Last update": "上次更新",
+  "Update interval": "自动更新",
+  "Hours, 0 = use provider, -1 = disable": "小时；0 = 跟随订阅，-1 = 禁用",
+  "Update interval must be a whole number of hours, 0 or -1": "自动更新间隔必须是整数小时，或 0 / -1",
+  "Subscription returned no usable server, existing servers kept": "订阅未返回可用节点，已保留原有节点"
 }

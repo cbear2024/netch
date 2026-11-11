@@ -43,6 +43,12 @@
             this.RemarkColumnHeader = new System.Windows.Forms.ColumnHeader();
             this.LinkColumnHeader = new System.Windows.Forms.ColumnHeader();
             this.UserAgentHeader = new System.Windows.Forms.ColumnHeader();
+            this.UsageColumnHeader = new System.Windows.Forms.ColumnHeader();
+            this.ExpireColumnHeader = new System.Windows.Forms.ColumnHeader();
+            this.LastUpdateColumnHeader = new System.Windows.Forms.ColumnHeader();
+            this.UpdateIntervalLabel = new System.Windows.Forms.Label();
+            this.UpdateIntervalTextBox = new System.Windows.Forms.TextBox();
+            this.UpdateIntervalHintLabel = new System.Windows.Forms.Label();
             this.pContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.DeleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.DeleteServersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -61,6 +67,9 @@
             this.AddSubscriptionBox.Controls.Add(this.LinkTextBox);
             this.AddSubscriptionBox.Controls.Add(this.UserAgentLabel);
             this.AddSubscriptionBox.Controls.Add(this.UserAgentTextBox);
+            this.AddSubscriptionBox.Controls.Add(this.UpdateIntervalLabel);
+            this.AddSubscriptionBox.Controls.Add(this.UpdateIntervalTextBox);
+            this.AddSubscriptionBox.Controls.Add(this.UpdateIntervalHintLabel);
             this.AddSubscriptionBox.Controls.Add(this.UnselectButton);
             this.AddSubscriptionBox.Controls.Add(this.AddButton);
             this.AddSubscriptionBox.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -118,12 +127,39 @@
             this.UserAgentTextBox.Size = new System.Drawing.Size(545, 23);
             this.UserAgentTextBox.TabIndex = 6;
             // 
+            // UpdateIntervalLabel
+            // 
+            this.UpdateIntervalLabel.AutoSize = true;
+            this.UpdateIntervalLabel.Location = new System.Drawing.Point(11, 106);
+            this.UpdateIntervalLabel.Name = "UpdateIntervalLabel";
+            this.UpdateIntervalLabel.Size = new System.Drawing.Size(92, 17);
+            this.UpdateIntervalLabel.TabIndex = 7;
+            this.UpdateIntervalLabel.Text = "Update interval";
+            // 
+            // UpdateIntervalTextBox
+            // 
+            this.UpdateIntervalTextBox.Location = new System.Drawing.Point(109, 103);
+            this.UpdateIntervalTextBox.Name = "UpdateIntervalTextBox";
+            this.UpdateIntervalTextBox.Size = new System.Drawing.Size(70, 23);
+            this.UpdateIntervalTextBox.TabIndex = 8;
+            this.UpdateIntervalTextBox.Text = "0";
+            this.UpdateIntervalTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // UpdateIntervalHintLabel
+            // 
+            this.UpdateIntervalHintLabel.AutoSize = true;
+            this.UpdateIntervalHintLabel.Location = new System.Drawing.Point(185, 106);
+            this.UpdateIntervalHintLabel.Name = "UpdateIntervalHintLabel";
+            this.UpdateIntervalHintLabel.Size = new System.Drawing.Size(220, 17);
+            this.UpdateIntervalHintLabel.TabIndex = 9;
+            this.UpdateIntervalHintLabel.Text = "Hours, 0 = use provider, -1 = disable";
+            // 
             // UnselectButton
             // 
             this.UnselectButton.Location = new System.Drawing.Point(448, 103);
             this.UnselectButton.Name = "UnselectButton";
             this.UnselectButton.Size = new System.Drawing.Size(87, 26);
-            this.UnselectButton.TabIndex = 7;
+            this.UnselectButton.TabIndex = 10;
             this.UnselectButton.Text = "Unselect";
             this.UnselectButton.UseVisualStyleBackColor = true;
             this.UnselectButton.Click += new System.EventHandler(this.UnselectButton_Click);
@@ -133,7 +169,7 @@
             this.AddButton.Location = new System.Drawing.Point(541, 103);
             this.AddButton.Name = "AddButton";
             this.AddButton.Size = new System.Drawing.Size(113, 26);
-            this.AddButton.TabIndex = 7;
+            this.AddButton.TabIndex = 11;
             this.AddButton.Text = "Add";
             this.AddButton.UseVisualStyleBackColor = true;
             this.AddButton.Click += new System.EventHandler(this.AddButton_Click);
@@ -145,6 +181,9 @@
             this.SubscriptionLinkListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.EnableColumnHeader,
             this.RemarkColumnHeader,
+            this.UsageColumnHeader,
+            this.ExpireColumnHeader,
+            this.LastUpdateColumnHeader,
             this.LinkColumnHeader,
             this.UserAgentHeader});
             this.SubscriptionLinkListView.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -173,7 +212,22 @@
             // LinkColumnHeader
             // 
             this.LinkColumnHeader.Text = "Link";
-            this.LinkColumnHeader.Width = 364;
+            this.LinkColumnHeader.Width = 200;
+            // 
+            // UsageColumnHeader
+            // 
+            this.UsageColumnHeader.Text = "Usage";
+            this.UsageColumnHeader.Width = 130;
+            // 
+            // ExpireColumnHeader
+            // 
+            this.ExpireColumnHeader.Text = "Expire";
+            this.ExpireColumnHeader.Width = 90;
+            // 
+            // LastUpdateColumnHeader
+            // 
+            this.LastUpdateColumnHeader.Text = "Last update";
+            this.LastUpdateColumnHeader.Width = 110;
             // 
             // UserAgentHeader
             // 
@@ -267,6 +321,12 @@
         private System.Windows.Forms.Label UserAgentLabel;
         private System.Windows.Forms.TextBox UserAgentTextBox;
         private System.Windows.Forms.ColumnHeader UserAgentHeader;
+        private System.Windows.Forms.ColumnHeader UsageColumnHeader;
+        private System.Windows.Forms.ColumnHeader ExpireColumnHeader;
+        private System.Windows.Forms.ColumnHeader LastUpdateColumnHeader;
+        private System.Windows.Forms.Label UpdateIntervalLabel;
+        private System.Windows.Forms.TextBox UpdateIntervalTextBox;
+        private System.Windows.Forms.Label UpdateIntervalHintLabel;
 
         #endregion
 

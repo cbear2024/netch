@@ -14,14 +14,8 @@ public static class ShareLink
 
     public static List<Server> ParseText(string text)
     {
-        try
-        {
-            text = URLSafeBase64Decode(text);
-        }
-        catch
-        {
-            // ignored
-        }
+        // Tolerates line-wrapped Base64, missing padding and plain-text link lists.
+        text = SubscriptionParser.SafeDecodeBase64(text.Trim());
 
         var list = new List<Server>();
         var lineCount = 0;
@@ -29,6 +23,11 @@ public static class ShareLink
 
         foreach (var line in text.GetLines())
         {
+            // In-band subscription headers ("#profile-title: x", "//subscription-userinfo: ...") and comments.
+            var trimmedLine = line.TrimStart();
+            if (trimmedLine.StartsWith('#') || trimmedLine.StartsWith("//", StringComparison.Ordinal))
+                continue;
+
             lineCount++;
             try
             {

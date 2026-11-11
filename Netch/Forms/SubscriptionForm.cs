@@ -90,6 +90,12 @@ public partial class SubscriptionForm : Form
             return;
         }
 
+        if (!int.TryParse(UpdateIntervalTextBox.Text.Trim(), out var updateInterval) || updateInterval < -1)
+        {
+            MessageBoxX.Show(i18N.Translate("Update interval must be a whole number of hours, 0 or -1"));
+            return;
+        }
+
         if (SelectedIndex == -1)
         {
             if (Global.Settings.Subscription.Any(link => link.Remark.Equals(RemarkTextBox.Text)))
@@ -103,7 +109,8 @@ public partial class SubscriptionForm : Form
                 Enable = true,
                 Remark = RemarkTextBox.Text,
                 Link = LinkTextBox.Text,
-                UserAgent = UserAgentTextBox.Text
+                UserAgent = UserAgentTextBox.Text,
+                UpdateInterval = updateInterval
             });
         }
         else
@@ -114,6 +121,7 @@ public partial class SubscriptionForm : Form
             subscribeLink.Link = LinkTextBox.Text;
             subscribeLink.Remark = RemarkTextBox.Text;
             subscribeLink.UserAgent = UserAgentTextBox.Text;
+            subscribeLink.UpdateInterval = updateInterval;
         }
 
         LoadSubscriptionLinks();
@@ -172,7 +180,10 @@ public partial class SubscriptionForm : Form
             SubscriptionLinkListView.Items.Add(new ListViewItem(new[]
             {
                 "",
-                item.Remark,
+                string.IsNullOrWhiteSpace(item.Title) || item.Title == item.Remark ? item.Remark : $"{item.Remark} ({item.Title})",
+                FormatUsage(item),
+                item.Expire is { } expire ? DateTimeOffset.FromUnixTimeSeconds(expire).LocalDateTime.ToString("yyyy-MM-dd") : "",
+                item.LastUpdate is { } last ? DateTimeOffset.FromUnixTimeSeconds(last).LocalDateTime.ToString("MM-dd HH:mm") : "",
                 item.Link,
                 !string.IsNullOrEmpty(item.UserAgent) ? item.UserAgent : WebUtil.DefaultUserAgent
             })
@@ -189,6 +200,16 @@ public partial class SubscriptionForm : Form
         RemarkTextBox.Text = string.Empty;
         LinkTextBox.Text = string.Empty;
         UserAgentTextBox.Text = WebUtil.DefaultUserAgent;
+        UpdateIntervalTextBox.Text = "0";
+    }
+
+    private static string FormatUsage(Subscription item)
+    {
+        if (item.Upload is not { } upload || item.Download is not { } download)
+            return "";
+
+        var used = SubscriptionParser.FormatBytes(upload + download);
+        return item.Total is { } total ? $"{used} / {SubscriptionParser.FormatBytes(total)}" : $"{used} / ∞";
     }
 
     private void SetEditingGroup(int index)
@@ -205,6 +226,7 @@ public partial class SubscriptionForm : Form
         RemarkTextBox.Text = item.Remark;
         LinkTextBox.Text = item.Link;
         UserAgentTextBox.Text = item.UserAgent;
+        UpdateIntervalTextBox.Text = item.UpdateInterval.ToString();
 
         AddButton.Text = i18N.Translate("Modify");
     }

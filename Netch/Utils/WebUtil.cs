@@ -84,6 +84,28 @@ public static class WebUtil
         }
     }
 
+    /// <summary>
+    ///     Downloads a subscription body together with its response headers (lower-cased names, multiple values
+    ///     joined with ", "). Throws <see cref="HttpRequestException" /> on a non-success status.
+    /// </summary>
+    public static async Task<(string Content, Dictionary<string, string> Headers)> DownloadSubscriptionAsync(string address,
+        string? userAgent = null,
+        string? proxyServer = null,
+        CancellationToken cancellationToken = default)
+    {
+        using var httpClient = CreateHttpClient(proxyServer: proxyServer, userAgent: userAgent);
+        using var response = await httpClient.GetAsync(address, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        if (!response.IsSuccessStatusCode)
+            throw new HttpRequestException($"Response Status Code: {(int)response.StatusCode} {response.ReasonPhrase}", null, response.StatusCode);
+
+        var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (key, values) in response.Headers.Concat(response.Content.Headers))
+            headers[key.ToLowerInvariant()] = string.Join(", ", values);
+
+        var bytes = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        return (Encoding.UTF8.GetString(bytes), headers);
+    }
+
     public static async Task DownloadFileAsync(string address, string fileFullPath, IProgress<int>? progress)
     {
         using var response = await _httpClient.SendAsync(new HttpRequestMessage(HttpMethod.Get, address), HttpCompletionOption.ResponseHeadersRead);

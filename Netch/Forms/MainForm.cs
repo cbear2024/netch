@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.Threading;
+﻿using Microsoft.VisualStudio.Threading;
 using Microsoft.Win32;
 using Netch.Controllers;
 using Netch.Enums;
@@ -96,6 +96,10 @@ public partial class MainForm : Form
         // 检查订阅更新
         if (Global.Settings.UpdateServersWhenOpened)
             UpdateServersFromSubscriptionAsync().Forget();
+        else
+            AutoUpdateSubscriptionsAsync().Forget();
+
+        StartSubscriptionAutoUpdate();
 
         // 打开软件时启动加速，产生开始按钮点击事件
         if (Global.Settings.StartWhenOpened)
@@ -328,6 +332,49 @@ public partial class MainForm : Form
         }
     }
 
+    private readonly System.Windows.Forms.Timer _subscriptionTimer = new() { Interval = 10 * 60 * 1000 };
+
+    private bool _subscriptionUpdating;
+
+    private void StartSubscriptionAutoUpdate()
+    {
+        _subscriptionTimer.Tick += (_, _) => AutoUpdateSubscriptionsAsync().Forget();
+        _subscriptionTimer.Start();
+    }
+
+    /// <summary>
+    ///     Silently updates subscriptions whose interval (user setting or the provider's profile-update-interval)
+    ///     has elapsed. Runs on the UI thread via a WinForms timer; failures are logged, not shown.
+    /// </summary>
+    private async Task AutoUpdateSubscriptionsAsync()
+    {
+        if (_subscriptionUpdating)
+            return;
+
+        var due = Global.Settings.Subscription.Where(s => s.IsAutoUpdateDue(DateTimeOffset.UtcNow)).ToList();
+        if (due.Count == 0)
+            return;
+
+        _subscriptionUpdating = true;
+        try
+        {
+            Log.Information("Auto updating {Count} subscription(s)", due.Count);
+            if (await SubscriptionUtil.UpdateServersAsync(due, null, notify: false) > 0)
+            {
+                LoadServers();
+                await Configuration.SaveAsync();
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Warning(e, "Auto update subscriptions failed");
+        }
+        finally
+        {
+            _subscriptionUpdating = false;
+        }
+    }
+
     private async Task UpdateServersFromSubscriptionAsync(string? serverProxy = null)
     {
         void DisableItems(bool v)
@@ -341,8 +388,12 @@ public partial class MainForm : Form
             return;
         }
 
+        if (_subscriptionUpdating)
+            return;
+
         StatusText(i18N.Translate("Updating servers"));
         DisableItems(false);
+        _subscriptionUpdating = true;
 
         try
         {
@@ -359,6 +410,7 @@ public partial class MainForm : Form
         }
         finally
         {
+            _subscriptionUpdating = false;
             DisableItems(true);
         }
     }
@@ -708,8 +760,28 @@ public partial class MainForm : Form
 
     private void LoadServers()
     {
+        // A subscription update rebuilds the server objects and may reorder them: keep the
+        // user's selection by identity rather than by index.
+        var selected = ServerComboBox.SelectedItem as Server;
+
         ServerComboBox.Items.Clear();
         ServerComboBox.Items.AddRange(Global.Settings.Server.Cast<object>().ToArray());
+
+        if (selected != null)
+        {
+            var index = Global.Settings.Server.FindIndex(s => ReferenceEquals(s, selected));
+            if (index == -1)
+                index = Global.Settings.Server.FindIndex(s => s.Group == selected.Group && s.Remarks == selected.Remarks &&
+                                                             s.Address == selected.Address && s.Port == selected.Port);
+
+            if (index != -1)
+            {
+                ServerComboBox.SelectedIndex = index;
+                Global.Settings.ServerComboBoxSelectedIndex = index;
+                return;
+            }
+        }
+
         SelectLastServer();
     }
 
@@ -1277,6 +1349,25 @@ public partial class MainForm : Form
             if (!string.IsNullOrEmpty(res.PublicEnd))
             {
                 var country = await Utils.Utils.GetCityCodeAsync(res.PublicEnd);
+
+                // No local GeoIP database, or it does not know this address: ask online providers
+                // through the proxy, as Hiddify does.
+                if (country == "Unknown" && MainController.Socks5Server is { } socks5)
+                {
+                    using var ipCts = CancellationTokenSource.CreateLinkedTokenSource(cts.Token);
+                    ipCts.CancelAfter(TimeSpan.FromSeconds(15));
+                    try
+                    {
+                        country = (await IpInfoUtil.GetAsync(socks5, ipCts.Token))?.CountryCode ?? country;
+                    }
+                    catch (OperationCanceledException) when (!cts.IsCancellationRequested)
+                    {
+                        // keep "Unknown"
+                    }
+
+                    if (cts.IsCancellationRequested)
+                        return;
+                }
 
                 UpdateNatTypeStatusLabelText(res.Result, country);
                 if (int.TryParse(res.Result, out var natType))
