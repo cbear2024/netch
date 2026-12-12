@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "configurePresets": [
+    {
+      "name": "core",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/core",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "NETCH_BUILD_UI": "OFF", "BUILD_TESTING": "ON" }
+    },
+    {
+      "name": "desktop",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/desktop",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "NETCH_BUILD_UI": "ON", "BUILD_TESTING": "ON" }
+    }
+  ],
+  "buildPresets": [{ "name": "core", "configurePreset": "core" }, { "name": "desktop", "configurePreset": "desktop" }],
+  "testPresets": [
+    { "name": "core", "configurePreset": "core", "output": { "outputOnFailure": true } },
+    { "name": "desktop", "configurePreset": "desktop", "output": { "outputOnFailure": true } }
+  ]
+}

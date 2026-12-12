@@ -1,0 +1,5 @@
+{
+  "name": "直连 · 本地验证",
+  "protocol": "direct",
+  "outbound": { "type": "direct" }
+}

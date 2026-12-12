@@ -2,9 +2,9 @@
 #ifndef EVENTHANDLER_H
 #define EVENTHANDLER_H
 #include "Based.h"
-#include "SocksHelper.h"
 
 bool eh_init();
+void eh_stop();
 void eh_free();
 void eh_clearProcessCache();
 
@@ -24,7 +24,5 @@ void udpSend(ENDPOINT_ID id, const unsigned char* target, const char* buffer, in
 void udpCanReceive(ENDPOINT_ID id);
 void udpReceive(ENDPOINT_ID id, const unsigned char* target, const char* buffer, int length, PNF_UDP_OPTIONS options);
 void udpClosed(ENDPOINT_ID id, PNF_UDP_CONN_INFO info);
-
-void udpReceiveHandler(ENDPOINT_ID id, std::shared_ptr<SocksHelper::UDP> remote, PNF_UDP_OPTIONS options);
 
 #endif

@@ -31,6 +31,66 @@ public static class Configuration
         JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     }
 
+    public static void Load()
+    {
+        try
+        {
+            if (!File.Exists(FileFullName))
+            {
+                if (!Directory.Exists(DataDirectoryFullName))
+                    Directory.CreateDirectory(DataDirectoryFullName);
+                File.WriteAllText(FileFullName, JsonSerializer.Serialize(Global.Settings, JsonSerializerOptions));
+                return;
+            }
+
+            if (LoadCoreSync(FileFullName))
+                return;
+
+            Log.Information("Load backup configuration \"{FileName}\"", BackupFileFullName);
+            if (LoadCoreSync(BackupFileFullName))
+                return;
+
+            var preservedFiles = new[] { FileFullName, BackupFileFullName }
+                .Select(PreserveCorruptFile)
+                .Where(path => path != null)
+                .ToArray();
+            var preservedMessage = preservedFiles.Length == 0
+                ? string.Empty
+                : $"\nPreserved files:\n{string.Join("\n", preservedFiles)}";
+            throw new InvalidDataException($"Both configuration files are invalid.{preservedMessage}");
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "Load configuration failed");
+            MessageBox.Show(
+                $"Netch could not load its configuration. The original files were preserved when possible.\n\n{e.Message}",
+                "Netch configuration error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+            Environment.Exit(-1);
+        }
+    }
+
+    private static bool LoadCoreSync(string filename)
+    {
+        try
+        {
+            if (!File.Exists(filename))
+                return false;
+
+            using var fs = new FileStream(filename, FileMode.Open, FileAccess.Read, FileShare.Read);
+            var settings = JsonSerializer.Deserialize<Setting>(fs, JsonSerializerOptions)!;
+            CheckSetting(settings);
+            Global.Settings = settings;
+            return true;
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "Load configuration file \"{FileName}\" error ", filename);
+            return false;
+        }
+    }
+
     public static async Task LoadAsync()
     {
         try

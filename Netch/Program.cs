@@ -11,9 +11,7 @@ using Netch.Services;
 using Netch.Utils;
 using Serilog.Events;
 using SingleInstance;
-#if RELEASE
 using Windows.Win32.UI.WindowsAndMessaging;
-#endif
 
 namespace Netch;
 
@@ -30,6 +28,22 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        try
+        {
+            MainCore(args);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Fatal startup error");
+            Log.CloseAndFlush();
+        }
+    }
+
+    private static void MainCore(string[] args)
+    {
+        Application.SetHighDpiMode(HighDpiMode.SystemAware);
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
         // handle arguments
         if (args.Contains(Constants.Parameter.ForceUpdate))
             Flags.AlwaysShowNewVersionFound = true;
@@ -59,34 +73,44 @@ public static class Program
             if (!Directory.Exists(item))
                 Directory.CreateDirectory(item);
 
-        // load configuration
-        Configuration.LoadAsync().Wait();
-
-        // check if the program is already running
-        if (!SingleInstance.TryStartSingleInstance())
-        {
-            SingleInstance.SendMessageToFirstInstanceAsync(Constants.Parameter.Show).GetAwaiter().GetResult();
-            Environment.Exit(0);
-            return;
-        }
-
-        SingleInstance.Received.Subscribe(SingleInstance_ArgumentsReceived);
-
         // clean up old logs
         if (Directory.Exists("logging"))
         {
             var directory = new DirectoryInfo("logging");
 
             foreach (var file in directory.GetFiles())
-                file.Delete();
+            {
+                try { file.Delete(); } catch { }
+            }
 
             foreach (var dir in directory.GetDirectories())
-                dir.Delete(true);
+            {
+                try { dir.Delete(true); } catch { }
+            }
         }
 
         InitConsole();
 
         CreateLogger();
+
+        // load configuration
+        Configuration.Load();
+
+        // check if the program is already running
+        var isFirstInstance = false;
+        try
+        {
+            isFirstInstance = SingleInstance.TryStartSingleInstance();
+        }
+        catch (Exception e)
+        {
+            Log.Warning(e, "SingleInstance check failed");
+        }
+
+        if (isFirstInstance)
+        {
+            SingleInstance.Received.Subscribe(SingleInstance_ArgumentsReceived);
+        }
 
         // load i18n
         i18N.Load(Global.Settings.Language);
@@ -99,11 +123,14 @@ public static class Program
         // handle exceptions
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += Application_OnException;
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            if (e.ExceptionObject is Exception ex)
+                Log.Error(ex, "Unhandled domain exception");
+            Log.CloseAndFlush();
+        };
         Application.ApplicationExit += Application_OnExit;
 
-        Application.SetHighDpiMode(HighDpiMode.DpiUnawareGdiScaled);
-        Application.EnableVisualStyles();
-        Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(Global.MainForm);
     }
 
@@ -140,12 +167,6 @@ public static class Program
         if (frameworkName.Version.Major != Environment.Version.Major)
         {
             Log.Information("CLR: {Version}", Environment.Version);
-            Flags.NoSupport = true;
-            if (!Global.Settings.NoSupportDialog)
-                MessageBoxX.Show(
-                    i18N.TranslateFormat("{0} won't get developers' support, Please do not report any issues or seek help from developers.",
-                        "CLR " + Environment.Version),
-                    LogLevel.WARNING);
         }
     }
 
@@ -167,10 +188,8 @@ public static class Program
         PInvoke.AllocConsole();
 
         ConsoleHwnd = PInvoke.GetConsoleWindow();
-#if RELEASE
-        // hide console window
+        // hide console window by default
         PInvoke.ShowWindow(ConsoleHwnd, SHOW_WINDOW_CMD.SW_HIDE);
-#endif
     }
 
     public static void CreateLogger()

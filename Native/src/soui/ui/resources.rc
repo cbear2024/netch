@@ -1,0 +1,4 @@
+THEME UIDEF "theme.xml"
+MAIN LAYOUT "main.xml"
+HERO IMG "bridge.png"
+#include "buttons/assets.rc"

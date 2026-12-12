@@ -1,0 +1,13 @@
+{
+  "name": "TUIC v5 · 替换示例凭据",
+  "protocol": "tuic",
+  "outbound": {
+    "type": "tuic",
+    "server": "node.example.com",
+    "server_port": 443,
+    "uuid": "00000000-0000-4000-8000-000000000000",
+    "password": "replace-me",
+    "congestion_control": "bbr",
+    "tls": { "enabled": true, "server_name": "node.example.com", "alpn": ["h3"] }
+  }
+}

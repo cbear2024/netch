@@ -1,42 +1,41 @@
 <p align="center">
-  <img src="Netch/Resources/Netch.png" width="128" alt="Netch logo" />
+  <img src="Native/src/app/netch.svg" width="128" alt="Netch logo" />
 </p>
 
-<h1 align="center">Netch</h1>
+<h1 align="center">Netch V3.0.0</h1>
 
 <p align="center">
-  Windows x64 游戏与应用流量代理客户端<br />
-  A lightweight proxy client for Windows, optimized for game traffic and UDP relay.
+  Windows x64 原生 C++ / Qt 6.8 游戏与全场景代理加速工作台<br />
+  Native C++20 / Qt Quick proxy &amp; game accelerator for Windows, optimized for low-latency UDP relay.
 </p>
 
 <p align="center">
-  <a href="https://github.com/cbear2024/netch/actions/workflows/build.yml"><img src="https://github.com/cbear2024/netch/actions/workflows/build.yml/badge.svg?branch=main" alt="Build" /></a>
+  <a href="https://github.com/cbear2024/netch/actions/workflows/native.yml"><img src="https://github.com/cbear2024/netch/actions/workflows/native.yml/badge.svg?branch=main" alt="Native CI" /></a>
   <a href="https://github.com/cbear2024/netch/releases"><img src="https://img.shields.io/github/v/release/cbear2024/netch?style=flat-square" alt="Release" /></a>
-  <img src="https://img.shields.io/badge/version-2.0.1-brightgreen?style=flat-square" alt="Version 2.0.1" />
+  <img src="https://img.shields.io/badge/version-V3.0.0-brightgreen?style=flat-square" alt="Version V3.0.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue.svg?style=flat-square" alt="GPLv3" /></a>
   <img src="https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square" alt="Windows x64" />
 </p>
 
 > [!IMPORTANT]
-> 这是 Netch 的社区维护分支（当前版本 **2.0.1**），并非 NetchX 官方发行版。程序需要管理员权限来加载网络驱动和修改系统路由。
+> 这是 Netch 的社区维护分支（当前版本 **V3.0.0**），并非 NetchX 官方发行版。部分全局/驱动接管模式需要管理员权限来加载网络驱动和修改系统路由。
 
 当前维护者：[@cbear2024](https://github.com/cbear2024) · 项目地址：[cbear2024/netch](https://github.com/cbear2024/netch)
 
 ## 主要特性
 
-- **按进程加速**：通过 Netfilter 驱动接管指定游戏或应用的 TCP/UDP 流量，无需修改目标程序；支持“包括子进程”，可覆盖启动器拉起的游戏和反作弊。
-- **内置游戏规则**：“游戏合集”模式一次覆盖 EA App + EA 游戏、Steam + Steam 游戏、Rockstar Games + GTA 全家桶、PUBG、CS2 及常见反作弊。
-- **低延迟转发**：游戏 TCP 关闭 Nagle，UDP 散布/聚集发送，转发线程高优先级运行，代理 DNS 复用同一个 UDP 关联。
-- **多协议多核心**：Xray-core、SagerNet v2ray-core 与 sing-box 按节点类型自动选择，支持 VLESS/VMess/Trojan、Shadowsocks、WireGuard、Hysteria2、TUIC、AnyTLS 等。
-- **三种工作模式**：进程模式、TUN 模式和共享模式（局域网设备共享代理）。
-- **连通性检测**：显示 HTTP 延迟、出口国家与 UDP NAT 类型。
+- **全新原生 C++ / Qt 6.8 桌面工作台**：集成首页、节点管理、实时加速监测、游戏库与设置中心五大工作区，支持深浅双色主题与自适应高 DPI 布局。
+- **独立安装包与便携运行**：提供支持手动选择安装路径的单文件安装器 `NetchSetup-3.0.0-x64.exe`（支持桌面/开始菜单快捷方式及标准卸载）与开箱即用的便携压缩包 `Netch-v3.0.0-win-x64.zip`。
+- **游戏 + 平台联合加速**：支持自动扫描 Steam / Epic / GOG / Battle.net / Ubisoft 已安装游戏或手动添加 `.exe`，可联动加速游戏本体、启动器子进程与反作弊服务。
+- **游戏长连接防断线保活**：针对联机 13–15 分钟断连问题，系统级启用 `SIO_KEEPALIVE_VALS`、45 秒半关闭收口、1 MiB 收发缓冲、UDP 10 分钟/15 分钟保活与协议级心跳（TUIC / AnyTLS / gRPC / Hysteria2）。
+- **多协议订阅与批量解析**：通过 `sing-box` 支持 VLESS（Reality / Vision / XHTTP / WS）、VMess、Trojan、Hysteria1/2、TUIC v5（完整兼容 `%3A` 编码与 `insecure=1` / `allowInsecure=1`）、Shadowsocks 2022、AnyTLS、NaiveProxy、SOCKS5 等，支持订阅导入、本地文件导入与分享链接粘贴。
+- **真实连接测速与 NAT 探测**：隔离测速进程逐节点验证真实连通性与延迟历史曲线，加速期间实时显示 RTT、抖动、丢包率、实时吞吐与 STUN UDP NAT 类型。
 
-## 2.0.1 亮点
+## V3.0.0 亮点
 
-- 代理 DNS 复用连接，首次访问不再为每个域名单独握手。
-- 加速期间提升 Netch 与代理核心的进程优先级，并关闭 Windows 电源节流（EcoQoS）。
-- 新增“游戏合集”进程模式；进程规则不区分大小写，子进程沿父进程链最多追溯 6 层。
-- 修复测速、NAT/HTTP 检测、订阅更新等多处缺陷；构建脚本可在普通 PowerShell 中运行。
+- **原生桌面架构与界面重构**：推出基于 Qt 6.8 Quick 与 Boost.Asio 的全新原生客户端（`Native/`），精简文件结构并统一程序命名（`Netch.exe`、`NetchWorker.exe`、`NetchGameScan.exe`、`NetchLatency.exe`、`NetchSubscription.exe`）及全新品牌 Logo。
+- **全页面打磨与自定义安装器**：重构顶部胶囊分段导航栏与地区/协议过滤布局，修复长列表与小窗裁切；新增支持自定义安装路径与标准卸载的单文件安装向导 `NetchSetup-3.0.0-x64.exe`。
+- **联机稳定性与协议解析增强**：修复 TUIC 含 `%3A` 编码凭据与证书参数解析；大幅延长 TCP/UDP/QUIC 保活阈值与并发上限，解决长时间游戏掉线问题。
 
 完整内容见下方 [更新日志](#更新日志)。
 
@@ -62,11 +61,17 @@
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/cbear2024/netch/releases) 下载并解压程序。
-2. 以管理员身份运行 `Netch.exe`。
-3. 导入订阅或手动添加节点。
-4. 选择节点和工作模式，然后点击“启动”。
-5. 点击状态栏中的 NAT 结果可以重新执行 UDP 检测。
+### 方式一：安装器安装（推荐）
+
+1. 从 [Releases](https://github.com/cbear2024/netch/releases) 下载 `NetchSetup-3.0.0-x64.exe`。
+2. 运行安装程序，可手动输入或浏览选择自定义安装路径，按需勾选桌面与开始菜单快捷方式。
+3. 启动 `Netch.exe`，导入订阅或粘贴节点链接，选择游戏与节点后点击“开始加速”。
+
+### 方式二：便携压缩包
+
+1. 从 [Releases](https://github.com/cbear2024/netch/releases) 下载 `Netch-v3.0.0-win-x64.zip` 并解压到任意目录。
+2. 双击根目录快捷方式 `Netch.lnk` 或运行 `bin\Netch.exe`（需进程捕获时建议以管理员身份运行）。
+3. 在“节点”页添加订阅/粘贴分享链接并测速选优，在“首页”或“加速”页一键加速。
 
 ## 游戏加速建议
 
@@ -144,19 +149,20 @@ Debug 版 Redirector 会在控制台输出每个连接和 DNS 包的匹配日志
 
 ### 发布新版本
 
-1. 在 `docs/release-notes/` 下新建 `<版本号>.md`（例如 `2.0.1.md`），用 Markdown 编写本次更新内容。
-2. 推送形如 `v2.0.1` 的标签，Release 工作流会构建程序，并把该文件内容、下载说明与 SHA256 表格一起作为 Release 正文发布。
+1. 在 `docs/release-notes/` 下新建 `<版本号>.md`（例如 `3.0.0.md`），用 Markdown 编写本次更新内容。
+2. 推送形如 `v3.0.0` 的标签并上传打包产物（或触发发布流程）。
 
 ```powershell
-git tag v2.0.1
-git push origin v2.0.1
+git tag v3.0.0
+git push origin v3.0.0
 ```
 
 ## 目录结构
 
 | 目录 | 内容 |
 | --- | --- |
-| `Netch` | WinForms 界面、配置、节点管理和代理核心编排。 |
+| `Native` | 新版 V3.0.0 C++20 / Qt 6.8 Quick 客户端、Boost.Asio 网络栈、安装器与集成测试。 |
+| `Netch` | 经典 .NET WinForms 界面、配置、节点管理和代理核心编排。 |
 | `Redirector` | 基于 Netfilter 的 TCP/UDP 流量重定向组件。 |
 | `RouteHelper` | 路由与网络辅助组件。 |
 | `Other` | Xray、SagerNet 等代理核心的构建和打包脚本。 |
@@ -175,6 +181,21 @@ git push origin v2.0.1
 - **构建失败**：确认已安装 Visual Studio 2022 的 C++ x64 工具链与 .NET SDK；提示 `MSBuild not found` 时，在 Visual Studio Installer 中补装“使用 C++ 的桌面开发”。
 
 ## 更新日志
+
+### V3.0.0
+
+本版本推出全新重构的原生 C++20 / Qt 6.8 Quick 桌面客户端与独立安装器，围绕游戏联机稳定性、节点兼容性与界面体验进行了系统升级。
+
+#### 原生客户端与界面体验
+- **全新 Qt Quick 桌面工作台**：重构首页、节点管理、实时加速监测、游戏库与设置中心 5 大页面，提供深色黑曜石与极简浅色双主题切换。
+- **顶部导航与筛选打磨**：重做胶囊分段式顶部导航栏，节点页采用自适应地区筛选 `Flow` 与分组/协议分层侧栏，消除窄屏裁切与重复文案；新增全新多尺寸 `.exe` 品牌 Logo。
+- **统一二进制命名与目录精简**：主程序及辅助组件统一命名为 `Netch.exe`、`NetchWorker.exe`、`NetchGameScan.exe`、`NetchLatency.exe`、`NetchSubscription.exe` 与 `NetchSoui.exe`，并裁剪未使用的 Qt 主题库与调试插件。
+- **单文件安装向导**：新增原生 Win32 安装器 `NetchSetup-3.0.0-x64.exe`，支持手动选择安装目录、按需 UAC 提权、桌面/开始菜单快捷方式及标准 Windows 卸载流程。
+
+#### 协议兼容性与联机防断连
+- **13–15 分钟长连接稳定性优化**：为 TCP/UDP 转发栈配置 `SIO_KEEPALIVE_VALS`、45 秒半关闭超时、`1024` 并发上限、`SIO_UDP_CONNRESET` 容错与 `1 MiB` 缓冲区；`sing-box` 配置全面启用 `udp_timeout: 15m`、`tcp_keep_alive: 1m`、TUIC/AnyTLS/gRPC 保活参数。
+- **订阅与分享链接导入修复**：修复含 `%3A` URL 编码凭据的 `tuic://` 链接及 `insecure=1` / `allowInsecure=1` 参数识别，支持多种非标准分享链接容错解析与批量粘贴导入。
+- **环境诊断与辅助进程自检**：`AppController` 统一辅助组件路径解析与缺失错误提示，环境体检完整覆盖所有原生辅助组件与 `sing-box` 核心。
 
 ### 2.0.1
 

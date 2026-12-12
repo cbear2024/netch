@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="44" viewBox="0 0 512 44">
+<defs>
+<linearGradient id="fill0" x2="0" y2="1"><stop stop-color="#4E3774"/><stop offset="1" stop-color="#352852"/></linearGradient>
+<linearGradient id="fill1" x2="0" y2="1"><stop stop-color="#69478C"/><stop offset="1" stop-color="#483362"/></linearGradient>
+<linearGradient id="fill2" x2="0" y2="1"><stop stop-color="#483169"/><stop offset="1" stop-color="#322549"/></linearGradient>
+<linearGradient id="fill3" x2="0" y2="1"><stop stop-color="#3C3159"/><stop offset="1" stop-color="#2C2544"/></linearGradient>
+</defs>
+<g transform="translate(0,0)">
+<g fill="url(#fill0)" stroke="#B195F4" stroke-width="1.25" stroke-linejoin="round">
+<rect x="1" y="1" width="126" height="42" rx="10"/>
+</g>
+<rect x="39" y="40" width="50" height="2" rx="1" fill="#C8AAFF" opacity=".85"/>
+</g>
+<g transform="translate(128,0)">
+<g fill="url(#fill1)" stroke="#DBC5FF" stroke-width="1.25" stroke-linejoin="round">
+<rect x="1" y="1" width="126" height="42" rx="10"/>
+</g>
+<rect x="39" y="40" width="50" height="2" rx="1" fill="#C8AAFF" opacity=".85"/>
+</g>
+<g transform="translate(256,0)">
+<g fill="url(#fill2)" stroke="#A180E2" stroke-width="1.25" stroke-linejoin="round">
+<rect x="1" y="1" width="126" height="42" rx="10"/>
+</g>
+<rect x="39" y="40" width="50" height="2" rx="1" fill="#C8AAFF" opacity=".85"/>
+</g>
+<g transform="translate(384,0)">
+<g fill="url(#fill3)" stroke="#776492" stroke-width="1.25" stroke-linejoin="round">
+<rect x="1" y="1" width="126" height="42" rx="10"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,218 @@
+<UserControl x:Class="Netch.Ui.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Netch.Ui"
+             Background="{DynamicResource Bg}"
+             FontFamily="{StaticResource UiFont}"
+             Foreground="{DynamicResource Text1}"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="ClearType"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             PreviewKeyDown="Shell_PreviewKeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="244" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Left Navigation Rail ================= -->
+        <Border Background="{DynamicResource NavBg}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,14,14,16">
+                <!-- Brand Header (Draggable) -->
+                <Grid DockPanel.Dock="Top" Margin="4,0,2,18" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource AccentSoft}"
+                            BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1">
+                        <Image x:Name="Logo" Width="23" Height="23" RenderOptions.BitmapScalingMode="HighQuality"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Netch" FontFamily="{StaticResource DisplayFont}" FontSize="17.5" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Border Background="{DynamicResource Layer2}" BorderBrush="{DynamicResource StrokeStrong}" BorderThickness="1"
+                                    CornerRadius="5" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="VersionText" Style="{StaticResource Mono}" FontSize="10" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="Network Accelerator" Style="{StaticResource Fine}" Foreground="{DynamicResource Text3}" Margin="0,1,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Live Connection Pod (Always Reachable at Bottom) -->
+                <Border x:Name="NavPod" DockPanel.Dock="Bottom" Background="{DynamicResource Layer1}" BorderBrush="{DynamicResource CardStroke}"
+                        BorderThickness="1" CornerRadius="14" Padding="14,12" Margin="0,12,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Width="14" Height="14" VerticalAlignment="Center">
+                                        <Ellipse x:Name="NavDotHalo" Width="14" Height="14" Fill="{DynamicResource Success}" Opacity="0.28" Visibility="Collapsed"
+                                                 RenderTransformOrigin="0.5,0.5">
+                                            <Ellipse.RenderTransform>
+                                                <ScaleTransform x:Name="NavDotHaloScale" ScaleX="1" ScaleY="1" />
+                                            </Ellipse.RenderTransform>
+                                        </Ellipse>
+                                        <Ellipse x:Name="NavDot" Width="8" Height="8" Fill="{DynamicResource Text3}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <TextBlock x:Name="NavState" Margin="6,0,0,0" FontSize="12.5" FontWeight="Bold" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock x:Name="NavServer" Style="{StaticResource Body}" FontSize="12" FontWeight="Medium" Margin="0,5,8,0" />
+                                <TextBlock x:Name="NavMode" Style="{StaticResource Fine}" Foreground="{DynamicResource Text3}" Margin="0,2,8,0" />
+                            </StackPanel>
+                            <Button x:Name="NavToggle" Grid.Column="1" Width="36" Height="36" Cursor="Hand" Click="Toggle_Click"
+                                    VerticalAlignment="Top" Style="{StaticResource SubtleButton}" Padding="0" HorizontalContentAlignment="Center"
+                                    Tag="{x:Static ui:UiKit.GlyphPower}" />
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource Stroke}" Margin="0,10,0,8" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource TagValue}" Padding="6,1" Margin="0,0,4,0">
+                                <TextBlock x:Name="PortMixed" Style="{StaticResource Mono}" FontSize="10.5" />
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource TagValue}" Padding="6,1" Margin="0">
+                                <TextBlock x:Name="PortHttp" Style="{StaticResource Mono}" FontSize="10.5" />
+                            </Border>
+                            <TextBlock x:Name="NavSpeed" Grid.Column="2" Style="{StaticResource Mono}" FontSize="11" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Accent}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Categorized Navigation Items -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="{ui:Tr DASHBOARD}" Style="{StaticResource Overline}" FontSize="10" Margin="12,0,0,4" />
+                        <RadioButton x:Name="NavOverview" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphHome}" Content="{ui:Tr Overview}" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavMonitor" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphMonitor}" Content="{ui:Tr Network Monitor}" Checked="Nav_Checked" />
+
+                        <TextBlock Text="{ui:Tr PROXY &amp; ROUTING}" Style="{StaticResource Overline}" FontSize="10" Margin="12,14,0,4" />
+                        <RadioButton x:Name="NavNodes" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphNodes}" Content="{ui:Tr Nodes}" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavModes" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphModes}" Content="{ui:Tr Proxy Modes}" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavRules" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphRules}" Content="{ui:Tr Process Rules}" Checked="Nav_Checked" />
+
+                        <TextBlock Text="{ui:Tr SYSTEM}" Style="{StaticResource Overline}" FontSize="10" Margin="12,14,0,4" />
+                        <RadioButton x:Name="NavLogs" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphLogs}" Content="{ui:Tr Logs}" Checked="Nav_Checked" />
+                        <RadioButton x:Name="NavSettings" GroupName="nav" Style="{StaticResource NavItem}" Uid=""
+                                     Tag="{x:Static ui:UiKit.GlyphSettings}" Content="{ui:Tr Settings}" Checked="Nav_Checked" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ================= Main Workspace ================= -->
+        <Grid Grid.Column="1" Background="{DynamicResource WorkspaceAura}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Integrated Seamless Window Chrome Bar -->
+            <Grid Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Active Route & Latency Quick Pill -->
+                <Border x:Name="TopStatusPill" Margin="28,0,0,0" VerticalAlignment="Center" CornerRadius="12"
+                        Background="{DynamicResource Layer1}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1"
+                        Padding="10,4" Cursor="Hand" MouseLeftButtonUp="TopStatusPill_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="TopStatusDot" Width="6.5" Height="6.5" Fill="{DynamicResource Text3}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="TopNodeText" Style="{StaticResource Caption}" FontSize="11.5" FontWeight="Medium"
+                                   Foreground="{DynamicResource Text1}" Margin="7,0,0,0" MaxWidth="260" VerticalAlignment="Center" />
+                        <TextBlock x:Name="TopPingText" Style="{StaticResource Mono}" FontSize="11" FontWeight="SemiBold"
+                                   Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Quick Actions & Native Window Controls -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <Button x:Name="TopPingButton" Style="{StaticResource IconButton}" Width="30" Height="30"
+                            Tag="{x:Static ui:UiKit.GlyphSpeed}" ToolTip="{ui:Tr Test latency}" Click="TopPing_Click" />
+                    <Button x:Name="ThemeButton" Style="{StaticResource IconButton}" Width="30" Height="30" Margin="2,0,0,0"
+                            Click="Theme_Click" />
+                    <Border Width="1" Height="16" Background="{DynamicResource StrokeStrong}" Margin="8,0,6,0" VerticalAlignment="Center" />
+                    <Button Style="{StaticResource WindowControlButton}" Tag="{x:Static ui:UiKit.GlyphMinimize}"
+                            ToolTip="{ui:Tr Minimize}" Click="WinMin_Click" />
+                    <Button x:Name="WinMaxButton" Style="{StaticResource WindowControlButton}" Tag="{x:Static ui:UiKit.GlyphMaximize}"
+                            Click="WinMax_Click" />
+                    <Button Style="{StaticResource WindowCloseButton}" Tag="{x:Static ui:UiKit.GlyphClose}"
+                            ToolTip="{ui:Tr Close}" Click="WinClose_Click" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Page Header -->
+            <Border Grid.Row="1" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,0,1" Padding="30,8,30,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="PageTitle" Style="{StaticResource PageTitle}" />
+                        <TextBlock x:Name="PageSubtitle" Style="{StaticResource PageSubtitle}" Margin="0,3,0,0" />
+                    </StackPanel>
+                    <ContentControl x:Name="PageActions" Grid.Column="1" VerticalAlignment="Center" Focusable="False" />
+                </Grid>
+            </Border>
+
+            <!-- Page Content -->
+            <ContentControl x:Name="PageHost" Grid.Row="2" Margin="30,18,30,22" Focusable="False">
+                <ContentControl.RenderTransform>
+                    <TranslateTransform x:Name="PageShift" />
+                </ContentControl.RenderTransform>
+            </ContentControl>
+
+            <!-- Modal Overlay Host (for native WPF dialogs like Subscription Manager) -->
+            <Grid x:Name="ModalLayer" Grid.RowSpan="3" Background="{DynamicResource ModalBackdrop}" Visibility="Collapsed"
+                  MouseDown="ModalBackdrop_MouseDown">
+                <Border x:Name="ModalCard" Style="{StaticResource Card}" MaxWidth="760" MaxHeight="640" Margin="36"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Center" Effect="{DynamicResource PopupShadow}"
+                        RenderTransformOrigin="0.5,0.5" MouseDown="ModalCard_MouseDown">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="ModalScale" ScaleX="0.96" ScaleY="0.96" />
+                            <TranslateTransform x:Name="ModalShift" Y="10" />
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <ContentControl x:Name="ModalHost" Focusable="False" />
+                </Border>
+            </Grid>
+
+            <!-- Toast Notification -->
+            <Border x:Name="Toast" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,26"
+                    Background="{DynamicResource Layer1}" BorderBrush="{DynamicResource StrokeStrong}" BorderThickness="1" CornerRadius="20"
+                    Padding="18,10" Opacity="0" IsHitTestVisible="False" Effect="{DynamicResource PopupShadow}">
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="ToastShift" Y="8" />
+                </Border.RenderTransform>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="ToastGlyph" FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center"
+                               Foreground="{DynamicResource Success}" Text="{x:Static ui:UiKit.GlyphCheck}" />
+                    <TextBlock x:Name="ToastText" Margin="10,0,0,0" FontSize="13" FontWeight="Medium" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

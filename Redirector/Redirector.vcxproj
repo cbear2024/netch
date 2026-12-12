@@ -42,7 +42,16 @@
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
-  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Label="UserMacros">
+    <BoostRoot Condition="'$(BoostRoot)' == '' and '$(BOOST_ROOT)' != ''">$(BOOST_ROOT)</BoostRoot>
+    <BoostRoot Condition="'$(BoostRoot)' == ''">$(ProjectDir)..\.tools\boost_1_87_0</BoostRoot>
+    <IncludePath>$(ProjectDir)..\Native\include;$(BoostRoot);$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>BOOST_ERROR_CODE_HEADER_ONLY;_WIN32_WINNT=0x0A00;WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(ProjectDir)bin\$(Configuration)\</OutDir>
@@ -72,7 +81,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>nfapi.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>nfapi.lib;ws2_32.lib;mswsock.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>COPY /Y $(ProjectDir)static\nfapi.dll $(TargetDir) &gt; NUL 2&gt;&amp;1</Command>
@@ -95,7 +104,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>nfapi.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>nfapi.lib;ws2_32.lib;mswsock.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>COPY /Y $(ProjectDir)static\nfapi.dll $(TargetDir) &gt; NUL 2&gt;&amp;1</Command>
@@ -103,16 +112,21 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Based.cpp" />
-    <ClCompile Include="DNSHandler.cpp" />
+    <ClCompile Include="AsyncUdp.cpp" />
     <ClCompile Include="EventHandler.cpp" />
     <ClCompile Include="IPEventHandler.cpp" />
     <ClCompile Include="Redirector.cpp" />
-    <ClCompile Include="SocksHelper.cpp" />
     <ClCompile Include="TCPHandler.cpp" />
     <ClCompile Include="Utils.cpp" />
+    <ClCompile Include="..\Native\src\core\SocksDatagram.cpp" />
+    <ClCompile Include="..\Native\src\io\DirectUdp.cpp" />
+    <ClCompile Include="..\Native\src\io\Socks5Udp.cpp" />
+    <ClCompile Include="..\Native\src\io\UdpForwarder.cpp" />
+    <ClCompile Include="..\Native\src\io\TcpForwarder.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DNSHandler.h" />
+    <ClInclude Include="AsyncUdp.h" />
     <ClInclude Include="EventHandler.h" />
     <ClInclude Include="IPEventHandler.h" />
     <ClInclude Include="Based.h" />
@@ -121,6 +135,9 @@
     <ClInclude Include="Utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CheckBoostHeaders" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(BoostRoot)\boost\asio.hpp')" Text="Boost.Asio headers missing. Run Native\bootstrap-boost.ps1 or pass /p:BoostRoot=path." />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>

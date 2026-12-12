@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UIDEF>
+  <unit defUnit="dp"/>
+  <deffont value="face:Microsoft YaHei UI,size:16"/>
+  <skin>
+    <imglist name="hero_image" src="IMG:HERO" states="1"/>
+    <shape name="panel"><solid color="#171F33"/><corners radius="14"/></shape>
+    <shape name="dock"><solid color="#11192C"/><corners radius="20"/></shape>
+    <shape name="hero_tools"><solid color="#141B32F4"/><stroke width="1" color="#333B58"/><corners radius="22"/></shape>
+    <shape name="hero_status"><solid color="#242947F2"/><corners radius="18"/></shape>
+    <shape name="overlay"><solid color="#090E1C"/></shape>
+    <imgframe name="btn_primary" src="IMG:BTN_PRIMARY" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_hero" src="IMG:BTN_HERO" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_quiet" src="IMG:BTN_SECONDARY" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_remove" src="IMG:BTN_DESTRUCTIVE" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_stop" src="IMG:BTN_STOP" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_nav" src="IMG:BTN_NAVIGATION" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_selected" src="IMG:BTN_SELECTED" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_dock" src="IMG:BTN_DOCK" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_dock_selected" src="IMG:BTN_DOCK_SELECTED" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imgframe name="btn_window_close" src="IMG:BTN_CLOSE" scale="200" states="4" margin-x="38" margin-y="28" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_bolt" src="IMG:ICON_BOLT" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_stop" src="IMG:ICON_STOP" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_plus" src="IMG:ICON_PLUS" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_minus" src="IMG:ICON_MINUS" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_close" src="IMG:ICON_CLOSE" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_maximize" src="IMG:ICON_MAXIMIZE" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_previous" src="IMG:ICON_PREVIOUS" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_next" src="IMG:ICON_NEXT" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_scan" src="IMG:ICON_SCAN" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_nodes" src="IMG:ICON_NODES" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_sliders" src="IMG:ICON_SLIDERS" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_clipboard" src="IMG:ICON_CLIPBOARD" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_file" src="IMG:ICON_FILE" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_pulse" src="IMG:ICON_PULSE" scale="200" filterLevel="high" enableColorize="0"/>
+    <imglist name="art_check" src="IMG:ICON_CHECK" scale="200" filterLevel="high" enableColorize="0"/>
+    <shape name="hero_icon"><solid color="#FFFFFF29"/><corners radius="16"/></shape>
+    <colorrect name="table_header" normal="#202A42"/>
+    <colorrect name="field_border" normal="#10182B" normalBorder="#384562" hoverBorder="#927AFC" pushdownBorder="#927AFC"
+               disableBorder="#2D384E" borderWidth="1" cornerRadius="7"/>
+  </skin>
+  <style>
+    <class name="headline" colorText="#F3F5FC" font="size:40,bold:1" textMode="0x8024"/>
+    <class name="title" colorText="#F3F5FC" font="size:27,bold:1" textMode="0x8024"/>
+    <class name="section" colorText="#E9EEFD" font="size:19,bold:1" textMode="0x8024"/>
+    <class name="label" colorText="#BBC6DF" textMode="0x8024"/>
+    <class name="muted" colorText="#A3B0CD" font="size:14" textMode="0x8024"/>
+    <class name="accent" colorText="#C0ACFF" font="size:15,bold:1" textMode="0x8024"/>
+    <class name="error" colorText="#FF9CA7" font="size:14" textMode="0x8024"/>
+    <class name="icon_button_label" colorText="#DFE7FB" colorTextDisable="#7F8BA3" textMode="0x8025"/>
+    <class name="dock_title" colorText="#F1F4FF" font="size:15,bold:1" textMode="0x8024"/>
+    <class name="dock_subtitle" colorText="#A3B0CD" font="size:12" textMode="0x8024"/>
+    <class name="dock_mark" colorText="#EAE4FF" font="size:17,bold:1" textMode="0x8025"/>
+    <class name="dock_caption" colorText="#B5C0DD" font="size:12" textMode="0x8025"/>
+    <class name="number" colorText="#F3F5FC" font="size:29,bold:1" textMode="0x8024"/>
+    <class name="action" skin="btn_primary" colorText="#FFFFFF" colorTextDisable="#AE9FCD" cursor="hand" textMode="0x8025" font="size:16,bold:1"/>
+    <class name="hero_action" skin="btn_hero" colorText="#FFFFFF" colorTextDisable="#C0B2DF" cursor="hand" textMode="0x8025" font="size:18,bold:1"/>
+    <class name="hero_button_text" colorText="#FFFFFF" colorTextDisable="#C0B2DF" font="size:18,bold:1" textMode="0x8025"/>
+    <class name="dock_action" skin="btn_dock" colorText="#EAE4FF" colorTextDisable="#69758E" cursor="hand" textMode="0x8025"/>
+    <class name="quiet" skin="btn_quiet" colorText="#DFE6FA" colorTextDisable="#8491AE" cursor="hand" textMode="0x8025"/>
+    <class name="remove" skin="btn_remove" colorText="#EDCBD7" colorTextDisable="#8491AE" cursor="hand" textMode="0x8025"/>
+    <class name="nav" skin="btn_nav" colorText="#BBC6DF" cursor="hand" textMode="0x8025"/>
+    <class name="field" ncSkin="field_border" colorText="#F1F3FD" colorBkgnd="#10182B" margin="10,6,10,6"/>
+  </style>
+</UIDEF>

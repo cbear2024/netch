@@ -6,6 +6,7 @@
     <OutputType>WinExe</OutputType>
     <Configurations>Debug;Release</Configurations>
     <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ApplicationManifest>App.manifest</ApplicationManifest>
@@ -45,6 +46,9 @@
 
   <ItemGroup>
     <Using Include="Serilog" />
+    <!-- UseWPF drops these from the implicit usings -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
   </ItemGroup>
 
   <ItemGroup>

@@ -10,6 +10,7 @@ public partial class GlobalBypassIPForm : Form
     public GlobalBypassIPForm()
     {
         InitializeComponent();
+        Theme.AppTheme.Attach(this);
         Icon = Resources.icon;
     }
 

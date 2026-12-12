@@ -13,6 +13,7 @@ public partial class LogForm : Form
     public LogForm(Form parent)
     {
         InitializeComponent();
+        Theme.AppTheme.Attach(this);
         _parent = parent;
     }
 

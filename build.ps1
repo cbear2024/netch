@@ -176,6 +176,7 @@ try {
 	}
 
 	if ( Test-ShouldBuild ".\Redirector\bin\$Configuration" ) {
+		$boostRoot = & (Join-Path $PSScriptRoot 'Native\bootstrap-boost.ps1')
 		Write-Host
 		Write-Host 'Building Redirector'
 
@@ -184,11 +185,13 @@ try {
 				-nologo `
 				-property:Configuration=$Configuration `
 				-property:Platform=x64 `
+				"-property:BoostRoot=$boostRoot" `
 				'.\Redirector\Redirector.vcxproj'
 		}
 	}
 	Copy-Item -Force ".\Redirector\bin\$Configuration\nfapi.dll"      "$OutputPath\bin"
 	Copy-Item -Force ".\Redirector\bin\$Configuration\Redirector.bin" "$OutputPath\bin"
+	Copy-Item -Force '.\Native\third_party\boost\LICENSE_1_0.txt' "$OutputPath\NOTICE-Boost.txt"
 
 	if ( Test-ShouldBuild ".\RouteHelper\bin\$Configuration" ) {
 		Write-Host

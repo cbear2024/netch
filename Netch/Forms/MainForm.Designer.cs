@@ -84,7 +84,7 @@
             HttpStatusLabel = new ToolStripStatusLabel();
             NatTypeStatusLabel = new ToolStripStatusLabel();
             NatTypeStatusLightLabel = new ToolStripStatusLabel();
-            ControlButton = new Button();
+            ControlButton = new Theme.ConnectButton();
             NotifyIcon = new NotifyIcon(components);
             NotifyMenu = new ContextMenuStrip(components);
             ShowMainFormToolStripButton = new ToolStripMenuItem();
@@ -114,13 +114,13 @@
             // 
             // MenuStrip
             // 
-            MenuStrip.BackColor = SystemColors.Control;
             MenuStrip.ImageScalingSize = new Size(20, 20);
+            MenuStrip.Padding = new Padding(8, 4, 8, 4);
             MenuStrip.Items.AddRange(new ToolStripItem[] { ServerToolStripMenuItem, ModeToolStripMenuItem, SubscriptionToolStripMenuItem, OptionsToolStripMenuItem, HelpToolStripMenuItem, ForceExitToolStripMenuItem, AboutToolStripButton, NewVersionLabel, VersionLabel });
             MenuStrip.Location = new Point(0, 0);
             MenuStrip.Name = "MenuStrip";
-            MenuStrip.RenderMode = ToolStripRenderMode.Professional;
-            MenuStrip.Size = new Size(740, 26);
+            MenuStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
+            MenuStrip.Size = new Size(520, 30);
             MenuStrip.TabIndex = 0;
             // 
             // ServerToolStripMenuItem
@@ -347,9 +347,11 @@
             // ConfigurationGroupBox
             // 
             ConfigurationGroupBox.Controls.Add(configLayoutPanel);
-            ConfigurationGroupBox.Location = new Point(3, 3);
+            ConfigurationGroupBox.Location = new Point(0, 0);
+            ConfigurationGroupBox.Margin = new Padding(0, 0, 0, 8);
             ConfigurationGroupBox.Name = "ConfigurationGroupBox";
-            ConfigurationGroupBox.Size = new Size(709, 115);
+            ConfigurationGroupBox.Padding = new Padding(12, 8, 12, 12);
+            ConfigurationGroupBox.Size = new Size(488, 145);
             ConfigurationGroupBox.TabIndex = 1;
             ConfigurationGroupBox.TabStop = false;
             ConfigurationGroupBox.Text = "Configuration";
@@ -360,8 +362,8 @@
             configLayoutPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             configLayoutPanel.ColumnCount = 3;
             configLayoutPanel.ColumnStyles.Add(new ColumnStyle());
-            configLayoutPanel.ColumnStyles.Add(new ColumnStyle());
-            configLayoutPanel.ColumnStyles.Add(new ColumnStyle());
+            configLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            configLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
             configLayoutPanel.Controls.Add(ProfileLabel, 0, 2);
             configLayoutPanel.Controls.Add(ModeLabel, 0, 1);
             configLayoutPanel.Controls.Add(ServerLabel, 0, 0);
@@ -371,18 +373,19 @@
             configLayoutPanel.Controls.Add(tableLayoutPanel2, 2, 0);
             configLayoutPanel.Controls.Add(tableLayoutPanel3, 2, 1);
             configLayoutPanel.Dock = DockStyle.Fill;
-            configLayoutPanel.Location = new Point(3, 19);
+            configLayoutPanel.Location = new Point(12, 25);
             configLayoutPanel.Name = "configLayoutPanel";
             configLayoutPanel.RowCount = 3;
-            configLayoutPanel.RowStyles.Add(new RowStyle());
-            configLayoutPanel.RowStyles.Add(new RowStyle());
-            configLayoutPanel.RowStyles.Add(new RowStyle());
-            configLayoutPanel.Size = new Size(703, 93);
+            configLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            configLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            configLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+            configLayoutPanel.Size = new Size(464, 108);
             configLayoutPanel.TabIndex = 15;
             // 
             // ProfileLabel
             // 
             ProfileLabel.Anchor = AnchorStyles.Left;
+            ProfileLabel.Margin = new Padding(0, 0, 12, 0);
             ProfileLabel.AutoSize = true;
             ProfileLabel.Location = new Point(3, 68);
             ProfileLabel.Name = "ProfileLabel";
@@ -393,6 +396,7 @@
             // ModeLabel
             // 
             ModeLabel.Anchor = AnchorStyles.Left;
+            ModeLabel.Margin = new Padding(0, 0, 12, 0);
             ModeLabel.AutoSize = true;
             ModeLabel.Location = new Point(3, 36);
             ModeLabel.Name = "ModeLabel";
@@ -403,6 +407,7 @@
             // ServerLabel
             // 
             ServerLabel.Anchor = AnchorStyles.Left;
+            ServerLabel.Margin = new Padding(0, 0, 12, 0);
             ServerLabel.AutoSize = true;
             ServerLabel.Location = new Point(3, 6);
             ServerLabel.Name = "ServerLabel";
@@ -412,7 +417,8 @@
             // 
             // ProfileNameText
             // 
-            ProfileNameText.Dock = DockStyle.Fill;
+            ProfileNameText.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ProfileNameText.Margin = new Padding(0, 4, 0, 4);
             ProfileNameText.Location = new Point(54, 63);
             ProfileNameText.Name = "ProfileNameText";
             ProfileNameText.Size = new Size(546, 23);
@@ -420,7 +426,9 @@
             // 
             // ModeComboBox
             // 
-            ModeComboBox.Dock = DockStyle.Fill;
+            ModeComboBox.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ModeComboBox.ItemHeight = 22;
+            ModeComboBox.Margin = new Padding(0, 4, 0, 4);
             ModeComboBox.DrawMode = DrawMode.OwnerDrawFixed;
             ModeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             ModeComboBox.FormattingEnabled = true;
@@ -434,7 +442,9 @@
             // 
             // ServerComboBox
             // 
-            ServerComboBox.Dock = DockStyle.Fill;
+            ServerComboBox.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            ServerComboBox.ItemHeight = 22;
+            ServerComboBox.Margin = new Padding(0, 4, 0, 4);
             ServerComboBox.DrawMode = DrawMode.OwnerDrawFixed;
             ServerComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             ServerComboBox.FormattingEnabled = true;
@@ -449,11 +459,13 @@
             // 
             // tableLayoutPanel2
             // 
+            tableLayoutPanel2.Anchor = AnchorStyles.Left;
             tableLayoutPanel2.ColumnCount = 4;
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel2.Margin = new Padding(8, 0, 0, 0);
             tableLayoutPanel2.Controls.Add(EditServerPictureBox, 0, 0);
             tableLayoutPanel2.Controls.Add(CopyLinkPictureBox, 3, 0);
             tableLayoutPanel2.Controls.Add(DeleteServerPictureBox, 1, 0);
@@ -462,13 +474,14 @@
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 1;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel2.Size = new Size(94, 24);
+            tableLayoutPanel2.Size = new Size(96, 28);
             tableLayoutPanel2.TabIndex = 12;
             // 
             // EditServerPictureBox
             // 
-            EditServerPictureBox.BackColor = SystemColors.Control;
+            EditServerPictureBox.Anchor = AnchorStyles.None;
             EditServerPictureBox.Cursor = Cursors.Hand;
+            EditServerPictureBox.Margin = new Padding(0);
             EditServerPictureBox.Image = Properties.Resources.edit;
             EditServerPictureBox.Location = new Point(3, 3);
             EditServerPictureBox.Name = "EditServerPictureBox";
@@ -480,11 +493,13 @@
             // 
             // CopyLinkPictureBox
             // 
+            CopyLinkPictureBox.Anchor = AnchorStyles.None;
             CopyLinkPictureBox.Cursor = Cursors.Hand;
+            CopyLinkPictureBox.Margin = new Padding(0);
             CopyLinkPictureBox.Image = Properties.Resources.CopyLink;
             CopyLinkPictureBox.Location = new Point(72, 3);
             CopyLinkPictureBox.Name = "CopyLinkPictureBox";
-            CopyLinkPictureBox.Size = new Size(18, 18);
+            CopyLinkPictureBox.Size = new Size(16, 16);
             CopyLinkPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             CopyLinkPictureBox.TabIndex = 14;
             CopyLinkPictureBox.TabStop = false;
@@ -492,7 +507,9 @@
             // 
             // DeleteServerPictureBox
             // 
+            DeleteServerPictureBox.Anchor = AnchorStyles.None;
             DeleteServerPictureBox.Cursor = Cursors.Hand;
+            DeleteServerPictureBox.Margin = new Padding(0);
             DeleteServerPictureBox.Image = Properties.Resources.delete;
             DeleteServerPictureBox.Location = new Point(26, 3);
             DeleteServerPictureBox.Name = "DeleteServerPictureBox";
@@ -504,7 +521,9 @@
             // 
             // SpeedPictureBox
             // 
+            SpeedPictureBox.Anchor = AnchorStyles.None;
             SpeedPictureBox.Cursor = Cursors.Hand;
+            SpeedPictureBox.Margin = new Padding(0);
             SpeedPictureBox.Image = Properties.Resources.speed;
             SpeedPictureBox.Location = new Point(49, 3);
             SpeedPictureBox.Name = "SpeedPictureBox";
@@ -516,23 +535,27 @@
             // 
             // tableLayoutPanel3
             // 
+            tableLayoutPanel3.Anchor = AnchorStyles.Left;
             tableLayoutPanel3.ColumnCount = 4;
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            tableLayoutPanel3.Margin = new Padding(8, 0, 0, 0);
             tableLayoutPanel3.Controls.Add(EditModePictureBox, 0, 0);
             tableLayoutPanel3.Controls.Add(DeleteModePictureBox, 1, 0);
             tableLayoutPanel3.Location = new Point(606, 33);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 1;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Size = new Size(94, 24);
+            tableLayoutPanel3.Size = new Size(96, 28);
             tableLayoutPanel3.TabIndex = 13;
             // 
             // EditModePictureBox
             // 
+            EditModePictureBox.Anchor = AnchorStyles.None;
             EditModePictureBox.Cursor = Cursors.Hand;
+            EditModePictureBox.Margin = new Padding(0);
             EditModePictureBox.Image = Properties.Resources.edit;
             EditModePictureBox.Location = new Point(3, 3);
             EditModePictureBox.Name = "EditModePictureBox";
@@ -544,7 +567,9 @@
             // 
             // DeleteModePictureBox
             // 
+            DeleteModePictureBox.Anchor = AnchorStyles.None;
             DeleteModePictureBox.Cursor = Cursors.Hand;
+            DeleteModePictureBox.Margin = new Padding(0);
             DeleteModePictureBox.Image = Properties.Resources.delete;
             DeleteModePictureBox.Location = new Point(26, 3);
             DeleteModePictureBox.Name = "DeleteModePictureBox";
@@ -558,9 +583,10 @@
             // 
             StatusStrip.ImageScalingSize = new Size(20, 20);
             StatusStrip.Items.AddRange(new ToolStripItem[] { StatusLabel, UsedBandwidthLabel, DownloadSpeedLabel, UploadSpeedLabel, blankToolStripStatusLabel, HttpStatusLabel, NatTypeStatusLabel, NatTypeStatusLightLabel });
-            StatusStrip.Location = new Point(0, 272);
+            StatusStrip.Location = new Point(0, 520);
             StatusStrip.Name = "StatusStrip";
-            StatusStrip.Size = new Size(740, 22);
+            StatusStrip.Padding = new Padding(12, 4, 12, 4);
+            StatusStrip.Size = new Size(520, 28);
             StatusStrip.SizingGrip = false;
             StatusStrip.TabIndex = 2;
             // 
@@ -629,13 +655,12 @@
             // 
             // ControlButton
             // 
-            ControlButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            ControlButton.Location = new Point(631, 3);
+            ControlButton.Anchor = AnchorStyles.Top;
+            ControlButton.Location = new Point(174, 8);
             ControlButton.Name = "ControlButton";
-            ControlButton.Size = new Size(75, 27);
+            ControlButton.Size = new Size(140, 168);
             ControlButton.TabIndex = 3;
             ControlButton.Text = "Start";
-            ControlButton.UseVisualStyleBackColor = true;
             ControlButton.Click += ControlButton_Click;
             // 
             // NotifyIcon
@@ -669,21 +694,22 @@
             // 
             // SettingsButton
             // 
-            SettingsButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            SettingsButton.Location = new Point(1, 3);
+            SettingsButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            SettingsButton.Location = new Point(384, 64);
             SettingsButton.Name = "SettingsButton";
-            SettingsButton.Size = new Size(72, 27);
+            SettingsButton.Size = new Size(104, 32);
             SettingsButton.TabIndex = 4;
             SettingsButton.Text = "Settings";
-            SettingsButton.UseVisualStyleBackColor = true;
             SettingsButton.Click += SettingsButton_Click;
             // 
             // ProfileGroupBox
             // 
             ProfileGroupBox.Controls.Add(ProfileTable);
-            ProfileGroupBox.Location = new Point(3, 124);
+            ProfileGroupBox.Location = new Point(0, 345);
+            ProfileGroupBox.Margin = new Padding(0, 8, 0, 0);
             ProfileGroupBox.Name = "ProfileGroupBox";
-            ProfileGroupBox.Size = new Size(709, 65);
+            ProfileGroupBox.Padding = new Padding(8, 8, 8, 8);
+            ProfileGroupBox.Size = new Size(488, 72);
             ProfileGroupBox.TabIndex = 13;
             ProfileGroupBox.TabStop = false;
             ProfileGroupBox.Text = "Profiles";
@@ -696,12 +722,12 @@
             ProfileTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             ProfileTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             ProfileTable.Dock = DockStyle.Fill;
-            ProfileTable.Location = new Point(3, 19);
+            ProfileTable.Location = new Point(8, 25);
             ProfileTable.Name = "ProfileTable";
             ProfileTable.RowCount = 1;
             ProfileTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             ProfileTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            ProfileTable.Size = new Size(703, 43);
+            ProfileTable.Size = new Size(472, 39);
             ProfileTable.TabIndex = 0;
             // 
             // flowLayoutPanel1
@@ -709,21 +735,24 @@
             flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             flowLayoutPanel1.Controls.Add(ConfigurationGroupBox);
-            flowLayoutPanel1.Controls.Add(ProfileGroupBox);
             flowLayoutPanel1.Controls.Add(ButtomControlContainerControl);
+            flowLayoutPanel1.Controls.Add(ProfileGroupBox);
             flowLayoutPanel1.FlowDirection = FlowDirection.TopDown;
-            flowLayoutPanel1.Location = new Point(12, 29);
+            flowLayoutPanel1.Location = new Point(16, 38);
+            flowLayoutPanel1.Margin = new Padding(16, 8, 16, 16);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(715, 256);
+            flowLayoutPanel1.Size = new Size(488, 417);
+            flowLayoutPanel1.WrapContents = false;
             flowLayoutPanel1.TabIndex = 14;
             // 
             // ButtomControlContainerControl
             // 
             ButtomControlContainerControl.Controls.Add(ControlButton);
             ButtomControlContainerControl.Controls.Add(SettingsButton);
-            ButtomControlContainerControl.Location = new Point(3, 195);
+            ButtomControlContainerControl.Location = new Point(0, 153);
+            ButtomControlContainerControl.Margin = new Padding(0);
             ButtomControlContainerControl.Name = "ButtomControlContainerControl";
-            ButtomControlContainerControl.Size = new Size(706, 58);
+            ButtomControlContainerControl.Size = new Size(488, 176);
             ButtomControlContainerControl.TabIndex = 14;
             ButtomControlContainerControl.TabStop = false;
             ButtomControlContainerControl.Text = "groupBox1";
@@ -732,13 +761,11 @@
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(740, 294);
+            ClientSize = new Size(520, 548);
             Controls.Add(MenuStrip);
             Controls.Add(StatusStrip);
             Controls.Add(flowLayoutPanel1);
-            Font = new Font("微软雅黑", 9F);
+            Font = new Font("Microsoft YaHei UI", 9F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
@@ -781,7 +808,7 @@
         private System.Windows.Forms.ToolStripMenuItem CleanDNSCacheToolStripMenuItem;
         private System.Windows.Forms.TableLayoutPanel configLayoutPanel;
         private System.Windows.Forms.GroupBox ConfigurationGroupBox;
-        private System.Windows.Forms.Button ControlButton;
+        private Theme.ConnectButton ControlButton;
         private System.Windows.Forms.PictureBox CopyLinkPictureBox;
         private System.Windows.Forms.ToolStripMenuItem CreateProcessModeToolStripMenuItem;
         private System.Windows.Forms.PictureBox DeleteModePictureBox;

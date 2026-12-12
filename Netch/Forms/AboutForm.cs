@@ -11,6 +11,7 @@ public partial class AboutForm : Form
     public AboutForm()
     {
         InitializeComponent();
+        Theme.AppTheme.Attach(this);
         Icon = Resources.icon;
     }
 

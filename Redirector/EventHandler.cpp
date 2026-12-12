@@ -1,8 +1,8 @@
 #include "EventHandler.h"
 
-#include "DNSHandler.h"
 #include "TCPHandler.h"
 #include "Utils.h"
+#include "AsyncUdp.h"
 
 #include <optional>
 
@@ -21,9 +21,6 @@ extern atomic<USHORT> tcpListen;
 
 DWORD CurrentID = 0;
 
-mutex udpContextLock;
-map<ENDPOINT_ID, shared_ptr<SocksHelper::UDP>> udpContext;
-
 atomic_ullong UP = { 0 };
 atomic_ullong DL = { 0 };
 
@@ -41,6 +38,7 @@ struct ProcessInfo
 // game, or service -> anti-cheat). Follow the parent chain this far when
 // "filter parent" is enabled.
 constexpr int MaxParentDepth = 6;
+constexpr size_t MaxProcessCacheEntries = 4096;
 
 struct ProcessCacheEntry
 {
@@ -95,6 +93,19 @@ wstring GetProcessNameUncached(DWORD id)
 	}
 
 	wchar_t name[MAX_PATH];
+	// Prefer the DOS path so exact rules match the executable selected in Explorer.
+	if (const auto process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, id))
+	{
+		DWORD length = MAX_PATH;
+		const auto resolved = QueryFullProcessImageNameW(process, 0, name, &length);
+		CloseHandle(process);
+		if (resolved)
+		{
+			wchar_t expanded[MAX_PATH];
+			const auto expandedLength = GetLongPathNameW(name, expanded, MAX_PATH);
+			return expandedLength && expandedLength < MAX_PATH ? expanded : name;
+		}
+	}
 	if (!nf_getProcessNameFromKernel(id, name, MAX_PATH))
 	{
 		if (!nf_getProcessNameW(id, name, MAX_PATH))
@@ -155,8 +166,13 @@ using NtQueryInformationProcessFn = LONG(NTAPI*)(HANDLE, ULONG, PVOID, ULONG, PU
 // Toolhelp snapshot of every process on the system.
 bool QueryProcessLineage(DWORD id, DWORD& parentId, ULONGLONG& createTime)
 {
-	static const auto query = reinterpret_cast<NtQueryInformationProcessFn>(
-		GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "NtQueryInformationProcess"));
+	static const auto query = [] {
+		NtQueryInformationProcessFn function{};
+		const auto address = GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "NtQueryInformationProcess");
+		static_assert(sizeof(function) == sizeof(address));
+		memcpy(&function, &address, sizeof(function));
+		return function;
+	}();
 
 	const auto handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, id);
 	if (handle == NULL)
@@ -251,6 +267,14 @@ ProcessInfo LoadProcessInfo(DWORD id, bool includeParent)
 	}
 
 	ProcessCacheEntry entry;
+	// Process churn must not accumulate an unbounded number of process handles.
+	// Eviction changes only caching; classification is recomputed on the next hit.
+	if (processCache.size() >= MaxProcessCacheEntries)
+	{
+		auto victim = processCache.begin();
+		CloseHandle(victim->second.processHandle);
+		processCache.erase(victim);
+	}
 	entry.info = info;
 	entry.processHandle = processHandle;
 	processCache.emplace(id, move(entry));
@@ -340,7 +364,7 @@ void eh_clearProcessCache()
 	lock_guard<mutex> lg(processCacheLock);
 	for (auto& [id, entry] : processCache)
 	{
-		UNREFERENCED_PARAMETER(id);
+		(void)id;
 		if (entry.processHandle != NULL)
 			CloseHandle(entry.processHandle);
 	}
@@ -352,11 +376,14 @@ bool eh_init()
 	eh_clearProcessCache();
 	CurrentID = GetCurrentProcessId();
 
-	if (!DNSHandler::INIT())
+	if (!AsyncUdp::INIT())
 		return false;
 
 	if (!TCPHandler::INIT())
+	{
+		AsyncUdp::FREE();
 		return false;
+	}
 
 	return true;
 }
@@ -364,19 +391,19 @@ bool eh_init()
 void eh_free()
 {
 	TCPHandler::FREE();
-	DNSHandler::FREE();
-
-	map<ENDPOINT_ID, shared_ptr<SocksHelper::UDP>> connections;
-	{
-		lock_guard<mutex> lg(udpContextLock);
-		connections.swap(udpContext);
-	}
-	for (const auto& connection : connections)
-		connection.second->Stop();
+	AsyncUdp::FREE();
+	TCPHandler::RELEASE();
+	AsyncUdp::RELEASE();
 	eh_clearProcessCache();
 
 	UP = 0;
 	DL = 0;
+}
+
+void eh_stop()
+{
+	AsyncUdp::FREE();
+	TCPHandler::FREE();
 }
 
 void threadStart()
@@ -436,23 +463,30 @@ void tcpConnectRequest(ENDPOINT_ID id, PNF_TCP_CONN_INFO info)
 
 	SOCKADDR_IN6 remote;
 	memcpy(&remote, info->remoteAddress, sizeof(SOCKADDR_IN6));
+	if (!TCPHandler::CreateHandler(id, client, remote))
+	{
+		info->filteringFlag = NF_BLOCK;
+		return;
+	}
 
 	if (info->ip_family == AF_INET)
 	{
-		auto addr = (PSOCKADDR_IN)info->remoteAddress;
-		addr->sin_family = AF_INET;
-		addr->sin_addr.S_un.S_addr = htonl(INADDR_LOOPBACK);
-		addr->sin_port = tcpListen;
+		SOCKADDR_IN addr{};
+		addr.sin_family = AF_INET;
+		addr.sin_addr.S_un.S_addr = htonl(INADDR_LOOPBACK);
+		addr.sin_port = tcpListen;
+		memcpy(info->remoteAddress, &addr, sizeof(addr));
 	}
 
 	if (info->ip_family == AF_INET6)
 	{
-		auto addr = (PSOCKADDR_IN6)info->remoteAddress;
-		IN6ADDR_SETLOOPBACK(addr);
-		addr->sin6_port = tcpListen;
+		SOCKADDR_IN6 addr{};
+		addr.sin6_family = AF_INET6;
+		IN6ADDR_SETLOOPBACK(&addr);
+		addr.sin6_port = tcpListen;
+		memcpy(info->remoteAddress, &addr, sizeof(addr));
 	}
 
-	TCPHandler::CreateHandler(client, remote);
 	REDIRECTOR_TRACE_W("[Redirector][EventHandler][tcpConnectRequest][" << id << "][" << info->processId << "] " << ConvertIP((PSOCKADDR)&client) << " -> " << ConvertIP((PSOCKADDR)&remote));
 }
 
@@ -490,54 +524,31 @@ void tcpReceive(ENDPOINT_ID id, const char* buffer, int length)
 
 void tcpClosed(ENDPOINT_ID id, PNF_TCP_CONN_INFO info)
 {
-	SOCKADDR_IN6 client;
-	memcpy(&client, info->localAddress, sizeof(SOCKADDR_IN6));
-
-	TCPHandler::DeleteHandler(client);
+	UNREFERENCED_PARAMETER(info);
+	TCPHandler::DeleteHandler(id);
 
 	REDIRECTOR_TRACE("[Redirector][EventHandler][tcpClosed][%llu][%lu]\n", id, info->processId);
 }
 
 void udpCreated(ENDPOINT_ID id, PNF_UDP_CONN_INFO info)
 {
-	if (CurrentID == info->processId)
-	{
-		nf_udpDisableFiltering(id);
-		return;
-	}
-
-	if (!filterUDP)
-	{
-		if (!filterDNS) nf_udpDisableFiltering(id);
-
-		REDIRECTOR_TRACE_W("[Redirector][EventHandler][udpCreated][" << id << "][" << info->processId << "][!filterUDP] " << LoadProcessInfo(info->processId, false).name);
-		return;
-	}
-
-	const auto decision = ClassifyProcess(info->processId);
-
-	if (decision.bypass)
-	{
-		if (dnsOnly) nf_udpDisableFiltering(id);
-
-		REDIRECTOR_TRACE_W("[Redirector][EventHandler][udpCreated][" << id << "][" << info->processId << "][checkBypassName] " << decision.info.name);
-		return;
-	}
-
-	if (!decision.handle)
-	{
-		if (dnsOnly) nf_udpDisableFiltering(id);
-
-		REDIRECTOR_TRACE_W("[Redirector][EventHandler][udpCreated][" << id << "][" << info->processId << "][!checkHandleName] " << decision.info.name);
-		return;
-	}
-
-	REDIRECTOR_TRACE_W("[Redirector][EventHandler][udpCreated][" << id << "][" << info->processId << "] " << decision.info.name);
-
-	lock_guard<mutex> lg(udpContextLock);
-	udpContext[id] = make_shared<SocksHelper::UDP>();
+    if (CurrentID == info->processId)
+    {
+        nf_udpDisableFiltering(id);
+        return;
+    }
+    const auto decision = ClassifyProcess(info->processId);
+    const bool proxyGame = filterUDP && !decision.bypass && decision.handle;
+    const bool redirectDns = filterDNS && (!dnsOnly || proxyGame);
+    if (!proxyGame && !redirectDns)
+    {
+        nf_udpDisableFiltering(id);
+        return;
+    }
+    // Failed admission is fail-closed: unknown endpoints are dropped by Send,
+    // never silently sent directly when the bounded endpoint table is full.
+    AsyncUdp::Open(id, proxyGame, redirectDns, info->localAddress);
 }
-
 void udpConnectRequest(ENDPOINT_ID id, PNF_UDP_CONN_REQUEST info)
 {
 	UNREFERENCED_PARAMETER(id);
@@ -551,75 +562,11 @@ void udpCanSend(ENDPOINT_ID id)
 
 void udpSend(ENDPOINT_ID id, const unsigned char* target, const char* buffer, int length, PNF_UDP_OPTIONS options)
 {
-	if (DNSHandler::IsDNS((PSOCKADDR_IN6)target))
-	{
-		if (!filterDNS)
-		{
-			nf_udpPostSend(id, target, buffer, length, options);
-
-			REDIRECTOR_TRACE_W("[Redirector][EventHandler][udpSend][" << id << "] B DNS to " << ConvertIP((PSOCKADDR)target));
-			return;
-		}
-		else
-		{
-			UP += length;
-			DNSHandler::CreateHandler(id, (PSOCKADDR_IN6)target, buffer, length, options);
-
-			REDIRECTOR_TRACE_W("[Redirector][EventHandler][udpSend][" << id << "] H DNS to " << ConvertIP((PSOCKADDR)target));
-			return;
-		}
-	}
-
-	shared_ptr<SocksHelper::UDP> remote;
-	{
-		lock_guard<mutex> lg(udpContextLock);
-		auto it = udpContext.find(id);
-		if (it != udpContext.end())
-		{
-			// If the SOCKS control connection died, retry with a fresh
-			// association, but avoid reconnecting once per packet while the
-			// proxy is unavailable.
-			if (it->second->stopping && it->second->CanRetry())
-				it->second = make_shared<SocksHelper::UDP>();
-			else if (it->second->stopping)
-				return;
-			remote = it->second;
-		}
-	}
-	if (!remote)
-	{
-		nf_udpPostSend(id, target, buffer, length, options);
-		return;
-	}
-	// Serialize session creation and sends for the same UDP endpoint.
-	lock_guard<mutex> sendGuard(remote->sendLock);
-	if (remote->stopping)
-		return;
-
-	if (remote->tcpSocket == INVALID_SOCKET && !remote->Associate())
-	{
-		remote->Stop();
-		return;
-	}
-
-	if (remote->udpSocket == INVALID_SOCKET)
-	{
-		if (!remote->CreateUDP())
-		{
-			remote->Stop();
-			return;
-		}
-
-		auto option = (PNF_UDP_OPTIONS)new char[sizeof(NF_UDP_OPTIONS) + options->optionsLength]();
-		memcpy(option, options, sizeof(NF_UDP_OPTIONS) + options->optionsLength - 1);
-
-		thread(udpReceiveHandler, id, remote, option).detach();
-	}
-
-	if (remote->Send((PSOCKADDR_IN6)target, buffer, length) == length)
-		UP += length;
+    // Bounded copy/admission only. Handshake, DNS, UDP sends and receives are
+    // performed by the Asio executor, never by this Netfilter callback.
+    if (!AsyncUdp::Send(id, target, buffer, length, options))
+        nf_udpPostSend(id, target, buffer, length, options);
 }
-
 void udpCanReceive(ENDPOINT_ID id)
 {
 	UNREFERENCED_PARAMETER(id);
@@ -632,48 +579,6 @@ void udpReceive(ENDPOINT_ID id, const unsigned char* target, const char* buffer,
 
 void udpClosed(ENDPOINT_ID id, PNF_UDP_CONN_INFO info)
 {
-	UNREFERENCED_PARAMETER(info);
-
-	REDIRECTOR_TRACE("[Redirector][EventHandler][udpClosed][%llu]\n", id);
-
-	shared_ptr<SocksHelper::UDP> remote;
-	{
-		lock_guard<mutex> lg(udpContextLock);
-		auto it = udpContext.find(id);
-		if (it != udpContext.end())
-		{
-			remote = it->second;
-			udpContext.erase(it);
-		}
-	}
-	if (remote)
-	{
-		remote->Stop();
-	}
-}
-
-void udpReceiveHandler(ENDPOINT_ID id, shared_ptr<SocksHelper::UDP> remote, PNF_UDP_OPTIONS options)
-{
-	BoostRelayThread();
-
-	// SOCKS5 adds up to 22 bytes before the game payload. Keep a full
-	// datagram per association so a large packet cannot tear down the relay.
-	vector<char> buffer(65535);
-
-	while (!remote->stopping && remote->tcpSocket != INVALID_SOCKET && remote->udpSocket != INVALID_SOCKET)
-	{
-		SOCKADDR_IN6 target;
-		int payloadOffset = 0;
-
-		int length = remote->Read(&target, buffer.data(), static_cast<int>(buffer.size()), &payloadOffset, NULL);
-		if (length == SOCKET_ERROR)
-			break;
-
-		DL += length;
-
-		nf_udpPostReceive(id, (unsigned char*)&target, buffer.data() + payloadOffset, length, options);
-	}
-
-	remote->Stop();
-	delete[] options;
+    UNREFERENCED_PARAMETER(info);
+    AsyncUdp::Close(id);
 }

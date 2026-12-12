@@ -36,7 +36,7 @@
             // ChannelLabel
             // 
             this.ChannelLabel.AutoSize = true;
-            this.ChannelLabel.Location = new System.Drawing.Point(116, 215);
+            this.ChannelLabel.Location = new System.Drawing.Point(112, 200);
             this.ChannelLabel.Name = "ChannelLabel";
             this.ChannelLabel.Size = new System.Drawing.Size(113, 17);
             this.ChannelLabel.TabIndex = 5;
@@ -48,9 +48,9 @@
             // 
             this.NetchPictureBox.Cursor = System.Windows.Forms.Cursors.Hand;
             this.NetchPictureBox.Image = global::Netch.Properties.Resources.Netch;
-            this.NetchPictureBox.Location = new System.Drawing.Point(72, 12);
+            this.NetchPictureBox.Location = new System.Drawing.Point(89, 24);
             this.NetchPictureBox.Name = "NetchPictureBox";
-            this.NetchPictureBox.Size = new System.Drawing.Size(200, 200);
+            this.NetchPictureBox.Size = new System.Drawing.Size(160, 160);
             this.NetchPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.NetchPictureBox.TabIndex = 0;
             this.NetchPictureBox.TabStop = false;
@@ -60,12 +60,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(338, 244);
+            this.ClientSize = new System.Drawing.Size(338, 240);
             this.Controls.Add(this.ChannelLabel);
             this.Controls.Add(this.NetchPictureBox);
             this.Font = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.MaximizeBox = false;
             this.Name = "AboutForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

@@ -26,15 +26,19 @@
     <ClCompile Include="Utils.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="SocksHelper.cpp">
+    <ClCompile Include="AsyncUdp.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="TCPHandler.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="DNSHandler.cpp">
+    <ClCompile Include="..\Native\src\core\SocksDatagram.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="..\Native\src\io\DirectUdp.cpp"><Filter>Source</Filter></ClCompile>
+    <ClCompile Include="..\Native\src\io\Socks5Udp.cpp"><Filter>Source</Filter></ClCompile>
+    <ClCompile Include="..\Native\src\io\UdpForwarder.cpp"><Filter>Source</Filter></ClCompile>
+    <ClCompile Include="..\Native\src\io\TcpForwarder.cpp"><Filter>Source</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EventHandler.h">
@@ -55,7 +59,7 @@
     <ClInclude Include="TCPHandler.h">
       <Filter>Header</Filter>
     </ClInclude>
-    <ClInclude Include="DNSHandler.h">
+    <ClInclude Include="AsyncUdp.h">
       <Filter>Header</Filter>
     </ClInclude>
   </ItemGroup>

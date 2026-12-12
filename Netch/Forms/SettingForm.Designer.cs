@@ -31,7 +31,12 @@ namespace Netch.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            components = new Container();
+            components = new Container();
+            GeneralGroupBox = new System.Windows.Forms.GroupBox();
+            V2RayGroupBox = new System.Windows.Forms.GroupBox();
+            AioDNSGroupBox = new System.Windows.Forms.GroupBox();
+            OtherGroupBox = new System.Windows.Forms.GroupBox();
+            NFGroupBox = new System.Windows.Forms.GroupBox();
             TabControl = new TabControl();
             GeneralTabPage = new TabPage();
             OutboundDNSTextBox = new TextBox();
@@ -157,40 +162,40 @@ namespace Netch.Forms
             TabControl.Location = new Point(3, 3);
             TabControl.Name = "TabControl";
             TabControl.SelectedIndex = 0;
-            TabControl.Size = new Size(503, 323);
+            TabControl.Size = new System.Drawing.Size(558, 433);
             TabControl.TabIndex = 0;
             // 
             // GeneralTabPage
             // 
-            GeneralTabPage.BackColor = SystemColors.ButtonFace;
-            GeneralTabPage.Controls.Add(OutboundDNSTextBox);
+            GeneralTabPage.Controls.Add(GeneralGroupBox);
+            GeneralGroupBox.Controls.Add(OutboundDNSTextBox);
             GeneralTabPage.Controls.Add(PortGroupBox);
-            GeneralTabPage.Controls.Add(OutboundDNSLabel);
-            GeneralTabPage.Controls.Add(ServerPingTypeLabel);
-            GeneralTabPage.Controls.Add(ICMPingRadioBtn);
-            GeneralTabPage.Controls.Add(TCPingRadioBtn);
-            GeneralTabPage.Controls.Add(ProfileCountLabel);
-            GeneralTabPage.Controls.Add(ProfileCountTextBox);
-            GeneralTabPage.Controls.Add(DetectionTickLabel);
-            GeneralTabPage.Controls.Add(DetectionTickTextBox);
-            GeneralTabPage.Controls.Add(StartedPingLabel);
-            GeneralTabPage.Controls.Add(StartedPingIntervalTextBox);
-            GeneralTabPage.Controls.Add(STUNServerLabel);
-            GeneralTabPage.Controls.Add(STUN_ServerComboBox);
-            GeneralTabPage.Controls.Add(LanguageLabel);
-            GeneralTabPage.Controls.Add(LanguageComboBox);
+            GeneralGroupBox.Controls.Add(OutboundDNSLabel);
+            GeneralGroupBox.Controls.Add(ServerPingTypeLabel);
+            GeneralGroupBox.Controls.Add(ICMPingRadioBtn);
+            GeneralGroupBox.Controls.Add(TCPingRadioBtn);
+            GeneralGroupBox.Controls.Add(ProfileCountLabel);
+            GeneralGroupBox.Controls.Add(ProfileCountTextBox);
+            GeneralGroupBox.Controls.Add(DetectionTickLabel);
+            GeneralGroupBox.Controls.Add(DetectionTickTextBox);
+            GeneralGroupBox.Controls.Add(StartedPingLabel);
+            GeneralGroupBox.Controls.Add(StartedPingIntervalTextBox);
+            GeneralGroupBox.Controls.Add(STUNServerLabel);
+            GeneralGroupBox.Controls.Add(STUN_ServerComboBox);
+            GeneralGroupBox.Controls.Add(LanguageLabel);
+            GeneralGroupBox.Controls.Add(LanguageComboBox);
             GeneralTabPage.Location = new Point(4, 29);
             GeneralTabPage.Name = "GeneralTabPage";
-            GeneralTabPage.Padding = new Padding(3);
-            GeneralTabPage.Size = new Size(495, 290);
+            GeneralTabPage.Padding = new System.Windows.Forms.Padding(0);
+            GeneralTabPage.Size = new System.Drawing.Size(550, 400);
             GeneralTabPage.TabIndex = 0;
             GeneralTabPage.Text = "General";
             // 
             // OutboundDNSTextBox
             // 
-            OutboundDNSTextBox.Location = new Point(267, 98);
+            OutboundDNSTextBox.Location = new System.Drawing.Point(200, 44);
             OutboundDNSTextBox.Name = "OutboundDNSTextBox";
-            OutboundDNSTextBox.Size = new Size(164, 23);
+            OutboundDNSTextBox.Size = new System.Drawing.Size(280, 23);
             OutboundDNSTextBox.TabIndex = 15;
             // 
             // PortGroupBox
@@ -198,9 +203,9 @@ namespace Netch.Forms
             PortGroupBox.Controls.Add(Socks5PortLabel);
             PortGroupBox.Controls.Add(Socks5PortTextBox);
             PortGroupBox.Controls.Add(AllowDevicesCheckBox);
-            PortGroupBox.Location = new Point(8, 6);
+            PortGroupBox.Location = new System.Drawing.Point(0, 16);
             PortGroupBox.Name = "PortGroupBox";
-            PortGroupBox.Size = new Size(241, 115);
+            PortGroupBox.Size = new System.Drawing.Size(550, 100);
             PortGroupBox.TabIndex = 0;
             PortGroupBox.TabStop = false;
             PortGroupBox.Text = "Local Port";
@@ -208,7 +213,7 @@ namespace Netch.Forms
             // Socks5PortLabel
             // 
             Socks5PortLabel.AutoSize = true;
-            Socks5PortLabel.Location = new Point(9, 25);
+            Socks5PortLabel.Location = new System.Drawing.Point(16, 36);
             Socks5PortLabel.Name = "Socks5PortLabel";
             Socks5PortLabel.Size = new Size(44, 17);
             Socks5PortLabel.TabIndex = 0;
@@ -216,16 +221,16 @@ namespace Netch.Forms
             // 
             // Socks5PortTextBox
             // 
-            Socks5PortTextBox.Location = new Point(120, 22);
+            Socks5PortTextBox.Location = new System.Drawing.Point(200, 32);
             Socks5PortTextBox.Name = "Socks5PortTextBox";
-            Socks5PortTextBox.Size = new Size(90, 23);
+            Socks5PortTextBox.Size = new System.Drawing.Size(96, 23);
             Socks5PortTextBox.TabIndex = 1;
             Socks5PortTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // AllowDevicesCheckBox
             // 
             AllowDevicesCheckBox.AutoSize = true;
-            AllowDevicesCheckBox.Location = new Point(6, 84);
+            AllowDevicesCheckBox.Location = new System.Drawing.Point(16, 66);
             AllowDevicesCheckBox.Name = "AllowDevicesCheckBox";
             AllowDevicesCheckBox.Size = new Size(206, 21);
             AllowDevicesCheckBox.TabIndex = 4;
@@ -236,7 +241,7 @@ namespace Netch.Forms
             // OutboundDNSLabel
             // 
             OutboundDNSLabel.AutoSize = true;
-            OutboundDNSLabel.Location = new Point(268, 75);
+            OutboundDNSLabel.Location = new System.Drawing.Point(16, 48);
             OutboundDNSLabel.Name = "OutboundDNSLabel";
             OutboundDNSLabel.Size = new Size(97, 17);
             OutboundDNSLabel.TabIndex = 2;
@@ -245,7 +250,7 @@ namespace Netch.Forms
             // ServerPingTypeLabel
             // 
             ServerPingTypeLabel.AutoSize = true;
-            ServerPingTypeLabel.Location = new Point(267, 15);
+            ServerPingTypeLabel.Location = new System.Drawing.Point(16, 16);
             ServerPingTypeLabel.Name = "ServerPingTypeLabel";
             ServerPingTypeLabel.Size = new Size(86, 17);
             ServerPingTypeLabel.TabIndex = 2;
@@ -254,7 +259,7 @@ namespace Netch.Forms
             // ICMPingRadioBtn
             // 
             ICMPingRadioBtn.AutoSize = true;
-            ICMPingRadioBtn.Location = new Point(268, 34);
+            ICMPingRadioBtn.Location = new System.Drawing.Point(200, 14);
             ICMPingRadioBtn.Name = "ICMPingRadioBtn";
             ICMPingRadioBtn.Size = new Size(75, 21);
             ICMPingRadioBtn.TabIndex = 3;
@@ -265,7 +270,7 @@ namespace Netch.Forms
             // TCPingRadioBtn
             // 
             TCPingRadioBtn.AutoSize = true;
-            TCPingRadioBtn.Location = new Point(366, 35);
+            TCPingRadioBtn.Location = new System.Drawing.Point(320, 14);
             TCPingRadioBtn.Name = "TCPingRadioBtn";
             TCPingRadioBtn.Size = new Size(66, 21);
             TCPingRadioBtn.TabIndex = 4;
@@ -276,7 +281,7 @@ namespace Netch.Forms
             // ProfileCountLabel
             // 
             ProfileCountLabel.AutoSize = true;
-            ProfileCountLabel.Location = new Point(15, 140);
+            ProfileCountLabel.Location = new System.Drawing.Point(16, 80);
             ProfileCountLabel.Name = "ProfileCountLabel";
             ProfileCountLabel.Size = new Size(83, 17);
             ProfileCountLabel.TabIndex = 5;
@@ -284,16 +289,16 @@ namespace Netch.Forms
             // 
             // ProfileCountTextBox
             // 
-            ProfileCountTextBox.Location = new Point(182, 137);
+            ProfileCountTextBox.Location = new System.Drawing.Point(200, 76);
             ProfileCountTextBox.Name = "ProfileCountTextBox";
-            ProfileCountTextBox.Size = new Size(70, 23);
+            ProfileCountTextBox.Size = new System.Drawing.Size(96, 23);
             ProfileCountTextBox.TabIndex = 6;
             ProfileCountTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // DetectionTickLabel
             // 
             DetectionTickLabel.AutoSize = true;
-            DetectionTickLabel.Location = new Point(15, 170);
+            DetectionTickLabel.Location = new System.Drawing.Point(16, 112);
             DetectionTickLabel.Name = "DetectionTickLabel";
             DetectionTickLabel.Size = new Size(117, 17);
             DetectionTickLabel.TabIndex = 7;
@@ -301,16 +306,16 @@ namespace Netch.Forms
             // 
             // DetectionTickTextBox
             // 
-            DetectionTickTextBox.Location = new Point(182, 167);
+            DetectionTickTextBox.Location = new System.Drawing.Point(200, 108);
             DetectionTickTextBox.Name = "DetectionTickTextBox";
-            DetectionTickTextBox.Size = new Size(70, 23);
+            DetectionTickTextBox.Size = new System.Drawing.Size(96, 23);
             DetectionTickTextBox.TabIndex = 8;
             DetectionTickTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // StartedPingLabel
             // 
             StartedPingLabel.AutoSize = true;
-            StartedPingLabel.Location = new Point(15, 200);
+            StartedPingLabel.Location = new System.Drawing.Point(16, 144);
             StartedPingLabel.Name = "StartedPingLabel";
             StartedPingLabel.Size = new Size(153, 17);
             StartedPingLabel.TabIndex = 9;
@@ -318,16 +323,16 @@ namespace Netch.Forms
             // 
             // StartedPingIntervalTextBox
             // 
-            StartedPingIntervalTextBox.Location = new Point(182, 197);
+            StartedPingIntervalTextBox.Location = new System.Drawing.Point(200, 140);
             StartedPingIntervalTextBox.Name = "StartedPingIntervalTextBox";
-            StartedPingIntervalTextBox.Size = new Size(70, 23);
+            StartedPingIntervalTextBox.Size = new System.Drawing.Size(96, 23);
             StartedPingIntervalTextBox.TabIndex = 10;
             StartedPingIntervalTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // STUNServerLabel
             // 
             STUNServerLabel.AutoSize = true;
-            STUNServerLabel.Location = new Point(15, 230);
+            STUNServerLabel.Location = new System.Drawing.Point(16, 176);
             STUNServerLabel.Name = "STUNServerLabel";
             STUNServerLabel.Size = new Size(82, 17);
             STUNServerLabel.TabIndex = 11;
@@ -336,15 +341,15 @@ namespace Netch.Forms
             // STUN_ServerComboBox
             // 
             STUN_ServerComboBox.AutoCompleteMode = AutoCompleteMode.Suggest;
-            STUN_ServerComboBox.Location = new Point(182, 227);
+            STUN_ServerComboBox.Location = new System.Drawing.Point(200, 171);
             STUN_ServerComboBox.Name = "STUN_ServerComboBox";
-            STUN_ServerComboBox.Size = new Size(264, 25);
+            STUN_ServerComboBox.Size = new System.Drawing.Size(280, 25);
             STUN_ServerComboBox.TabIndex = 12;
             // 
             // LanguageLabel
             // 
             LanguageLabel.AutoSize = true;
-            LanguageLabel.Location = new Point(15, 260);
+            LanguageLabel.Location = new System.Drawing.Point(16, 208);
             LanguageLabel.Name = "LanguageLabel";
             LanguageLabel.Size = new Size(65, 17);
             LanguageLabel.TabIndex = 13;
@@ -354,36 +359,36 @@ namespace Netch.Forms
             // 
             LanguageComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             LanguageComboBox.FormattingEnabled = true;
-            LanguageComboBox.Location = new Point(182, 257);
+            LanguageComboBox.Location = new System.Drawing.Point(200, 203);
             LanguageComboBox.Name = "LanguageComboBox";
-            LanguageComboBox.Size = new Size(110, 25);
+            LanguageComboBox.Size = new System.Drawing.Size(160, 25);
             LanguageComboBox.TabIndex = 14;
             // 
             // NFTabPage
             // 
-            NFTabPage.BackColor = SystemColors.ButtonFace;
-            NFTabPage.Controls.Add(FilterTCPCheckBox);
-            NFTabPage.Controls.Add(FilterUDPCheckBox);
-            NFTabPage.Controls.Add(FilterICMPCheckBox);
-            NFTabPage.Controls.Add(DNSHijackLabel);
-            NFTabPage.Controls.Add(ICMPDelayLabel);
-            NFTabPage.Controls.Add(ICMPDelayTextBox);
-            NFTabPage.Controls.Add(FilterDNSCheckBox);
-            NFTabPage.Controls.Add(DNSHijackHostTextBox);
-            NFTabPage.Controls.Add(HandleProcDNSCheckBox);
-            NFTabPage.Controls.Add(DNSProxyCheckBox);
-            NFTabPage.Controls.Add(ChildProcessHandleCheckBox);
+            NFTabPage.Controls.Add(NFGroupBox);
+            NFGroupBox.Controls.Add(FilterTCPCheckBox);
+            NFGroupBox.Controls.Add(FilterUDPCheckBox);
+            NFGroupBox.Controls.Add(FilterICMPCheckBox);
+            NFGroupBox.Controls.Add(DNSHijackLabel);
+            NFGroupBox.Controls.Add(ICMPDelayLabel);
+            NFGroupBox.Controls.Add(ICMPDelayTextBox);
+            NFGroupBox.Controls.Add(FilterDNSCheckBox);
+            NFGroupBox.Controls.Add(DNSHijackHostTextBox);
+            NFGroupBox.Controls.Add(HandleProcDNSCheckBox);
+            NFGroupBox.Controls.Add(DNSProxyCheckBox);
+            NFGroupBox.Controls.Add(ChildProcessHandleCheckBox);
             NFTabPage.Location = new Point(4, 29);
             NFTabPage.Name = "NFTabPage";
-            NFTabPage.Padding = new Padding(3);
-            NFTabPage.Size = new Size(495, 290);
+            NFTabPage.Padding = new System.Windows.Forms.Padding(0);
+            NFTabPage.Size = new System.Drawing.Size(550, 400);
             NFTabPage.TabIndex = 1;
             NFTabPage.Text = "Process Mode";
             // 
             // FilterTCPCheckBox
             // 
             FilterTCPCheckBox.AutoSize = true;
-            FilterTCPCheckBox.Location = new Point(16, 16);
+            FilterTCPCheckBox.Location = new System.Drawing.Point(16, 14);
             FilterTCPCheckBox.Name = "FilterTCPCheckBox";
             FilterTCPCheckBox.Size = new Size(94, 21);
             FilterTCPCheckBox.TabIndex = 1;
@@ -393,7 +398,7 @@ namespace Netch.Forms
             // FilterUDPCheckBox
             // 
             FilterUDPCheckBox.AutoSize = true;
-            FilterUDPCheckBox.Location = new Point(216, 16);
+            FilterUDPCheckBox.Location = new System.Drawing.Point(266, 14);
             FilterUDPCheckBox.Name = "FilterUDPCheckBox";
             FilterUDPCheckBox.Size = new Size(97, 21);
             FilterUDPCheckBox.TabIndex = 2;
@@ -403,7 +408,7 @@ namespace Netch.Forms
             // FilterICMPCheckBox
             // 
             FilterICMPCheckBox.AutoSize = true;
-            FilterICMPCheckBox.Location = new Point(16, 48);
+            FilterICMPCheckBox.Location = new System.Drawing.Point(16, 46);
             FilterICMPCheckBox.Name = "FilterICMPCheckBox";
             FilterICMPCheckBox.Size = new Size(103, 21);
             FilterICMPCheckBox.TabIndex = 3;
@@ -413,7 +418,7 @@ namespace Netch.Forms
             // DNSHijackLabel
             // 
             DNSHijackLabel.AutoSize = true;
-            DNSHijackLabel.Location = new Point(48, 144);
+            DNSHijackLabel.Location = new System.Drawing.Point(16, 144);
             DNSHijackLabel.Name = "DNSHijackLabel";
             DNSHijackLabel.Size = new Size(34, 17);
             DNSHijackLabel.TabIndex = 3;
@@ -422,7 +427,7 @@ namespace Netch.Forms
             // ICMPDelayLabel
             // 
             ICMPDelayLabel.AutoSize = true;
-            ICMPDelayLabel.Location = new Point(48, 80);
+            ICMPDelayLabel.Location = new System.Drawing.Point(16, 80);
             ICMPDelayLabel.Name = "ICMPDelayLabel";
             ICMPDelayLabel.Size = new Size(99, 17);
             ICMPDelayLabel.TabIndex = 3;
@@ -431,16 +436,16 @@ namespace Netch.Forms
             // ICMPDelayTextBox
             // 
             ICMPDelayTextBox.DataBindings.Add(new Binding("Enabled", FilterICMPCheckBox, "Checked", true));
-            ICMPDelayTextBox.Location = new Point(216, 80);
+            ICMPDelayTextBox.Location = new System.Drawing.Point(200, 76);
             ICMPDelayTextBox.Name = "ICMPDelayTextBox";
-            ICMPDelayTextBox.Size = new Size(98, 23);
+            ICMPDelayTextBox.Size = new System.Drawing.Size(96, 23);
             ICMPDelayTextBox.TabIndex = 4;
             ICMPDelayTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // FilterDNSCheckBox
             // 
             FilterDNSCheckBox.AutoSize = true;
-            FilterDNSCheckBox.Location = new Point(16, 112);
+            FilterDNSCheckBox.Location = new System.Drawing.Point(16, 110);
             FilterDNSCheckBox.Name = "FilterDNSCheckBox";
             FilterDNSCheckBox.Size = new Size(191, 21);
             FilterDNSCheckBox.TabIndex = 5;
@@ -450,9 +455,9 @@ namespace Netch.Forms
             // DNSHijackHostTextBox
             // 
             DNSHijackHostTextBox.DataBindings.Add(new Binding("Enabled", FilterDNSCheckBox, "Checked", true));
-            DNSHijackHostTextBox.Location = new Point(216, 144);
+            DNSHijackHostTextBox.Location = new System.Drawing.Point(200, 140);
             DNSHijackHostTextBox.Name = "DNSHijackHostTextBox";
-            DNSHijackHostTextBox.Size = new Size(191, 23);
+            DNSHijackHostTextBox.Size = new System.Drawing.Size(280, 23);
             DNSHijackHostTextBox.TabIndex = 6;
             DNSHijackHostTextBox.TextAlign = HorizontalAlignment.Center;
             // 
@@ -460,7 +465,7 @@ namespace Netch.Forms
             // 
             HandleProcDNSCheckBox.AutoSize = true;
             HandleProcDNSCheckBox.DataBindings.Add(new Binding("Enabled", FilterDNSCheckBox, "Checked", true));
-            HandleProcDNSCheckBox.Location = new Point(16, 176);
+            HandleProcDNSCheckBox.Location = new System.Drawing.Point(16, 174);
             HandleProcDNSCheckBox.Name = "HandleProcDNSCheckBox";
             HandleProcDNSCheckBox.Size = new Size(208, 21);
             HandleProcDNSCheckBox.TabIndex = 7;
@@ -471,7 +476,7 @@ namespace Netch.Forms
             // 
             DNSProxyCheckBox.AutoSize = true;
             DNSProxyCheckBox.DataBindings.Add(new Binding("Enabled", FilterDNSCheckBox, "Checked", true));
-            DNSProxyCheckBox.Location = new Point(16, 208);
+            DNSProxyCheckBox.Location = new System.Drawing.Point(16, 206);
             DNSProxyCheckBox.Name = "DNSProxyCheckBox";
             DNSProxyCheckBox.Size = new Size(185, 21);
             DNSProxyCheckBox.TabIndex = 8;
@@ -481,7 +486,7 @@ namespace Netch.Forms
             // ChildProcessHandleCheckBox
             // 
             ChildProcessHandleCheckBox.AutoSize = true;
-            ChildProcessHandleCheckBox.Location = new Point(16, 240);
+            ChildProcessHandleCheckBox.Location = new System.Drawing.Point(16, 238);
             ChildProcessHandleCheckBox.Name = "ChildProcessHandleCheckBox";
             ChildProcessHandleCheckBox.Size = new Size(149, 21);
             ChildProcessHandleCheckBox.TabIndex = 9;
@@ -490,13 +495,12 @@ namespace Netch.Forms
             // 
             // WinTUNTabPage
             // 
-            WinTUNTabPage.BackColor = SystemColors.ButtonFace;
             WinTUNTabPage.Controls.Add(WinTUNGroupBox);
             WinTUNTabPage.Controls.Add(GlobalBypassIPsButton);
             WinTUNTabPage.Location = new Point(4, 29);
             WinTUNTabPage.Name = "WinTUNTabPage";
-            WinTUNTabPage.Padding = new Padding(3);
-            WinTUNTabPage.Size = new Size(495, 290);
+            WinTUNTabPage.Padding = new System.Windows.Forms.Padding(0);
+            WinTUNTabPage.Size = new System.Drawing.Size(550, 400);
             WinTUNTabPage.TabIndex = 2;
             WinTUNTabPage.Text = "WinTUN";
             // 
@@ -519,16 +523,16 @@ namespace Netch.Forms
             WinTUNGroupBox.Controls.Add(TUNTAPDNSTextBox);
             WinTUNGroupBox.Controls.Add(UseCustomDNSCheckBox);
             WinTUNGroupBox.Controls.Add(ProxyDNSCheckBox);
-            WinTUNGroupBox.Location = new Point(6, 6);
+            WinTUNGroupBox.Location = new System.Drawing.Point(0, 16);
             WinTUNGroupBox.Name = "WinTUNGroupBox";
-            WinTUNGroupBox.Size = new Size(450, 250);
+            WinTUNGroupBox.Size = new System.Drawing.Size(550, 304);
             WinTUNGroupBox.TabIndex = 0;
             WinTUNGroupBox.TabStop = false;
             // 
             // TUNTAPAddressLabel
             // 
             TUNTAPAddressLabel.AutoSize = true;
-            TUNTAPAddressLabel.Location = new Point(9, 19);
+            TUNTAPAddressLabel.Location = new System.Drawing.Point(16, 16);
             TUNTAPAddressLabel.Name = "TUNTAPAddressLabel";
             TUNTAPAddressLabel.Size = new Size(56, 17);
             TUNTAPAddressLabel.TabIndex = 0;
@@ -536,16 +540,16 @@ namespace Netch.Forms
             // 
             // TUNTAPAddressTextBox
             // 
-            TUNTAPAddressTextBox.Location = new Point(120, 16);
+            TUNTAPAddressTextBox.Location = new System.Drawing.Point(200, 12);
             TUNTAPAddressTextBox.Name = "TUNTAPAddressTextBox";
-            TUNTAPAddressTextBox.Size = new Size(294, 23);
+            TUNTAPAddressTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPAddressTextBox.TabIndex = 1;
             TUNTAPAddressTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // TUNTAPNetmaskLabel
             // 
             TUNTAPNetmaskLabel.AutoSize = true;
-            TUNTAPNetmaskLabel.Location = new Point(9, 45);
+            TUNTAPNetmaskLabel.Location = new System.Drawing.Point(16, 48);
             TUNTAPNetmaskLabel.Name = "TUNTAPNetmaskLabel";
             TUNTAPNetmaskLabel.Size = new Size(60, 17);
             TUNTAPNetmaskLabel.TabIndex = 2;
@@ -553,16 +557,16 @@ namespace Netch.Forms
             // 
             // TUNTAPNetmaskTextBox
             // 
-            TUNTAPNetmaskTextBox.Location = new Point(120, 42);
+            TUNTAPNetmaskTextBox.Location = new System.Drawing.Point(200, 44);
             TUNTAPNetmaskTextBox.Name = "TUNTAPNetmaskTextBox";
-            TUNTAPNetmaskTextBox.Size = new Size(294, 23);
+            TUNTAPNetmaskTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPNetmaskTextBox.TabIndex = 3;
             TUNTAPNetmaskTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // TUNTAPGatewayLabel
             // 
             TUNTAPGatewayLabel.AutoSize = true;
-            TUNTAPGatewayLabel.Location = new Point(9, 71);
+            TUNTAPGatewayLabel.Location = new System.Drawing.Point(16, 80);
             TUNTAPGatewayLabel.Name = "TUNTAPGatewayLabel";
             TUNTAPGatewayLabel.Size = new Size(57, 17);
             TUNTAPGatewayLabel.TabIndex = 4;
@@ -570,9 +574,9 @@ namespace Netch.Forms
             // 
             // TUNTAPGatewayTextBox
             // 
-            TUNTAPGatewayTextBox.Location = new Point(120, 68);
+            TUNTAPGatewayTextBox.Location = new System.Drawing.Point(200, 76);
             TUNTAPGatewayTextBox.Name = "TUNTAPGatewayTextBox";
-            TUNTAPGatewayTextBox.Size = new Size(294, 23);
+            TUNTAPGatewayTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPGatewayTextBox.TabIndex = 5;
             TUNTAPGatewayTextBox.TextAlign = HorizontalAlignment.Center;
             // 
@@ -580,7 +584,7 @@ namespace Netch.Forms
             // 
             TUNTAPDNSLabel.AutoSize = true;
             EnableIPv6CheckBox.AutoSize = true;
-            EnableIPv6CheckBox.Location = new Point(10, 94);
+            EnableIPv6CheckBox.Location = new System.Drawing.Point(16, 110);
             EnableIPv6CheckBox.Name = "EnableIPv6CheckBox";
             EnableIPv6CheckBox.Size = new Size(103, 21);
             EnableIPv6CheckBox.TabIndex = 6;
@@ -590,7 +594,7 @@ namespace Netch.Forms
             // TUNTAPIPv6AddressLabel
             // 
             TUNTAPIPv6AddressLabel.AutoSize = true;
-            TUNTAPIPv6AddressLabel.Location = new Point(9, 122);
+            TUNTAPIPv6AddressLabel.Location = new System.Drawing.Point(16, 144);
             TUNTAPIPv6AddressLabel.Name = "TUNTAPIPv6AddressLabel";
             TUNTAPIPv6AddressLabel.Size = new Size(80, 17);
             TUNTAPIPv6AddressLabel.TabIndex = 7;
@@ -598,16 +602,16 @@ namespace Netch.Forms
             // 
             // TUNTAPIPv6AddressTextBox
             // 
-            TUNTAPIPv6AddressTextBox.Location = new Point(120, 119);
+            TUNTAPIPv6AddressTextBox.Location = new System.Drawing.Point(200, 140);
             TUNTAPIPv6AddressTextBox.Name = "TUNTAPIPv6AddressTextBox";
-            TUNTAPIPv6AddressTextBox.Size = new Size(294, 23);
+            TUNTAPIPv6AddressTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPIPv6AddressTextBox.TabIndex = 8;
             TUNTAPIPv6AddressTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // TUNTAPIPv6GatewayLabel
             // 
             TUNTAPIPv6GatewayLabel.AutoSize = true;
-            TUNTAPIPv6GatewayLabel.Location = new Point(9, 148);
+            TUNTAPIPv6GatewayLabel.Location = new System.Drawing.Point(16, 176);
             TUNTAPIPv6GatewayLabel.Name = "TUNTAPIPv6GatewayLabel";
             TUNTAPIPv6GatewayLabel.Size = new Size(81, 17);
             TUNTAPIPv6GatewayLabel.TabIndex = 9;
@@ -615,16 +619,16 @@ namespace Netch.Forms
             // 
             // TUNTAPIPv6GatewayTextBox
             // 
-            TUNTAPIPv6GatewayTextBox.Location = new Point(120, 145);
+            TUNTAPIPv6GatewayTextBox.Location = new System.Drawing.Point(200, 172);
             TUNTAPIPv6GatewayTextBox.Name = "TUNTAPIPv6GatewayTextBox";
-            TUNTAPIPv6GatewayTextBox.Size = new Size(294, 23);
+            TUNTAPIPv6GatewayTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPIPv6GatewayTextBox.TabIndex = 10;
             TUNTAPIPv6GatewayTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // TUNTAPIPv6PrefixLabel
             // 
             TUNTAPIPv6PrefixLabel.AutoSize = true;
-            TUNTAPIPv6PrefixLabel.Location = new Point(9, 174);
+            TUNTAPIPv6PrefixLabel.Location = new System.Drawing.Point(16, 208);
             TUNTAPIPv6PrefixLabel.Name = "TUNTAPIPv6PrefixLabel";
             TUNTAPIPv6PrefixLabel.Size = new Size(84, 17);
             TUNTAPIPv6PrefixLabel.TabIndex = 11;
@@ -632,15 +636,15 @@ namespace Netch.Forms
             // 
             // TUNTAPIPv6PrefixTextBox
             // 
-            TUNTAPIPv6PrefixTextBox.Location = new Point(120, 171);
+            TUNTAPIPv6PrefixTextBox.Location = new System.Drawing.Point(200, 204);
             TUNTAPIPv6PrefixTextBox.Name = "TUNTAPIPv6PrefixTextBox";
-            TUNTAPIPv6PrefixTextBox.Size = new Size(294, 23);
+            TUNTAPIPv6PrefixTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPIPv6PrefixTextBox.TabIndex = 12;
             TUNTAPIPv6PrefixTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // TUNTAPDNSLabel
             // 
-            TUNTAPDNSLabel.Location = new Point(9, 200);
+            TUNTAPDNSLabel.Location = new System.Drawing.Point(16, 240);
             TUNTAPDNSLabel.Name = "TUNTAPDNSLabel";
             TUNTAPDNSLabel.Size = new Size(34, 17);
             TUNTAPDNSLabel.TabIndex = 6;
@@ -649,16 +653,16 @@ namespace Netch.Forms
             // TUNTAPDNSTextBox
             // 
             TUNTAPDNSTextBox.DataBindings.Add(new Binding("Enabled", UseCustomDNSCheckBox, "Checked", true));
-            TUNTAPDNSTextBox.Location = new Point(120, 197);
+            TUNTAPDNSTextBox.Location = new System.Drawing.Point(200, 236);
             TUNTAPDNSTextBox.Name = "TUNTAPDNSTextBox";
-            TUNTAPDNSTextBox.Size = new Size(294, 23);
+            TUNTAPDNSTextBox.Size = new System.Drawing.Size(280, 23);
             TUNTAPDNSTextBox.TabIndex = 7;
             TUNTAPDNSTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // UseCustomDNSCheckBox
             // 
             UseCustomDNSCheckBox.AutoSize = true;
-            UseCustomDNSCheckBox.Location = new Point(10, 224);
+            UseCustomDNSCheckBox.Location = new System.Drawing.Point(16, 270);
             UseCustomDNSCheckBox.Name = "UseCustomDNSCheckBox";
             UseCustomDNSCheckBox.Size = new Size(125, 21);
             UseCustomDNSCheckBox.TabIndex = 8;
@@ -670,7 +674,7 @@ namespace Netch.Forms
             // 
             ProxyDNSCheckBox.AutoSize = true;
             ProxyDNSCheckBox.DataBindings.Add(new Binding("Visible", UseCustomDNSCheckBox, "Checked", true));
-            ProxyDNSCheckBox.Location = new Point(175, 224);
+            ProxyDNSCheckBox.Location = new System.Drawing.Point(266, 270);
             ProxyDNSCheckBox.Name = "ProxyDNSCheckBox";
             ProxyDNSCheckBox.Size = new Size(89, 21);
             ProxyDNSCheckBox.TabIndex = 9;
@@ -679,9 +683,9 @@ namespace Netch.Forms
             // 
             // GlobalBypassIPsButton
             // 
-            GlobalBypassIPsButton.Location = new Point(6, 264);
+            GlobalBypassIPsButton.Location = new System.Drawing.Point(0, 328);
             GlobalBypassIPsButton.Name = "GlobalBypassIPsButton";
-            GlobalBypassIPsButton.Size = new Size(128, 23);
+            GlobalBypassIPsButton.Size = new System.Drawing.Size(160, 32);
             GlobalBypassIPsButton.TabIndex = 1;
             GlobalBypassIPsButton.Text = "Global Bypass IPs";
             GlobalBypassIPsButton.UseVisualStyleBackColor = true;
@@ -689,17 +693,17 @@ namespace Netch.Forms
             // 
             // v2rayTabPage
             // 
-            v2rayTabPage.BackColor = SystemColors.ButtonFace;
-            v2rayTabPage.Controls.Add(DefFingerprintComboBox);
-            v2rayTabPage.Controls.Add(DefFingerprintLabel);
-            v2rayTabPage.Controls.Add(EnableFragmentBox);
-            v2rayTabPage.Controls.Add(TLSAllowInsecureCheckBox);
-            v2rayTabPage.Controls.Add(UseMuxCheckBox);
+            v2rayTabPage.Controls.Add(V2RayGroupBox);
+            V2RayGroupBox.Controls.Add(DefFingerprintComboBox);
+            V2RayGroupBox.Controls.Add(DefFingerprintLabel);
+            V2RayGroupBox.Controls.Add(EnableFragmentBox);
+            V2RayGroupBox.Controls.Add(TLSAllowInsecureCheckBox);
+            V2RayGroupBox.Controls.Add(UseMuxCheckBox);
             v2rayTabPage.Controls.Add(KCPGroupBox);
             v2rayTabPage.Location = new Point(4, 29);
             v2rayTabPage.Name = "v2rayTabPage";
-            v2rayTabPage.Padding = new Padding(3);
-            v2rayTabPage.Size = new Size(495, 290);
+            v2rayTabPage.Padding = new System.Windows.Forms.Padding(0);
+            v2rayTabPage.Size = new System.Drawing.Size(550, 400);
             v2rayTabPage.TabIndex = 3;
             v2rayTabPage.Text = "V2Ray";
             // 
@@ -707,15 +711,15 @@ namespace Netch.Forms
             // 
             DefFingerprintComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             DefFingerprintComboBox.FormattingEnabled = true;
-            DefFingerprintComboBox.Location = new Point(150, 43);
+            DefFingerprintComboBox.Location = new System.Drawing.Point(200, 75);
             DefFingerprintComboBox.Name = "DefFingerprintComboBox";
-            DefFingerprintComboBox.Size = new Size(140, 25);
+            DefFingerprintComboBox.Size = new System.Drawing.Size(160, 25);
             DefFingerprintComboBox.TabIndex = 15;
             // 
             // DefFingerprintLabel
             // 
             DefFingerprintLabel.AutoSize = true;
-            DefFingerprintLabel.Location = new Point(15, 46);
+            DefFingerprintLabel.Location = new System.Drawing.Point(16, 80);
             DefFingerprintLabel.Name = "DefFingerprintLabel";
             DefFingerprintLabel.Size = new Size(116, 17);
             DefFingerprintLabel.TabIndex = 0;
@@ -724,7 +728,7 @@ namespace Netch.Forms
             // EnableFragmentBox
             // 
             EnableFragmentBox.AutoSize = true;
-            EnableFragmentBox.Location = new Point(17, 16);
+            EnableFragmentBox.Location = new System.Drawing.Point(16, 14);
             EnableFragmentBox.Name = "EnableFragmentBox";
             EnableFragmentBox.Size = new Size(125, 21);
             EnableFragmentBox.TabIndex = 0;
@@ -734,7 +738,7 @@ namespace Netch.Forms
             // TLSAllowInsecureCheckBox
             // 
             TLSAllowInsecureCheckBox.AutoSize = true;
-            TLSAllowInsecureCheckBox.Location = new Point(159, 16);
+            TLSAllowInsecureCheckBox.Location = new System.Drawing.Point(266, 14);
             TLSAllowInsecureCheckBox.Name = "TLSAllowInsecureCheckBox";
             TLSAllowInsecureCheckBox.Size = new Size(131, 21);
             TLSAllowInsecureCheckBox.TabIndex = 1;
@@ -744,7 +748,7 @@ namespace Netch.Forms
             // UseMuxCheckBox
             // 
             UseMuxCheckBox.AutoSize = true;
-            UseMuxCheckBox.Location = new Point(311, 16);
+            UseMuxCheckBox.Location = new System.Drawing.Point(16, 46);
             UseMuxCheckBox.Name = "UseMuxCheckBox";
             UseMuxCheckBox.Size = new Size(78, 21);
             UseMuxCheckBox.TabIndex = 2;
@@ -766,9 +770,9 @@ namespace Netch.Forms
             KCPGroupBox.Controls.Add(writeBufferSizeLabel);
             KCPGroupBox.Controls.Add(writeBufferSizeTextBox);
             KCPGroupBox.Controls.Add(congestionCheckBox);
-            KCPGroupBox.Location = new Point(9, 75);
+            KCPGroupBox.Location = new System.Drawing.Point(0, 136);
             KCPGroupBox.Name = "KCPGroupBox";
-            KCPGroupBox.Size = new Size(447, 204);
+            KCPGroupBox.Size = new System.Drawing.Size(550, 260);
             KCPGroupBox.TabIndex = 3;
             KCPGroupBox.TabStop = false;
             KCPGroupBox.Text = "KCP";
@@ -776,7 +780,7 @@ namespace Netch.Forms
             // mtuLabel
             // 
             mtuLabel.AutoSize = true;
-            mtuLabel.Location = new Point(6, 26);
+            mtuLabel.Location = new System.Drawing.Point(16, 36);
             mtuLabel.Name = "mtuLabel";
             mtuLabel.Size = new Size(36, 17);
             mtuLabel.TabIndex = 0;
@@ -784,16 +788,16 @@ namespace Netch.Forms
             // 
             // mtuTextBox
             // 
-            mtuTextBox.Location = new Point(103, 17);
+            mtuTextBox.Location = new System.Drawing.Point(200, 32);
             mtuTextBox.Name = "mtuTextBox";
-            mtuTextBox.Size = new Size(90, 23);
+            mtuTextBox.Size = new System.Drawing.Size(96, 23);
             mtuTextBox.TabIndex = 1;
             mtuTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // ttiLabel
             // 
             ttiLabel.AutoSize = true;
-            ttiLabel.Location = new Point(216, 26);
+            ttiLabel.Location = new System.Drawing.Point(16, 68);
             ttiLabel.Name = "ttiLabel";
             ttiLabel.Size = new Size(26, 17);
             ttiLabel.TabIndex = 2;
@@ -801,16 +805,16 @@ namespace Netch.Forms
             // 
             // ttiTextBox
             // 
-            ttiTextBox.Location = new Point(331, 17);
+            ttiTextBox.Location = new System.Drawing.Point(200, 64);
             ttiTextBox.Name = "ttiTextBox";
-            ttiTextBox.Size = new Size(90, 23);
+            ttiTextBox.Size = new System.Drawing.Size(96, 23);
             ttiTextBox.TabIndex = 3;
             ttiTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // uplinkCapacityLabel
             // 
             uplinkCapacityLabel.AutoSize = true;
-            uplinkCapacityLabel.Location = new Point(6, 68);
+            uplinkCapacityLabel.Location = new System.Drawing.Point(16, 100);
             uplinkCapacityLabel.Name = "uplinkCapacityLabel";
             uplinkCapacityLabel.Size = new Size(94, 17);
             uplinkCapacityLabel.TabIndex = 4;
@@ -818,16 +822,16 @@ namespace Netch.Forms
             // 
             // uplinkCapacityTextBox
             // 
-            uplinkCapacityTextBox.Location = new Point(103, 65);
+            uplinkCapacityTextBox.Location = new System.Drawing.Point(200, 96);
             uplinkCapacityTextBox.Name = "uplinkCapacityTextBox";
-            uplinkCapacityTextBox.Size = new Size(90, 23);
+            uplinkCapacityTextBox.Size = new System.Drawing.Size(96, 23);
             uplinkCapacityTextBox.TabIndex = 5;
             uplinkCapacityTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // downlinkCapacityLabel
             // 
             downlinkCapacityLabel.AutoSize = true;
-            downlinkCapacityLabel.Location = new Point(216, 68);
+            downlinkCapacityLabel.Location = new System.Drawing.Point(16, 132);
             downlinkCapacityLabel.Name = "downlinkCapacityLabel";
             downlinkCapacityLabel.Size = new Size(110, 17);
             downlinkCapacityLabel.TabIndex = 6;
@@ -835,16 +839,16 @@ namespace Netch.Forms
             // 
             // downlinkCapacityTextBox
             // 
-            downlinkCapacityTextBox.Location = new Point(331, 65);
+            downlinkCapacityTextBox.Location = new System.Drawing.Point(200, 128);
             downlinkCapacityTextBox.Name = "downlinkCapacityTextBox";
-            downlinkCapacityTextBox.Size = new Size(90, 23);
+            downlinkCapacityTextBox.Size = new System.Drawing.Size(96, 23);
             downlinkCapacityTextBox.TabIndex = 7;
             downlinkCapacityTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // readBufferSizeLabel
             // 
             readBufferSizeLabel.AutoSize = true;
-            readBufferSizeLabel.Location = new Point(6, 109);
+            readBufferSizeLabel.Location = new System.Drawing.Point(16, 164);
             readBufferSizeLabel.Name = "readBufferSizeLabel";
             readBufferSizeLabel.Size = new Size(96, 17);
             readBufferSizeLabel.TabIndex = 8;
@@ -852,16 +856,16 @@ namespace Netch.Forms
             // 
             // readBufferSizeTextBox
             // 
-            readBufferSizeTextBox.Location = new Point(103, 106);
+            readBufferSizeTextBox.Location = new System.Drawing.Point(200, 160);
             readBufferSizeTextBox.Name = "readBufferSizeTextBox";
-            readBufferSizeTextBox.Size = new Size(90, 23);
+            readBufferSizeTextBox.Size = new System.Drawing.Size(96, 23);
             readBufferSizeTextBox.TabIndex = 9;
             readBufferSizeTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // writeBufferSizeLabel
             // 
             writeBufferSizeLabel.AutoSize = true;
-            writeBufferSizeLabel.Location = new Point(216, 109);
+            writeBufferSizeLabel.Location = new System.Drawing.Point(16, 196);
             writeBufferSizeLabel.Name = "writeBufferSizeLabel";
             writeBufferSizeLabel.Size = new Size(97, 17);
             writeBufferSizeLabel.TabIndex = 10;
@@ -869,16 +873,16 @@ namespace Netch.Forms
             // 
             // writeBufferSizeTextBox
             // 
-            writeBufferSizeTextBox.Location = new Point(331, 106);
+            writeBufferSizeTextBox.Location = new System.Drawing.Point(200, 192);
             writeBufferSizeTextBox.Name = "writeBufferSizeTextBox";
-            writeBufferSizeTextBox.Size = new Size(90, 23);
+            writeBufferSizeTextBox.Size = new System.Drawing.Size(96, 23);
             writeBufferSizeTextBox.TabIndex = 11;
             writeBufferSizeTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // congestionCheckBox
             // 
             congestionCheckBox.AutoSize = true;
-            congestionCheckBox.Location = new Point(8, 139);
+            congestionCheckBox.Location = new System.Drawing.Point(16, 226);
             congestionCheckBox.Name = "congestionCheckBox";
             congestionCheckBox.Size = new Size(93, 21);
             congestionCheckBox.TabIndex = 12;
@@ -890,8 +894,8 @@ namespace Netch.Forms
             HysteriaTabPage.Controls.Add(HysteriaBandwidthGroupBox);
             HysteriaTabPage.Location = new Point(4, 29);
             HysteriaTabPage.Name = "HysteriaTabPage";
-            HysteriaTabPage.Padding = new Padding(3);
-            HysteriaTabPage.Size = new Size(495, 290);
+            HysteriaTabPage.Padding = new System.Windows.Forms.Padding(0);
+            HysteriaTabPage.Size = new System.Drawing.Size(550, 400);
             HysteriaTabPage.TabIndex = 6;
             HysteriaTabPage.Text = "Hysteria";
             HysteriaTabPage.UseVisualStyleBackColor = true;
@@ -900,50 +904,50 @@ namespace Netch.Forms
             // 
             HysteriaBandwidthGroupBox.Controls.Add(HysteriaDownMbpsTextBox);
             HysteriaBandwidthGroupBox.Controls.Add(HysteriaUpMbpsTextBox);
-            HysteriaBandwidthGroupBox.Location = new Point(6, 6);
+            HysteriaBandwidthGroupBox.Location = new System.Drawing.Point(0, 16);
             HysteriaBandwidthGroupBox.Name = "HysteriaBandwidthGroupBox";
-            HysteriaBandwidthGroupBox.Size = new Size(260, 69);
+            HysteriaBandwidthGroupBox.Size = new System.Drawing.Size(550, 68);
             HysteriaBandwidthGroupBox.TabIndex = 1;
             HysteriaBandwidthGroupBox.TabStop = false;
             HysteriaBandwidthGroupBox.Text = "Bande Passante Maximale (Up/Down)";
             // 
             // HysteriaDownMbpsTextBox
             // 
-            HysteriaDownMbpsTextBox.Location = new Point(118, 22);
+            HysteriaDownMbpsTextBox.Location = new System.Drawing.Point(152, 32);
             HysteriaDownMbpsTextBox.Name = "HysteriaDownMbpsTextBox";
-            HysteriaDownMbpsTextBox.Size = new Size(100, 23);
+            HysteriaDownMbpsTextBox.Size = new System.Drawing.Size(120, 23);
             HysteriaDownMbpsTextBox.TabIndex = 1;
             // 
             // HysteriaUpMbpsTextBox
             // 
-            HysteriaUpMbpsTextBox.Location = new Point(12, 22);
+            HysteriaUpMbpsTextBox.Location = new System.Drawing.Point(16, 32);
             HysteriaUpMbpsTextBox.Name = "HysteriaUpMbpsTextBox";
-            HysteriaUpMbpsTextBox.Size = new Size(100, 23);
+            HysteriaUpMbpsTextBox.Size = new System.Drawing.Size(120, 23);
             HysteriaUpMbpsTextBox.TabIndex = 0;
             // 
             // OtherTabPage
             // 
-            OtherTabPage.BackColor = SystemColors.ButtonFace;
-            OtherTabPage.Controls.Add(ExitWhenClosedCheckBox);
-            OtherTabPage.Controls.Add(StopWhenExitedCheckBox);
-            OtherTabPage.Controls.Add(StartWhenOpenedCheckBox);
-            OtherTabPage.Controls.Add(MinimizeWhenStartedCheckBox);
-            OtherTabPage.Controls.Add(RunAtStartupCheckBox);
-            OtherTabPage.Controls.Add(CheckUpdateWhenOpenedCheckBox);
-            OtherTabPage.Controls.Add(NoSupportDialogCheckBox);
-            OtherTabPage.Controls.Add(CheckBetaUpdateCheckBox);
-            OtherTabPage.Controls.Add(UpdateServersWhenOpenedCheckBox);
+            OtherTabPage.Controls.Add(OtherGroupBox);
+            OtherGroupBox.Controls.Add(ExitWhenClosedCheckBox);
+            OtherGroupBox.Controls.Add(StopWhenExitedCheckBox);
+            OtherGroupBox.Controls.Add(StartWhenOpenedCheckBox);
+            OtherGroupBox.Controls.Add(MinimizeWhenStartedCheckBox);
+            OtherGroupBox.Controls.Add(RunAtStartupCheckBox);
+            OtherGroupBox.Controls.Add(CheckUpdateWhenOpenedCheckBox);
+            OtherGroupBox.Controls.Add(NoSupportDialogCheckBox);
+            OtherGroupBox.Controls.Add(CheckBetaUpdateCheckBox);
+            OtherGroupBox.Controls.Add(UpdateServersWhenOpenedCheckBox);
             OtherTabPage.Location = new Point(4, 29);
             OtherTabPage.Name = "OtherTabPage";
-            OtherTabPage.Padding = new Padding(3);
-            OtherTabPage.Size = new Size(495, 290);
+            OtherTabPage.Padding = new System.Windows.Forms.Padding(0);
+            OtherTabPage.Size = new System.Drawing.Size(550, 400);
             OtherTabPage.TabIndex = 4;
             OtherTabPage.Text = "Others";
             // 
             // ExitWhenClosedCheckBox
             // 
             ExitWhenClosedCheckBox.AutoSize = true;
-            ExitWhenClosedCheckBox.Location = new Point(16, 16);
+            ExitWhenClosedCheckBox.Location = new System.Drawing.Point(16, 14);
             ExitWhenClosedCheckBox.Name = "ExitWhenClosedCheckBox";
             ExitWhenClosedCheckBox.Size = new Size(123, 21);
             ExitWhenClosedCheckBox.TabIndex = 0;
@@ -954,7 +958,7 @@ namespace Netch.Forms
             // StopWhenExitedCheckBox
             // 
             StopWhenExitedCheckBox.AutoSize = true;
-            StopWhenExitedCheckBox.Location = new Point(224, 18);
+            StopWhenExitedCheckBox.Location = new System.Drawing.Point(266, 14);
             StopWhenExitedCheckBox.Name = "StopWhenExitedCheckBox";
             StopWhenExitedCheckBox.Size = new Size(127, 21);
             StopWhenExitedCheckBox.TabIndex = 1;
@@ -965,7 +969,7 @@ namespace Netch.Forms
             // StartWhenOpenedCheckBox
             // 
             StartWhenOpenedCheckBox.AutoSize = true;
-            StartWhenOpenedCheckBox.Location = new Point(16, 48);
+            StartWhenOpenedCheckBox.Location = new System.Drawing.Point(16, 46);
             StartWhenOpenedCheckBox.Name = "StartWhenOpenedCheckBox";
             StartWhenOpenedCheckBox.Size = new Size(137, 21);
             StartWhenOpenedCheckBox.TabIndex = 2;
@@ -976,7 +980,7 @@ namespace Netch.Forms
             // MinimizeWhenStartedCheckBox
             // 
             MinimizeWhenStartedCheckBox.AutoSize = true;
-            MinimizeWhenStartedCheckBox.Location = new Point(224, 48);
+            MinimizeWhenStartedCheckBox.Location = new System.Drawing.Point(266, 46);
             MinimizeWhenStartedCheckBox.Name = "MinimizeWhenStartedCheckBox";
             MinimizeWhenStartedCheckBox.Size = new Size(158, 21);
             MinimizeWhenStartedCheckBox.TabIndex = 3;
@@ -986,7 +990,7 @@ namespace Netch.Forms
             // RunAtStartupCheckBox
             // 
             RunAtStartupCheckBox.AutoSize = true;
-            RunAtStartupCheckBox.Location = new Point(16, 80);
+            RunAtStartupCheckBox.Location = new System.Drawing.Point(16, 78);
             RunAtStartupCheckBox.Name = "RunAtStartupCheckBox";
             RunAtStartupCheckBox.Size = new Size(109, 21);
             RunAtStartupCheckBox.TabIndex = 4;
@@ -996,7 +1000,7 @@ namespace Netch.Forms
             // CheckUpdateWhenOpenedCheckBox
             // 
             CheckUpdateWhenOpenedCheckBox.AutoSize = true;
-            CheckUpdateWhenOpenedCheckBox.Location = new Point(224, 80);
+            CheckUpdateWhenOpenedCheckBox.Location = new System.Drawing.Point(266, 78);
             CheckUpdateWhenOpenedCheckBox.Name = "CheckUpdateWhenOpenedCheckBox";
             CheckUpdateWhenOpenedCheckBox.Size = new Size(190, 21);
             CheckUpdateWhenOpenedCheckBox.TabIndex = 5;
@@ -1007,7 +1011,7 @@ namespace Netch.Forms
             // NoSupportDialogCheckBox
             // 
             NoSupportDialogCheckBox.AutoSize = true;
-            NoSupportDialogCheckBox.Location = new Point(16, 112);
+            NoSupportDialogCheckBox.Location = new System.Drawing.Point(16, 110);
             NoSupportDialogCheckBox.Name = "NoSupportDialogCheckBox";
             NoSupportDialogCheckBox.Size = new Size(174, 21);
             NoSupportDialogCheckBox.TabIndex = 6;
@@ -1017,7 +1021,7 @@ namespace Netch.Forms
             // CheckBetaUpdateCheckBox
             // 
             CheckBetaUpdateCheckBox.AutoSize = true;
-            CheckBetaUpdateCheckBox.Location = new Point(224, 112);
+            CheckBetaUpdateCheckBox.Location = new System.Drawing.Point(266, 110);
             CheckBetaUpdateCheckBox.Name = "CheckBetaUpdateCheckBox";
             CheckBetaUpdateCheckBox.Size = new Size(137, 21);
             CheckBetaUpdateCheckBox.TabIndex = 7;
@@ -1028,7 +1032,7 @@ namespace Netch.Forms
             // UpdateServersWhenOpenedCheckBox
             // 
             UpdateServersWhenOpenedCheckBox.AutoSize = true;
-            UpdateServersWhenOpenedCheckBox.Location = new Point(224, 144);
+            UpdateServersWhenOpenedCheckBox.Location = new System.Drawing.Point(16, 142);
             UpdateServersWhenOpenedCheckBox.Name = "UpdateServersWhenOpenedCheckBox";
             UpdateServersWhenOpenedCheckBox.Size = new Size(200, 21);
             UpdateServersWhenOpenedCheckBox.TabIndex = 8;
@@ -1038,14 +1042,15 @@ namespace Netch.Forms
             // 
             // AioDNSTabPage
             // 
-            AioDNSTabPage.Controls.Add(ChinaDNSLabel);
-            AioDNSTabPage.Controls.Add(ChinaDNSTextBox);
-            AioDNSTabPage.Controls.Add(OtherDNSLabel);
-            AioDNSTabPage.Controls.Add(OtherDNSTextBox);
+            AioDNSTabPage.Controls.Add(AioDNSGroupBox);
+            AioDNSGroupBox.Controls.Add(ChinaDNSLabel);
+            AioDNSGroupBox.Controls.Add(ChinaDNSTextBox);
+            AioDNSGroupBox.Controls.Add(OtherDNSLabel);
+            AioDNSGroupBox.Controls.Add(OtherDNSTextBox);
             AioDNSTabPage.Location = new Point(4, 29);
             AioDNSTabPage.Name = "AioDNSTabPage";
-            AioDNSTabPage.Padding = new Padding(3);
-            AioDNSTabPage.Size = new Size(495, 290);
+            AioDNSTabPage.Padding = new System.Windows.Forms.Padding(0);
+            AioDNSTabPage.Size = new System.Drawing.Size(550, 400);
             AioDNSTabPage.TabIndex = 5;
             AioDNSTabPage.Text = "AioDNS";
             AioDNSTabPage.UseVisualStyleBackColor = true;
@@ -1053,7 +1058,7 @@ namespace Netch.Forms
             // ChinaDNSLabel
             // 
             ChinaDNSLabel.AutoSize = true;
-            ChinaDNSLabel.Location = new Point(15, 23);
+            ChinaDNSLabel.Location = new System.Drawing.Point(16, 16);
             ChinaDNSLabel.Name = "ChinaDNSLabel";
             ChinaDNSLabel.Size = new Size(70, 17);
             ChinaDNSLabel.TabIndex = 0;
@@ -1061,16 +1066,16 @@ namespace Netch.Forms
             // 
             // ChinaDNSTextBox
             // 
-            ChinaDNSTextBox.Location = new Point(114, 20);
+            ChinaDNSTextBox.Location = new System.Drawing.Point(200, 12);
             ChinaDNSTextBox.Name = "ChinaDNSTextBox";
-            ChinaDNSTextBox.Size = new Size(312, 23);
+            ChinaDNSTextBox.Size = new System.Drawing.Size(280, 23);
             ChinaDNSTextBox.TabIndex = 1;
             ChinaDNSTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // OtherDNSLabel
             // 
             OtherDNSLabel.AutoSize = true;
-            OtherDNSLabel.Location = new Point(15, 63);
+            OtherDNSLabel.Location = new System.Drawing.Point(16, 48);
             OtherDNSLabel.Name = "OtherDNSLabel";
             OtherDNSLabel.Size = new Size(71, 17);
             OtherDNSLabel.TabIndex = 2;
@@ -1078,21 +1083,21 @@ namespace Netch.Forms
             // 
             // OtherDNSTextBox
             // 
-            OtherDNSTextBox.Location = new Point(114, 60);
+            OtherDNSTextBox.Location = new System.Drawing.Point(200, 44);
             OtherDNSTextBox.Name = "OtherDNSTextBox";
-            OtherDNSTextBox.Size = new Size(312, 23);
+            OtherDNSTextBox.Size = new System.Drawing.Size(280, 23);
             OtherDNSTextBox.TabIndex = 3;
             OtherDNSTextBox.TextAlign = HorizontalAlignment.Center;
             // 
             // ControlButton
             // 
-            ControlButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            ControlButton.Anchor = AnchorStyles.Right;
             ControlButton.Location = new Point(431, 332);
+            ControlButton.Margin = new System.Windows.Forms.Padding(0, 8, 7, 8);
             ControlButton.Name = "ControlButton";
-            ControlButton.Size = new Size(75, 23);
+            ControlButton.Size = new System.Drawing.Size(96, 32);
             ControlButton.TabIndex = 1;
             ControlButton.Text = "Save";
-            ControlButton.UseVisualStyleBackColor = true;
             ControlButton.Click += ControlButton_Click;
             // 
             // errorProvider
@@ -1108,20 +1113,61 @@ namespace Netch.Forms
             tableLayoutPanel1.Controls.Add(ControlButton);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Padding = new System.Windows.Forms.Padding(9);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle());
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 23F));
-            tableLayoutPanel1.Size = new Size(509, 358);
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 439F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            tableLayoutPanel1.Size = new System.Drawing.Size(582, 505);
             tableLayoutPanel1.TabIndex = 10;
             tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
+            // 
+            // GeneralGroupBox
+            // 
+            GeneralGroupBox.Location = new System.Drawing.Point(0, 124);
+            GeneralGroupBox.Size = new System.Drawing.Size(550, 240);
+            GeneralGroupBox.Name = "GeneralGroupBox";
+            GeneralGroupBox.TabStop = false;
+            GeneralGroupBox.Text = "";
+            // 
+            // NFGroupBox
+            // 
+            NFGroupBox.Location = new System.Drawing.Point(0, 16);
+            NFGroupBox.Size = new System.Drawing.Size(550, 272);
+            NFGroupBox.Name = "NFGroupBox";
+            NFGroupBox.TabStop = false;
+            NFGroupBox.Text = "";
+            // 
+            // V2RayGroupBox
+            // 
+            V2RayGroupBox.Location = new System.Drawing.Point(0, 16);
+            V2RayGroupBox.Size = new System.Drawing.Size(550, 112);
+            V2RayGroupBox.Name = "V2RayGroupBox";
+            V2RayGroupBox.TabStop = false;
+            V2RayGroupBox.Text = "";
+            // 
+            // OtherGroupBox
+            // 
+            OtherGroupBox.Location = new System.Drawing.Point(0, 16);
+            OtherGroupBox.Size = new System.Drawing.Size(550, 176);
+            OtherGroupBox.Name = "OtherGroupBox";
+            OtherGroupBox.TabStop = false;
+            OtherGroupBox.Text = "";
+            // 
+            // AioDNSGroupBox
+            // 
+            AioDNSGroupBox.Location = new System.Drawing.Point(0, 16);
+            AioDNSGroupBox.Size = new System.Drawing.Size(550, 80);
+            AioDNSGroupBox.Name = "AioDNSGroupBox";
+            AioDNSGroupBox.TabStop = false;
+            AioDNSGroupBox.Text = "";
             // 
             // SettingForm
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(509, 358);
+            ClientSize = new Size(582, 505);
             Controls.Add(tableLayoutPanel1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -1155,6 +1201,11 @@ namespace Netch.Forms
             ResumeLayout(false);
 
         }
+        private System.Windows.Forms.GroupBox AioDNSGroupBox;
+        private System.Windows.Forms.GroupBox OtherGroupBox;
+        private System.Windows.Forms.GroupBox V2RayGroupBox;
+        private System.Windows.Forms.GroupBox NFGroupBox;
+        private System.Windows.Forms.GroupBox GeneralGroupBox;
         private System.Windows.Forms.CheckBox EnableFragmentBox;
         private System.Windows.Forms.TextBox StartedPingIntervalTextBox;
 

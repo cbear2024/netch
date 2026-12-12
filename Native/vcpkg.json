@@ -1,0 +1,8 @@
+{
+  "name": "netch-native",
+  "version-string": "0.1.0",
+  "dependencies": ["boost-asio"],
+  "features": {
+    "native-tls": { "description": "Future native TLS adapters", "dependencies": ["openssl"] }
+  }
+}

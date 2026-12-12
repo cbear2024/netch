@@ -5,6 +5,11 @@ namespace Netch.Forms;
 [Fody.ConfigureAwait(true)]
 public class BindingForm : Form
 {
+    protected BindingForm()
+    {
+        Theme.AppTheme.Attach(this);
+    }
+
     // validation actions
     private readonly Dictionary<Control, Func<string, bool>> _checkActions = new();
     private readonly Dictionary<Control, Action<Control>> _saveActions = new();

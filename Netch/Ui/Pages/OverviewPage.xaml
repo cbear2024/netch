@@ -1,0 +1,435 @@
+<UserControl x:Class="Netch.Ui.Pages.OverviewPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:Netch.Ui">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel>
+            <!-- ===== Hero Connection Console ===== -->
+            <Border x:Name="HeroBorder" Style="{StaticResource HeroCard}" Padding="0" ClipToBounds="True">
+                <Grid>
+                    <!-- Ambient radial glow behind the power core -->
+                    <Border x:Name="HeroGlow" Background="{DynamicResource HeroGlowOff}" CornerRadius="18" IsHitTestVisible="False" />
+
+                    <Grid Margin="28,24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel VerticalAlignment="Center">
+                            <!-- Status Pill, Session Uptime & Engine Pill -->
+                            <StackPanel Orientation="Horizontal">
+                                <Border x:Name="StatePill" Background="{DynamicResource Layer2}" BorderBrush="{DynamicResource Stroke}"
+                                        BorderThickness="1" CornerRadius="12" Padding="10,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="StateDot" Width="7" Height="7" Fill="{DynamicResource Text3}" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="StateBadgeText" Style="{StaticResource Overline}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="UptimePill" Background="{DynamicResource SuccessSoft}" BorderBrush="{DynamicResource SuccessBorder}"
+                                        BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="8,0,0,0" Visibility="Collapsed">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{x:Static ui:UiKit.GlyphClock}" FontFamily="{StaticResource IconFont}" FontSize="11"
+                                                   Foreground="{DynamicResource Success}" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="UptimeText" Style="{StaticResource Mono}" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Success}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="EnginePill" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}"
+                                        BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="8,0,0,0" Visibility="Collapsed">
+                                    <TextBlock x:Name="EngineText" Style="{StaticResource Mono}" FontSize="10.5" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+
+                            <TextBlock x:Name="StateText" FontFamily="{StaticResource DisplayFont}" FontSize="32" FontWeight="Bold" Margin="0,10,0,0" />
+                            <TextBlock x:Name="StatusText" Style="{StaticResource Caption}" FontSize="13" Margin="0,3,0,0" />
+
+                            <!-- Node & Mode Pickers -->
+                            <Grid Margin="0,20,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.35*" MaxWidth="420" />
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="1*" MaxWidth="320" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Node Selector -->
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,6">
+                                        <TextBlock Text="{ui:Tr NODE}" Style="{StaticResource Overline}" VerticalAlignment="Center" />
+                                        <Button Style="{StaticResource LinkButton}" Content="{ui:Tr Browse nodes}" Height="20" Padding="4,0" FontSize="11.5"
+                                                HorizontalAlignment="Right" Click="BrowseNodes_Click" />
+                                    </Grid>
+                                    <ComboBox x:Name="ServerSelect" Style="{StaticResource Select}" SelectionChanged="ServerSelect_Changed">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Background="{DynamicResource Layer3}" CornerRadius="4" Padding="5,1" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Region}" Style="{StaticResource Mono}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Text1}" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource Body}" VerticalAlignment="Center" />
+                                                    <Border Grid.Column="2" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" Background="{Binding TypeBackground}"
+                                                            VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Type}" Style="{StaticResource Mono}" FontSize="10" FontWeight="SemiBold"
+                                                                    Foreground="{Binding TypeForeground}" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="3" Text="{Binding Delay}" Style="{StaticResource Mono}" Foreground="{Binding DelayBrush}"
+                                                               FontWeight="SemiBold" Width="58" TextAlignment="Right" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Mode Selector -->
+                                <StackPanel Grid.Column="2">
+                                    <Grid Margin="0,0,0,6">
+                                        <TextBlock Text="{ui:Tr MODE}" Style="{StaticResource Overline}" VerticalAlignment="Center" />
+                                        <Button Style="{StaticResource LinkButton}" Content="{ui:Tr Proxy Modes}" Height="20" Padding="4,0" FontSize="11.5"
+                                                HorizontalAlignment="Right" Click="BrowseModes_Click" />
+                                    </Grid>
+                                    <ComboBox x:Name="ModeSelect" Style="{StaticResource Select}" SelectionChanged="ModeSelect_Changed">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding i18NRemark}" Style="{StaticResource Body}" VerticalAlignment="Center" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Node Metadata Strip -->
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Border Style="{StaticResource TagValue}" Padding="9,3">
+                                    <TextBlock x:Name="NodeMeta" Style="{StaticResource Mono}" FontSize="11.5" VerticalAlignment="Center" />
+                                </Border>
+                                <Button x:Name="QuickPingButton" Style="{StaticResource GhostButton}" Height="26" Padding="8,0" FontSize="12"
+                                        Tag="{x:Static ui:UiKit.GlyphSpeed}" Content="{ui:Tr Test latency}" Click="QuickPing_Click" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Orbital Acceleration Power Core -->
+                        <StackPanel Grid.Column="1" Margin="32,0,8,0" VerticalAlignment="Center">
+                            <Button x:Name="ConnectButton" Width="156" Height="156" Cursor="Hand" Click="Connect_Click" FocusVisualStyle="{x:Null}" Tag="off">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid RenderTransformOrigin="0.5,0.5">
+                                            <Grid.RenderTransform>
+                                                <ScaleTransform x:Name="OrbScale" ScaleX="1" ScaleY="1" />
+                                            </Grid.RenderTransform>
+                                            <!-- Ambient Radial Aura -->
+                                            <Ellipse x:Name="OrbAura" Fill="{DynamicResource OrbGlowIdle}" Opacity="0.45" />
+
+                                            <!-- Dual Sonar Pulse Rings (when connected) -->
+                                            <Ellipse x:Name="Pulse1" Margin="14" Stroke="{DynamicResource Success}" StrokeThickness="1.8" Opacity="0"
+                                                     RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
+                                                <Ellipse.RenderTransform>
+                                                    <ScaleTransform x:Name="Pulse1Scale" ScaleX="1" ScaleY="1" />
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+                                            <Ellipse x:Name="Pulse2" Margin="14" Stroke="{DynamicResource AccentSecondary}" StrokeThickness="1.4" Opacity="0"
+                                                     RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
+                                                <Ellipse.RenderTransform>
+                                                    <ScaleTransform x:Name="Pulse2Scale" ScaleX="1" ScaleY="1" />
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+
+                                            <!-- Outer Orbital Track -->
+                                            <Ellipse x:Name="OuterRing" Margin="8" Stroke="{DynamicResource StrokeStrong}" StrokeThickness="1.2"
+                                                     StrokeDashArray="5 5" Opacity="0.55" RenderTransformOrigin="0.5,0.5">
+                                                <Ellipse.RenderTransform>
+                                                    <RotateTransform x:Name="OrbitSpin" Angle="0" />
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+
+                                            <!-- Busy Spinner -->
+                                            <Ellipse x:Name="Spinner" Margin="10" Stroke="{DynamicResource Accent}" StrokeThickness="3.5"
+                                                     StrokeDashArray="28 110" StrokeDashCap="Round" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
+                                                <Ellipse.RenderTransform>
+                                                    <RotateTransform x:Name="Spin" />
+                                                </Ellipse.RenderTransform>
+                                            </Ellipse>
+
+                                            <!-- Core Button Body -->
+                                            <Ellipse x:Name="Ring" Margin="20" Stroke="{DynamicResource StrokeStrong}" StrokeThickness="1.5" />
+                                            <Ellipse x:Name="Core" Margin="20" Fill="{TemplateBinding Background}" />
+                                            <!-- Subtle Top Inner Specular Ring -->
+                                            <Ellipse Margin="21" Stroke="#28FFFFFF" StrokeThickness="1" IsHitTestVisible="False" />
+
+                                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock x:Name="Glyph" Text="{x:Static ui:UiKit.GlyphPower}" FontFamily="{StaticResource IconFont}" FontSize="38"
+                                                           Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleX" To="1.04" Duration="0:0:0.18">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleY" To="1.04" Duration="0:0:0.18">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbAura" Storyboard.TargetProperty="Opacity" To="0.85" Duration="0:0:0.18" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbAura" Storyboard.TargetProperty="Opacity" To="0.55" Duration="0:0:0.22" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="Tag" Value="off" />
+                                                    <Condition Property="IsMouseOver" Value="True" />
+                                                </MultiTrigger.Conditions>
+                                                <Setter TargetName="Core" Property="Fill" Value="{DynamicResource AccentSoftHover}" />
+                                                <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Accent}" />
+                                                <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource Accent}" />
+                                            </MultiTrigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleX" To="0.95" Duration="0:0:0.08" />
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleY" To="0.95" Duration="0:0:0.08" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.15">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="OrbScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.15">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+                                            <Trigger Property="Tag" Value="busy">
+                                                <Setter TargetName="Spinner" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="Ring" Property="Visibility" Value="Collapsed" />
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard x:Name="Spinning">
+                                                        <Storyboard RepeatBehavior="Forever">
+                                                            <DoubleAnimation Storyboard.TargetName="Spin" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:1.0" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <StopStoryboard BeginStoryboardName="Spinning" />
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+                                            <Trigger Property="Tag" Value="on">
+                                                <Setter TargetName="Ring" Property="Visibility" Value="Collapsed" />
+                                                <Setter TargetName="OuterRing" Property="Stroke" Value="{DynamicResource Success}" />
+                                                <Setter TargetName="OuterRing" Property="Opacity" Value="0.75" />
+                                                <Setter TargetName="OrbAura" Property="Fill" Value="{DynamicResource OrbGlowOn}" />
+                                                <Setter TargetName="Pulse1" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="Pulse2" Property="Visibility" Value="Visible" />
+                                                <Trigger.EnterActions>
+                                                    <BeginStoryboard x:Name="ConnectedOrbit">
+                                                        <Storyboard RepeatBehavior="Forever">
+                                                            <DoubleAnimation Storyboard.TargetName="OrbitSpin" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:18" />
+                                                            <DoubleAnimation Storyboard.TargetName="Pulse1Scale" Storyboard.TargetProperty="ScaleX" From="0.88" To="1.26" Duration="0:0:2.2">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="Pulse1Scale" Storyboard.TargetProperty="ScaleY" From="0.88" To="1.26" Duration="0:0:2.2">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="Pulse1" Storyboard.TargetProperty="Opacity" From="0.55" To="0" Duration="0:0:2.2" />
+                                                            <DoubleAnimation Storyboard.TargetName="Pulse2Scale" Storyboard.TargetProperty="ScaleX" From="0.88" To="1.26" BeginTime="0:0:1.1" Duration="0:0:2.2">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="Pulse2Scale" Storyboard.TargetProperty="ScaleY" From="0.88" To="1.26" BeginTime="0:0:1.1" Duration="0:0:2.2">
+                                                                <DoubleAnimation.EasingFunction>
+                                                                    <CubicEase EasingMode="EaseOut" />
+                                                                </DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetName="Pulse2" Storyboard.TargetProperty="Opacity" From="0.45" To="0" BeginTime="0:0:1.1" Duration="0:0:2.2" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </Trigger.EnterActions>
+                                                <Trigger.ExitActions>
+                                                    <StopStoryboard BeginStoryboardName="ConnectedOrbit" />
+                                                </Trigger.ExitActions>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="Core" Property="Opacity" Value="0.82" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <TextBlock x:Name="ConnectCaption" HorizontalAlignment="Center" Margin="0,6,0,0" FontSize="13" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- ===== 4-Column Telemetry Bento Grid ===== -->
+            <UniformGrid Columns="4" Margin="-6,14,-6,0">
+                <!-- 1. Live Throughput + Bezier Sparkline -->
+                <ContentControl Style="{StaticResource HoverCard}" Margin="6,0" Padding="18,16,18,0">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource AccentSoft}">
+                                    <TextBlock Style="{StaticResource Icon}" Text="{x:Static ui:UiKit.GlyphSpeed}" FontSize="13"
+                                               Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="{ui:Tr Throughput}" Style="{StaticResource Caption}" FontWeight="Medium" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock x:Name="PeakBadge" Style="{StaticResource Mono}" FontSize="10.5" Foreground="{DynamicResource Text3}"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <TextBlock x:Name="SpeedValue" Style="{StaticResource MetricSmall}" FontSize="22" Margin="0,10,0,0" />
+                        <Canvas x:Name="SparkHost" Height="42" Margin="-18,6,-18,0" ClipToBounds="True" SizeChanged="Spark_SizeChanged">
+                            <Path x:Name="SparkArea" Fill="{DynamicResource ChartFill}" />
+                            <Path x:Name="SparkLine" Stroke="{DynamicResource ChartStroke}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            <Ellipse x:Name="SparkDot" Width="7" Height="7" Fill="{DynamicResource Success}" Stroke="{DynamicResource Layer1}" StrokeThickness="1.5" Visibility="Collapsed" />
+                        </Canvas>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- 2. Session Traffic & Local Proxy Endpoints -->
+                <ContentControl Style="{StaticResource HoverCard}" Margin="6,0" Padding="18,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource AccentSoft}">
+                                <TextBlock Style="{StaticResource Icon}" Text="{x:Static ui:UiKit.GlyphTraffic}" FontSize="13"
+                                           Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="{ui:Tr Traffic this session}" Style="{StaticResource Caption}" FontWeight="Medium" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="UsedValue" Style="{StaticResource MetricSmall}" FontSize="22" Margin="0,10,0,0" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button x:Name="CopySocksButton" Style="{StaticResource GhostButton}" Height="22" Padding="6,0" FontSize="11"
+                                    Click="CopySocks_Click" ToolTip="{ui:Tr Copy}" />
+                            <Button x:Name="CopyHttpButton" Style="{StaticResource GhostButton}" Height="22" Padding="6,0" FontSize="11"
+                                    Click="CopyHttp_Click" ToolTip="{ui:Tr Copy}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- 3. HTTP Latency -->
+                <ContentControl Style="{StaticResource HoverCard}" Margin="6,0" Padding="18,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource AccentSoft}">
+                                <TextBlock Style="{StaticResource Icon}" Text="{x:Static ui:UiKit.GlyphGlobe}" FontSize="13"
+                                           Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="{ui:Tr HTTP latency}" Style="{StaticResource Caption}" FontWeight="Medium" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="HttpValue" Style="{StaticResource MetricSmall}" FontSize="22" Margin="0,10,0,0" />
+                        <Button x:Name="TestHttpButton" Style="{StaticResource GhostButton}" Height="24" Padding="8,0" Margin="-8,6,0,0" FontSize="11.5"
+                                HorizontalAlignment="Left" Tag="{x:Static ui:UiKit.GlyphSpeed}" Content="{ui:Tr Test HTTP}" Click="TestHttp_Click" />
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- 4. NAT Type -->
+                <ContentControl Style="{StaticResource HoverCard}" Margin="6,0" Padding="18,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource AccentSoft}">
+                                <TextBlock Style="{StaticResource Icon}" Text="{x:Static ui:UiKit.GlyphShield}" FontSize="13"
+                                           Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="{ui:Tr NAT type}" Style="{StaticResource Caption}" FontWeight="Medium" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="NatValue" Style="{StaticResource MetricSmall}" FontSize="22" Margin="0,10,0,0" />
+                        <Button x:Name="TestNatButton" Style="{StaticResource GhostButton}" Height="24" Padding="8,0" Margin="-8,6,0,0" FontSize="11.5"
+                                HorizontalAlignment="Left" Tag="{x:Static ui:UiKit.GlyphRefresh}" Content="{ui:Tr Test NAT}" Click="TestNat_Click" />
+                    </StackPanel>
+                </ContentControl>
+            </UniformGrid>
+
+            <!-- ===== Subscriptions Status Strip ===== -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,16">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{ui:Tr Subscriptions}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                            <Border Style="{StaticResource TagOn}" Margin="10,0,0,0" Padding="7,1">
+                                <TextBlock x:Name="SubCountBadge" Style="{StaticResource Mono}" FontSize="11" Foreground="{DynamicResource Accent}" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource GhostButton}" Height="28" Padding="10,0" Tag="{x:Static ui:UiKit.GlyphSync}"
+                                    Content="{ui:Tr Update Servers (No Proxy)}" Click="SyncSubs_Click" Margin="0,0,6,0" />
+                            <Button Style="{StaticResource SubtleButton}" Height="28" Padding="10,0" Tag="{x:Static ui:UiKit.GlyphSettings}"
+                                    Content="{ui:Tr Manage Subscriptions}" Click="ManageSubs_Click" />
+                        </StackPanel>
+                    </Grid>
+                    <ItemsControl x:Name="SubCards" Margin="-6,12,-6,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="3" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Quick Profiles ===== -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,16">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="{ui:Tr Quick profiles}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{ui:Tr Key='A quick profile remembers a node and a mode. Click a saved one to connect with it; click an empty slot to save the current choice.'}"
+                                       Style="{StaticResource Caption}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                    <ItemsControl x:Name="Profiles" Margin="-6,12,-6,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

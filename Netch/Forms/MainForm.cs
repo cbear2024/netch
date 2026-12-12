@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualStudio.Threading;
+using Microsoft.VisualStudio.Threading;
 using Microsoft.Win32;
 using Netch.Controllers;
 using Netch.Enums;
@@ -32,6 +32,8 @@ public partial class MainForm : Form
     {
         InitializeComponent();
         NotifyIcon.Icon = Icon = Resources.icon;
+        Theme.AppTheme.Attach(this);
+        InstallModernShell();
 
         AddAddServerToolStripMenuItems();
 
@@ -105,14 +107,18 @@ public partial class MainForm : Form
         if (Global.Settings.StartWhenOpened)
             ControlButton.PerformClick();
 
-        Program.SingleInstance.StartListenServer();
+        try
+        {
+            Program.SingleInstance.StartListenServer();
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "SingleInstance StartListenServer skipped");
+        }
     }
 
     private void RecordSize()
     {
-        _numberBoxWidth = ServerComboBox.Width / 10;
-        _numberBoxX = _numberBoxWidth * 9;
-        _numberBoxWrap = _numberBoxWidth / 30;
 
         _configurationGroupBoxHeight = ConfigurationGroupBox.Height;
         _profileConfigurationHeight = ConfigurationGroupBox.Controls[0].Height / 3; // 因为 AutoSize, 所以得到的是Controls的总高度
@@ -697,6 +703,7 @@ public partial class MainForm : Form
                     {
                         await server.PingAsync();
                         ServerComboBox.Invalidate();
+                        RaiseTelemetryChanged();
 
                         // 0 used to spin in a tight probe loop; keep at least one
                         // second between probes.
@@ -778,11 +785,13 @@ public partial class MainForm : Form
             {
                 ServerComboBox.SelectedIndex = index;
                 Global.Settings.ServerComboBoxSelectedIndex = index;
+                RaiseChanged();
                 return;
             }
         }
 
         SelectLastServer();
+        RaiseChanged();
     }
 
     private void SelectLastServer()
@@ -899,6 +908,7 @@ public partial class MainForm : Form
         ModeComboBox.Items.AddRange(Global.Modes.Cast<object>().ToArray());
         ModeComboBox.Tag = null;
         SelectLastMode();
+        RaiseChanged();
     }
 
     private void SelectLastMode()
@@ -1048,6 +1058,20 @@ public partial class MainForm : Form
             ProfileGroupBox.Height = ProfileTable.RowCount * _profileTableHeight + _profileGroupBoxPaddingHeight;
             ConfigurationGroupBox.Height = _configurationGroupBoxHeight;
         }
+
+        FitToContent();
+        RaiseChanged();
+    }
+
+    /// <summary>Sizes the window to its column of cards plus the status bar (16px bottom margin).</summary>
+    private void FitToContent()
+    {
+        // The new interface owns the window size.
+        if (ModernShell)
+            return;
+
+        flowLayoutPanel1.PerformLayout();
+        ClientSize = new Size(ClientSize.Width, flowLayoutPanel1.Bottom + flowLayoutPanel1.Margin.Bottom + StatusStrip.Height);
     }
 
     private async void ProfileButton_Click([NotNull] object? sender, EventArgs? e)
@@ -1163,11 +1187,13 @@ public partial class MainForm : Form
             switch (value)
             {
                 case State.Waiting:
+                    ControlButton.Look = Theme.ConnectLook.Idle;
                     ControlButton.Enabled = true;
                     ControlButton.Text = i18N.Translate("Start");
 
                     break;
                 case State.Starting:
+                    ControlButton.Look = Theme.ConnectLook.Busy;
                     ControlButton.Enabled = false;
                     ControlButton.Text = "...";
 
@@ -1175,6 +1201,7 @@ public partial class MainForm : Form
                     StartDisableItems(false);
                     break;
                 case State.Started:
+                    ControlButton.Look = Theme.ConnectLook.Connected;
                     ControlButton.Enabled = true;
                     ControlButton.Text = i18N.Translate("Stop");
 
@@ -1182,6 +1209,7 @@ public partial class MainForm : Form
 
                     break;
                 case State.Stopping:
+                    ControlButton.Look = Theme.ConnectLook.Busy;
                     ControlButton.Enabled = false;
                     ControlButton.Text = "...";
 
@@ -1190,6 +1218,7 @@ public partial class MainForm : Form
                     ConnectivityStatusVisible(false);
                     break;
                 case State.Stopped:
+                    ControlButton.Look = Theme.ConnectLook.Idle;
                     ControlButton.Enabled = true;
                     ControlButton.Text = i18N.Translate("Start");
 
@@ -1201,6 +1230,8 @@ public partial class MainForm : Form
                     StartDisableItems(true);
                     break;
             }
+
+            RaiseChanged();
         }
     }
 
@@ -1594,6 +1625,7 @@ public partial class MainForm : Form
 
             //LastUploadBandwidth = upload;
             LastDownloadBandwidth = download;
+            BandwidthSampled?.Invoke(download);
             // Labels repaint themselves when their text changes; a full,
             // synchronous Refresh() of the window every second is not needed.
         }
@@ -1635,65 +1667,64 @@ public partial class MainForm : Form
 
     #region ComboBox_DrawItem
 
-    private readonly SolidBrush _greenBrush = new(Color.FromArgb(50, 255, 56));
-    private int _numberBoxWidth;
-    private int _numberBoxX;
-    private int _numberBoxWrap;
 
     private void ComboBox_DrawItem(object sender, DrawItemEventArgs e)
     {
         if (sender is not ComboBox cbx)
             return;
 
-        // 绘制背景颜色
-        e.Graphics.FillRectangle(Brushes.White, e.Bounds);
+        var c = Theme.AppTheme.Colors;
+        var selected = (e.State & DrawItemState.Selected) != 0 && (e.State & DrawItemState.ComboBoxEdit) == 0;
+        var back = selected ? Theme.AppTheme.Blend(c.Field, c.Primary, 0.14) : c.Field;
+        using (var backBrush = new SolidBrush(back))
+            e.Graphics.FillRectangle(backBrush, e.Bounds);
 
         if (e.Index < 0)
             return;
 
-
         var cbxItem = cbx.Items[e.Index];
         ArgumentNullException.ThrowIfNull(cbxItem);
+
+        const int pillWidth = 40;
+        var textBounds = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, e.Bounds.Width - 4, e.Bounds.Height);
+        if (cbxItem is Server)
+            textBounds.Width -= pillWidth + 8;
+
         // 绘制 备注/名称 字符串
-        TextRenderer.DrawText(e.Graphics, cbxItem.ToString(), cbx.Font, e.Bounds, Color.Black, TextFormatFlags.Left);
+        TextRenderer.DrawText(e.Graphics,
+            cbxItem.ToString(),
+            cbx.Font,
+            textBounds,
+            cbx.Enabled ? c.OnSurface : c.OnSurfaceVariant,
+            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
 
-        switch (cbx.Items[e.Index])
+        if (cbxItem is Server item)
         {
-            case Server item:
-                {
-                    // 计算延迟底色
-                    var numBoxBackBrush = item.Delay switch { > 200 => Brushes.Red, > 80 => Brushes.Yellow, >= 0 => _greenBrush, _ => Brushes.Gray };
+            // 延迟胶囊：绿 < 80ms ≤ 黄 < 200ms ≤ 红；未测为灰
+            var pillColor = item.Delay switch
+            {
+                > 200 => c.Danger,
+                > 80 => c.Degraded,
+                >= 0 => c.Connected,
+                _ => c.OutlineVariant
+            };
 
-                    // 绘制延迟底色
-                    e.Graphics.FillRectangle(numBoxBackBrush, _numberBoxX, e.Bounds.Y, _numberBoxWidth, e.Bounds.Height);
+            var pill = new Rectangle(e.Bounds.Right - pillWidth - 4, e.Bounds.Y + 3, pillWidth, e.Bounds.Height - 6);
+            var previous = e.Graphics.SmoothingMode;
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var path = Theme.AppTheme.RoundedRect(pill, pill.Height / 2))
+            using (var pillBrush = new SolidBrush(pillColor))
+                e.Graphics.FillPath(pillBrush, path);
 
-                    // 绘制延迟字符串
-                    TextRenderer.DrawText(e.Graphics,
-                        item.Delay.ToString(),
-                        cbx.Font,
-                        new Point(_numberBoxX + _numberBoxWrap, e.Bounds.Y),
-                        Color.Black,
-                        TextFormatFlags.Left);
+            e.Graphics.SmoothingMode = previous;
 
-                    break;
-                }
-            case Mode item:
-                {
-                    /*
-                    // 绘制 模式Box 底色
-                    e.Graphics.FillRectangle(Brushes.Gray, _numberBoxX, e.Bounds.Y, _numberBoxWidth, e.Bounds.Height);
-
-                    // 绘制 模式行数 字符串
-                    TextRenderer.DrawText(e.Graphics,
-                        item.Content.Count.ToString(),
-                        cbx.Font,
-                        new Point(_numberBoxX + _numberBoxWrap, e.Bounds.Y),
-                        Color.Black,
-                        TextFormatFlags.Left);
-                        */
-
-                    break;
-                }
+            // 绘制延迟字符串
+            TextRenderer.DrawText(e.Graphics,
+                item.Delay >= 0 ? item.Delay.ToString() : "-",
+                Theme.AppTheme.Caption,
+                pill,
+                item.Delay >= 0 ? c.OnStatus : c.OnSurfaceVariant,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
         }
     }
 

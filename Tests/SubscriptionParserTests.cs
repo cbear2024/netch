@@ -169,3 +169,15 @@ public class IpInfoUtilTests
         Assert.IsNull(P("[]"));
     }
 }
+
+[TestClass]
+public class I18NTests
+{
+    [TestMethod]
+    public void ZhCN_LoadsAndTranslatesNewStrings()
+    {
+        i18N.Load("zh-CN");
+        Assert.AreEqual("已用流量", i18N.Translate("Usage"));
+        Assert.AreEqual("从 {0} 更新服务器失败", i18N.Translate("Update servers failed from {0}"));
+    }
+}

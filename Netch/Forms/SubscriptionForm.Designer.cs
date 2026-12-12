@@ -72,17 +72,17 @@
             this.AddSubscriptionBox.Controls.Add(this.UpdateIntervalHintLabel);
             this.AddSubscriptionBox.Controls.Add(this.UnselectButton);
             this.AddSubscriptionBox.Controls.Add(this.AddButton);
-            this.AddSubscriptionBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.AddSubscriptionBox.Location = new System.Drawing.Point(8, 248);
+            this.AddSubscriptionBox.Margin = new System.Windows.Forms.Padding(0);
             this.AddSubscriptionBox.Name = "AddSubscriptionBox";
-            this.AddSubscriptionBox.Size = new System.Drawing.Size(668, 135);
+            this.AddSubscriptionBox.Size = new System.Drawing.Size(688, 164);
             this.AddSubscriptionBox.TabIndex = 1;
             this.AddSubscriptionBox.TabStop = false;
             // 
             // RemarkLabel
             // 
             this.RemarkLabel.AutoSize = true;
-            this.RemarkLabel.Location = new System.Drawing.Point(11, 19);
+            this.RemarkLabel.Location = new System.Drawing.Point(16, 36);
             this.RemarkLabel.Name = "RemarkLabel";
             this.RemarkLabel.Size = new System.Drawing.Size(53, 17);
             this.RemarkLabel.TabIndex = 1;
@@ -90,15 +90,15 @@
             // 
             // RemarkTextBox
             // 
-            this.RemarkTextBox.Location = new System.Drawing.Point(109, 16);
+            this.RemarkTextBox.Location = new System.Drawing.Point(120, 32);
             this.RemarkTextBox.Name = "RemarkTextBox";
-            this.RemarkTextBox.Size = new System.Drawing.Size(545, 23);
+            this.RemarkTextBox.Size = new System.Drawing.Size(552, 23);
             this.RemarkTextBox.TabIndex = 2;
             // 
             // LinkLabel
             // 
             this.LinkLabel.AutoSize = true;
-            this.LinkLabel.Location = new System.Drawing.Point(11, 48);
+            this.LinkLabel.Location = new System.Drawing.Point(16, 68);
             this.LinkLabel.Name = "LinkLabel";
             this.LinkLabel.Size = new System.Drawing.Size(31, 17);
             this.LinkLabel.TabIndex = 3;
@@ -106,15 +106,15 @@
             // 
             // LinkTextBox
             // 
-            this.LinkTextBox.Location = new System.Drawing.Point(109, 45);
+            this.LinkTextBox.Location = new System.Drawing.Point(120, 64);
             this.LinkTextBox.Name = "LinkTextBox";
-            this.LinkTextBox.Size = new System.Drawing.Size(545, 23);
+            this.LinkTextBox.Size = new System.Drawing.Size(552, 23);
             this.LinkTextBox.TabIndex = 4;
             // 
             // UserAgentLabel
             // 
             this.UserAgentLabel.AutoSize = true;
-            this.UserAgentLabel.Location = new System.Drawing.Point(11, 77);
+            this.UserAgentLabel.Location = new System.Drawing.Point(16, 100);
             this.UserAgentLabel.Name = "UserAgentLabel";
             this.UserAgentLabel.Size = new System.Drawing.Size(74, 17);
             this.UserAgentLabel.TabIndex = 5;
@@ -122,15 +122,15 @@
             // 
             // UserAgentTextBox
             // 
-            this.UserAgentTextBox.Location = new System.Drawing.Point(109, 74);
+            this.UserAgentTextBox.Location = new System.Drawing.Point(120, 96);
             this.UserAgentTextBox.Name = "UserAgentTextBox";
-            this.UserAgentTextBox.Size = new System.Drawing.Size(545, 23);
+            this.UserAgentTextBox.Size = new System.Drawing.Size(552, 23);
             this.UserAgentTextBox.TabIndex = 6;
             // 
             // UpdateIntervalLabel
             // 
             this.UpdateIntervalLabel.AutoSize = true;
-            this.UpdateIntervalLabel.Location = new System.Drawing.Point(11, 106);
+            this.UpdateIntervalLabel.Location = new System.Drawing.Point(16, 132);
             this.UpdateIntervalLabel.Name = "UpdateIntervalLabel";
             this.UpdateIntervalLabel.Size = new System.Drawing.Size(92, 17);
             this.UpdateIntervalLabel.TabIndex = 7;
@@ -138,9 +138,9 @@
             // 
             // UpdateIntervalTextBox
             // 
-            this.UpdateIntervalTextBox.Location = new System.Drawing.Point(109, 103);
+            this.UpdateIntervalTextBox.Location = new System.Drawing.Point(120, 128);
             this.UpdateIntervalTextBox.Name = "UpdateIntervalTextBox";
-            this.UpdateIntervalTextBox.Size = new System.Drawing.Size(70, 23);
+            this.UpdateIntervalTextBox.Size = new System.Drawing.Size(96, 23);
             this.UpdateIntervalTextBox.TabIndex = 8;
             this.UpdateIntervalTextBox.Text = "0";
             this.UpdateIntervalTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -148,7 +148,7 @@
             // UpdateIntervalHintLabel
             // 
             this.UpdateIntervalHintLabel.AutoSize = true;
-            this.UpdateIntervalHintLabel.Location = new System.Drawing.Point(185, 106);
+            this.UpdateIntervalHintLabel.Location = new System.Drawing.Point(224, 132);
             this.UpdateIntervalHintLabel.Name = "UpdateIntervalHintLabel";
             this.UpdateIntervalHintLabel.Size = new System.Drawing.Size(220, 17);
             this.UpdateIntervalHintLabel.TabIndex = 9;
@@ -156,22 +156,20 @@
             // 
             // UnselectButton
             // 
-            this.UnselectButton.Location = new System.Drawing.Point(448, 103);
+            this.UnselectButton.Location = new System.Drawing.Point(472, 124);
             this.UnselectButton.Name = "UnselectButton";
-            this.UnselectButton.Size = new System.Drawing.Size(87, 26);
+            this.UnselectButton.Size = new System.Drawing.Size(96, 32);
             this.UnselectButton.TabIndex = 10;
             this.UnselectButton.Text = "Unselect";
-            this.UnselectButton.UseVisualStyleBackColor = true;
             this.UnselectButton.Click += new System.EventHandler(this.UnselectButton_Click);
             // 
             // AddButton
             // 
-            this.AddButton.Location = new System.Drawing.Point(541, 103);
+            this.AddButton.Location = new System.Drawing.Point(576, 124);
             this.AddButton.Name = "AddButton";
-            this.AddButton.Size = new System.Drawing.Size(113, 26);
+            this.AddButton.Size = new System.Drawing.Size(96, 32);
             this.AddButton.TabIndex = 11;
             this.AddButton.Text = "Add";
-            this.AddButton.UseVisualStyleBackColor = true;
             this.AddButton.Click += new System.EventHandler(this.AddButton_Click);
             // 
             // SubscriptionLinkListView
@@ -191,6 +189,7 @@
             this.SubscriptionLinkListView.HideSelection = false;
             this.SubscriptionLinkListView.Location = new System.Drawing.Point(8, 8);
             this.SubscriptionLinkListView.MultiSelect = false;
+            this.SubscriptionLinkListView.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.SubscriptionLinkListView.Name = "SubscriptionLinkListView";
             this.SubscriptionLinkListView.Size = new System.Drawing.Size(668, 234);
             this.SubscriptionLinkListView.TabIndex = 0;
@@ -273,19 +272,18 @@
             this.MainTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.MainTableLayoutPanel.Location = new System.Drawing.Point(0, 0);
             this.MainTableLayoutPanel.Name = "MainTableLayoutPanel";
-            this.MainTableLayoutPanel.Padding = new System.Windows.Forms.Padding(5);
+            this.MainTableLayoutPanel.Padding = new System.Windows.Forms.Padding(16);
             this.MainTableLayoutPanel.RowCount = 2;
-            this.MainTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 62.99213F));
-            this.MainTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 37.00787F));
-            this.MainTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 27F));
-            this.MainTableLayoutPanel.Size = new System.Drawing.Size(684, 391);
+            this.MainTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.MainTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 164F));
+            this.MainTableLayoutPanel.Size = new System.Drawing.Size(720, 480);
             this.MainTableLayoutPanel.TabIndex = 11;
             // 
             // SubscriptionForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(684, 391);
+            this.ClientSize = new System.Drawing.Size(720, 480);
             this.Controls.Add(this.MainTableLayoutPanel);
             this.Font = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;

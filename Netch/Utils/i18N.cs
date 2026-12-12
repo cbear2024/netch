@@ -51,6 +51,9 @@ public static class i18N
                 break;
         }
 
+        // Encoding.GetString keeps a UTF-8 byte order mark, which System.Text.Json rejects.
+        text = text.TrimStart('﻿');
+
         var dictionary = JsonSerializer.Deserialize<Dictionary<string, string>>(text)!;
 
         if (!dictionary.Any())

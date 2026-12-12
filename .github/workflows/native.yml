@@ -1,0 +1,83 @@
+name: Native foundation
+on:
+  push:
+    paths: ['Native/**', 'Redirector/**', '.github/workflows/native.yml']
+  pull_request:
+    paths: ['Native/**', 'Redirector/**', '.github/workflows/native.yml']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Qt SDK
+        shell: pwsh
+        run: |
+          python -m pip install aqtinstall==3.3.0
+          python -m aqt install-qt windows desktop 6.8.3 win64_msvc2022_64 --outputdir .tools/Qt
+          "$pwd/.tools/Qt/6.8.3/msvc2022_64/bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Configure and build Qt client
+        shell: pwsh
+        run: |
+          cmake -S Native -B Native/out/desktop-ci -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="$pwd/.tools/Qt/6.8.3/msvc2022_64"
+          cmake --build Native/out/desktop-ci --config Release --parallel 3
+      - name: Game library, subscriptions, persistence and UI flows
+        run: ctest --test-dir Native/out/desktop-ci -C Release --output-on-failure
+      - name: Isolated game scanner
+        run: python Native/tests/game_scan_integration.py --worker Native/out/desktop-ci/Release/NetchGameScan.exe
+      - name: QML lint
+        run: cmake --build Native/out/desktop-ci --config Release --target netch_desktop_qmllint
+      - name: Subscription HTTP integration and real core config checks
+        shell: pwsh
+        run: |
+          $archive = "$pwd/Native/out/subscription-core.zip"
+          Invoke-WebRequest 'https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-windows-amd64.zip' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '2d92eebbfe43cba7830eabac506309a97bf7ba6b2e8ba54543dc49baf3fb84f6') { throw 'sing-box SHA-256 mismatch' }
+          Expand-Archive $archive -DestinationPath Native/out/subscription-core
+          python Native/tests/subscription_integration.py --worker Native/out/desktop-ci/Release/NetchSubscription.exe --core Native/out/subscription-core/sing-box-1.14.8-windows-amd64/sing-box.exe
+      - name: Real node link timing and cancellation
+        shell: pwsh
+        run: |
+          python -m pip install psutil
+          python Native/tests/latency_integration.py --worker Native/out/desktop-ci/Release/NetchLatency.exe --core Native/out/subscription-core/sing-box-1.14.8-windows-amd64/sing-box.exe
+          $env:NETCH_TEST_CORE = "$pwd/Native/out/subscription-core/sing-box-1.14.8-windows-amd64/sing-box.exe"
+          ctest --test-dir Native/out/desktop-ci -C Release -R native_subscription_ui_flow --output-on-failure
+  core:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure portable core
+        run: cmake -S Native -B Native/out/ci -DNETCH_BUILD_UI=OFF -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build Native/out/ci --config Release --parallel
+      - name: Test
+        run: ctest --test-dir Native/out/ci -C Release --output-on-failure
+  windows-network:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verified Boost headers
+        shell: pwsh
+        run: ./Native/bootstrap-boost.ps1
+      - name: Configure native forwarding and Redirector
+        shell: pwsh
+        run: cmake -S Native -B Native/out/network-ci -G "Visual Studio 17 2022" -A x64 -DNETCH_BUILD_UI=OFF -DNETCH_BUILD_ASIO=ON -DNETCH_BUILD_REDIRECTOR=ON -DBOOST_ROOT="$pwd/.tools/boost_1_87_0"
+      - name: Build
+        run: cmake --build Native/out/network-ci --config Release --parallel 3
+      - name: Lifecycle and admission tests without driver
+        run: ctest --test-dir Native/out/network-ci -C Release --output-on-failure
+      - name: Verify interoperability against fixed sing-box release
+        shell: pwsh
+        run: |
+          $archive = "$pwd/Native/out/sing-box.zip"
+          Invoke-WebRequest 'https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-windows-amd64.zip' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '2d92eebbfe43cba7830eabac506309a97bf7ba6b2e8ba54543dc49baf3fb84f6') { throw 'sing-box SHA-256 mismatch' }
+          Expand-Archive $archive -DestinationPath Native/out/core-fixture
+          python Native/tests/network_integration.py --test Native/out/network-ci/Release/netch_network_tests.exe --redirector Native/out/network-ci/Release/netch_redirector_tests.exe --core Native/out/core-fixture/sing-box-1.14.8-windows-amd64/sing-box.exe

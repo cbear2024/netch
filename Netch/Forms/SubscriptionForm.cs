@@ -10,6 +10,8 @@ public partial class SubscriptionForm : Form
     public SubscriptionForm()
     {
         InitializeComponent();
+        Theme.AppTheme.Attach(this);
+        Theme.AppTheme.SetPrimary(AddButton);
         Icon = Resources.icon;
 
         i18N.TranslateForm(this);

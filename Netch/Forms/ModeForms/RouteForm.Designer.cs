@@ -53,7 +53,7 @@ namespace Netch.Forms.ModeForms
             this.ControlButton = new System.Windows.Forms.Button();
             this.NamePanel = new System.Windows.Forms.Panel();
             this.ConfigurationLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.ConfigurationGroupBox = new System.Windows.Forms.GroupBox();
+            this.ConfigurationGroupBox = new System.Windows.Forms.Panel();
             this.HandleTableLayoutPanel.SuspendLayout();
             this.HandleContentTableLayoutPanel.SuspendLayout();
             this.BypassTableLayoutPanel.SuspendLayout();
@@ -68,11 +68,12 @@ namespace Netch.Forms.ModeForms
             // HandleTableLayoutPanel
             // 
             this.HandleTableLayoutPanel.ColumnCount = 1;
-            this.HandleTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.HandleTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.HandleTableLayoutPanel.Controls.Add(this.HandleLabel, 0, 0);
             this.HandleTableLayoutPanel.Controls.Add(this.HandleContentTableLayoutPanel, 0, 1);
             this.HandleTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.HandleTableLayoutPanel.Location = new System.Drawing.Point(3, 3);
+            this.HandleTableLayoutPanel.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
             this.HandleTableLayoutPanel.Name = "HandleTableLayoutPanel";
             this.HandleTableLayoutPanel.RowCount = 2;
             this.HandleTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -85,6 +86,7 @@ namespace Netch.Forms.ModeForms
             // 
             this.HandleLabel.AutoSize = true;
             this.HandleLabel.Location = new System.Drawing.Point(3, 0);
+            this.HandleLabel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 4);
             this.HandleLabel.Name = "HandleLabel";
             this.HandleLabel.Size = new System.Drawing.Size(81, 17);
             this.HandleLabel.TabIndex = 0;
@@ -97,6 +99,7 @@ namespace Netch.Forms.ModeForms
             this.HandleContentTableLayoutPanel.Controls.Add(this.HandleRuleRichTextBox, 0, 0);
             this.HandleContentTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.HandleContentTableLayoutPanel.Location = new System.Drawing.Point(3, 20);
+            this.HandleContentTableLayoutPanel.Margin = new System.Windows.Forms.Padding(0);
             this.HandleContentTableLayoutPanel.Name = "HandleContentTableLayoutPanel";
             this.HandleContentTableLayoutPanel.RowCount = 1;
             this.HandleContentTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -108,6 +111,7 @@ namespace Netch.Forms.ModeForms
             this.HandleRuleRichTextBox.DetectUrls = false;
             this.HandleRuleRichTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.HandleRuleRichTextBox.Location = new System.Drawing.Point(3, 3);
+            this.HandleRuleRichTextBox.Margin = new System.Windows.Forms.Padding(0);
             this.HandleRuleRichTextBox.Name = "HandleRuleRichTextBox";
             this.HandleRuleRichTextBox.Size = new System.Drawing.Size(443, 395);
             this.HandleRuleRichTextBox.TabIndex = 0;
@@ -117,11 +121,12 @@ namespace Netch.Forms.ModeForms
             // BypassTableLayoutPanel
             // 
             this.BypassTableLayoutPanel.ColumnCount = 1;
-            this.BypassTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.BypassTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.BypassTableLayoutPanel.Controls.Add(this.BypassLabel, 0, 0);
             this.BypassTableLayoutPanel.Controls.Add(this.BypassContentTableLayoutPanel, 0, 1);
             this.BypassTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BypassTableLayoutPanel.Location = new System.Drawing.Point(464, 3);
+            this.BypassTableLayoutPanel.Margin = new System.Windows.Forms.Padding(4, 0, 0, 0);
             this.BypassTableLayoutPanel.Name = "BypassTableLayoutPanel";
             this.BypassTableLayoutPanel.RowCount = 2;
             this.BypassTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -134,6 +139,7 @@ namespace Netch.Forms.ModeForms
             // 
             this.BypassLabel.AutoSize = true;
             this.BypassLabel.Location = new System.Drawing.Point(3, 0);
+            this.BypassLabel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 4);
             this.BypassLabel.Name = "BypassLabel";
             this.BypassLabel.Size = new System.Drawing.Size(81, 17);
             this.BypassLabel.TabIndex = 0;
@@ -146,6 +152,7 @@ namespace Netch.Forms.ModeForms
             this.BypassContentTableLayoutPanel.Controls.Add(this.BypassRuleRichTextBox, 0, 0);
             this.BypassContentTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BypassContentTableLayoutPanel.Location = new System.Drawing.Point(3, 20);
+            this.BypassContentTableLayoutPanel.Margin = new System.Windows.Forms.Padding(0);
             this.BypassContentTableLayoutPanel.Name = "BypassContentTableLayoutPanel";
             this.BypassContentTableLayoutPanel.RowCount = 1;
             this.BypassContentTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -157,6 +164,7 @@ namespace Netch.Forms.ModeForms
             this.BypassRuleRichTextBox.DetectUrls = false;
             this.BypassRuleRichTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BypassRuleRichTextBox.Location = new System.Drawing.Point(3, 3);
+            this.BypassRuleRichTextBox.Margin = new System.Windows.Forms.Padding(0);
             this.BypassRuleRichTextBox.Name = "BypassRuleRichTextBox";
             this.BypassRuleRichTextBox.Size = new System.Drawing.Size(443, 395);
             this.BypassRuleRichTextBox.TabIndex = 0;
@@ -170,7 +178,7 @@ namespace Netch.Forms.ModeForms
             this.HandleDNSCheckBox.BackColor = System.Drawing.Color.Yellow;
             this.HandleDNSCheckBox.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point);
             this.HandleDNSCheckBox.GlobalValue = false;
-            this.HandleDNSCheckBox.Location = new System.Drawing.Point(8, 24);
+            this.HandleDNSCheckBox.Location = new System.Drawing.Point(16, 14);
             this.HandleDNSCheckBox.Name = "HandleDNSCheckBox";
             this.HandleDNSCheckBox.Size = new System.Drawing.Size(203, 21);
             this.HandleDNSCheckBox.SyncGlobal = false;
@@ -183,7 +191,7 @@ namespace Netch.Forms.ModeForms
             // DNSLabel
             // 
             this.DNSLabel.AutoSize = true;
-            this.DNSLabel.Location = new System.Drawing.Point(176, 56);
+            this.DNSLabel.Location = new System.Drawing.Point(256, 48);
             this.DNSLabel.Name = "DNSLabel";
             this.DNSLabel.Size = new System.Drawing.Size(34, 17);
             this.DNSLabel.TabIndex = 3;
@@ -192,9 +200,9 @@ namespace Netch.Forms.ModeForms
             // DNSTextBox
             // 
             this.DNSTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Enabled", this.UseCustomDNSCheckBox, "Checked", true));
-            this.DNSTextBox.Location = new System.Drawing.Point(224, 56);
+            this.DNSTextBox.Location = new System.Drawing.Point(456, 44);
             this.DNSTextBox.Name = "DNSTextBox";
-            this.DNSTextBox.Size = new System.Drawing.Size(184, 23);
+            this.DNSTextBox.Size = new System.Drawing.Size(240, 23);
             this.DNSTextBox.TabIndex = 4;
             this.DNSTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -202,7 +210,7 @@ namespace Netch.Forms.ModeForms
             // 
             this.UseCustomDNSCheckBox.AutoSize = true;
             this.UseCustomDNSCheckBox.DataBindings.Add(new System.Windows.Forms.Binding("Enabled", this.HandleDNSCheckBox, "Checked", true));
-            this.UseCustomDNSCheckBox.Location = new System.Drawing.Point(8, 56);
+            this.UseCustomDNSCheckBox.Location = new System.Drawing.Point(16, 46);
             this.UseCustomDNSCheckBox.Name = "UseCustomDNSCheckBox";
             this.UseCustomDNSCheckBox.Size = new System.Drawing.Size(125, 21);
             this.UseCustomDNSCheckBox.TabIndex = 7;
@@ -219,23 +227,26 @@ namespace Netch.Forms.ModeForms
             this.RuleTableLayoutPanel.Controls.Add(this.BypassTableLayoutPanel, 1, 0);
             this.RuleTableLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.RuleTableLayoutPanel.Location = new System.Drawing.Point(3, 206);
+            this.RuleTableLayoutPanel.Margin = new System.Windows.Forms.Padding(0);
             this.RuleTableLayoutPanel.Name = "RuleTableLayoutPanel";
             this.RuleTableLayoutPanel.RowCount = 1;
             this.RuleTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.RuleTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 430F));
+            this.RuleTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.RuleTableLayoutPanel.Size = new System.Drawing.Size(922, 430);
             this.RuleTableLayoutPanel.TabIndex = 2;
             // 
             // OptionsGroupBox
             // 
-            this.OptionsGroupBox.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.OptionsGroupBox.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.OptionsGroupBox.Controls.Add(this.HandleDNSCheckBox);
             this.OptionsGroupBox.Controls.Add(this.UseCustomDNSCheckBox);
             this.OptionsGroupBox.Controls.Add(this.DNSLabel);
             this.OptionsGroupBox.Controls.Add(this.DNSTextBox);
             this.OptionsGroupBox.Location = new System.Drawing.Point(15, 81);
+            this.OptionsGroupBox.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.OptionsGroupBox.Text = "";
             this.OptionsGroupBox.Name = "OptionsGroupBox";
-            this.OptionsGroupBox.Size = new System.Drawing.Size(898, 119);
+            this.OptionsGroupBox.Size = new System.Drawing.Size(728, 80);
             this.OptionsGroupBox.TabIndex = 1;
             this.OptionsGroupBox.TabStop = false;
             this.OptionsGroupBox.Visible = false;
@@ -243,7 +254,7 @@ namespace Netch.Forms.ModeForms
             // RemarkLabel
             // 
             this.RemarkLabel.AutoSize = true;
-            this.RemarkLabel.Location = new System.Drawing.Point(8, 8);
+            this.RemarkLabel.Location = new System.Drawing.Point(16, 8);
             this.RemarkLabel.Name = "RemarkLabel";
             this.RemarkLabel.Size = new System.Drawing.Size(53, 17);
             this.RemarkLabel.TabIndex = 0;
@@ -251,16 +262,16 @@ namespace Netch.Forms.ModeForms
             // 
             // RemarkTextBox
             // 
-            this.RemarkTextBox.Location = new System.Drawing.Point(72, 8);
+            this.RemarkTextBox.Location = new System.Drawing.Point(112, 4);
             this.RemarkTextBox.Name = "RemarkTextBox";
-            this.RemarkTextBox.Size = new System.Drawing.Size(341, 23);
+            this.RemarkTextBox.Size = new System.Drawing.Size(420, 23);
             this.RemarkTextBox.TabIndex = 1;
             this.RemarkTextBox.TextChanged += new System.EventHandler(this.RemarkTextBox_TextChanged);
             // 
             // FilenameLabel
             // 
             this.FilenameLabel.AutoSize = true;
-            this.FilenameLabel.Location = new System.Drawing.Point(8, 40);
+            this.FilenameLabel.Location = new System.Drawing.Point(16, 40);
             this.FilenameLabel.Name = "FilenameLabel";
             this.FilenameLabel.Size = new System.Drawing.Size(59, 17);
             this.FilenameLabel.TabIndex = 2;
@@ -268,49 +279,54 @@ namespace Netch.Forms.ModeForms
             // 
             // FilenameTextBox
             // 
-            this.FilenameTextBox.Location = new System.Drawing.Point(72, 40);
+            this.FilenameTextBox.Location = new System.Drawing.Point(112, 36);
             this.FilenameTextBox.Name = "FilenameTextBox";
             this.FilenameTextBox.ReadOnly = true;
-            this.FilenameTextBox.Size = new System.Drawing.Size(341, 23);
+            this.FilenameTextBox.Size = new System.Drawing.Size(420, 23);
             this.FilenameTextBox.TabIndex = 3;
             // 
             // ControlButton
             // 
             this.ControlButton.Location = new System.Drawing.Point(424, 40);
+            this.ControlButton.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.ControlButton.Margin = new System.Windows.Forms.Padding(3, 8, 0, 8);
             this.ControlButton.Name = "ControlButton";
-            this.ControlButton.Size = new System.Drawing.Size(75, 23);
+            this.ControlButton.Size = new System.Drawing.Size(96, 32);
             this.ControlButton.TabIndex = 4;
             this.ControlButton.Text = "Save";
-            this.ControlButton.UseVisualStyleBackColor = true;
             this.ControlButton.Click += new System.EventHandler(this.ControlButton_Click);
             // 
             // NamePanel
             // 
-            this.NamePanel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.NamePanel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.NamePanel.Controls.Add(this.RemarkLabel);
             this.NamePanel.Controls.Add(this.RemarkTextBox);
             this.NamePanel.Controls.Add(this.FilenameLabel);
             this.NamePanel.Controls.Add(this.FilenameTextBox);
-            this.NamePanel.Controls.Add(this.ControlButton);
             this.NamePanel.Location = new System.Drawing.Point(208, 3);
+            this.NamePanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.NamePanel.Name = "NamePanel";
-            this.NamePanel.Size = new System.Drawing.Size(512, 72);
+            this.NamePanel.Size = new System.Drawing.Size(560, 64);
             this.NamePanel.TabIndex = 0;
             // 
             // ConfigurationLayoutPanel
             // 
             this.ConfigurationLayoutPanel.ColumnCount = 1;
-            this.ConfigurationLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.ConfigurationLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.ConfigurationLayoutPanel.Controls.Add(this.NamePanel, 0, 0);
             this.ConfigurationLayoutPanel.Controls.Add(this.OptionsGroupBox, 0, 1);
             this.ConfigurationLayoutPanel.Controls.Add(this.RuleTableLayoutPanel, 0, 2);
+
+            this.ConfigurationLayoutPanel.Controls.Add(this.ControlButton, 0, 3);
             this.ConfigurationLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ConfigurationLayoutPanel.Location = new System.Drawing.Point(3, 19);
+            this.ConfigurationLayoutPanel.Padding = new System.Windows.Forms.Padding(16, 16, 16, 8);
             this.ConfigurationLayoutPanel.Name = "ConfigurationLayoutPanel";
-            this.ConfigurationLayoutPanel.RowCount = 3;
-            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.ConfigurationLayoutPanel.RowCount = 4;
+            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.ConfigurationLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
             this.ConfigurationLayoutPanel.Size = new System.Drawing.Size(928, 639);
             this.ConfigurationLayoutPanel.TabIndex = 0;
             // 
@@ -320,18 +336,16 @@ namespace Netch.Forms.ModeForms
             this.ConfigurationGroupBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ConfigurationGroupBox.Location = new System.Drawing.Point(0, 0);
             this.ConfigurationGroupBox.Name = "ConfigurationGroupBox";
-            this.ConfigurationGroupBox.Size = new System.Drawing.Size(934, 661);
+            this.ConfigurationGroupBox.Size = new System.Drawing.Size(760, 600);
             this.ConfigurationGroupBox.TabIndex = 1;
-            this.ConfigurationGroupBox.TabStop = false;
-            this.ConfigurationGroupBox.Text = "Configuration";
             // 
             // RouteForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(934, 661);
+            this.ClientSize = new System.Drawing.Size(760, 600);
             this.Controls.Add(this.ConfigurationGroupBox);
-            this.MinimumSize = new System.Drawing.Size(950, 700);
+            this.MinimumSize = new System.Drawing.Size(776, 480);
             this.Name = "RouteForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Create Route Table Rule";
@@ -376,6 +390,6 @@ namespace Netch.Forms.ModeForms
         private System.Windows.Forms.TableLayoutPanel ConfigurationLayoutPanel;
         private System.Windows.Forms.CheckBox UseCustomDNSCheckBox;
         private System.Windows.Forms.Button ControlButton;
-        private System.Windows.Forms.GroupBox ConfigurationGroupBox;
+        private System.Windows.Forms.Panel ConfigurationGroupBox;
     }
 }

@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SOUI title="Netch · 游戏网络" width="1440" height="900" minsize="1050,695"
+      wndType="appMain" resizable="1" margin="5,5,5,5">
+  <root colorBkgnd="#0E1423">
+    <caption pos="0,0,-0,68" colorBkgnd="#101522">
+      <text pos="24,10,104,58" class="section">Netch</text>
+      <text pos="97,10,202,58" class="muted">游戏网络</text>
+      <button name="nav_games" pos="207,10,308,58" class="nav">我的游戏</button>
+      <button name="nav_nodes" pos="315,10,416,58" class="nav">节点管理</button>
+      <button name="nav_monitor" pos="423,10,524,58" class="nav">连接监测</button>
+      <button name="nav_protocols" pos="531,10,632,58" class="nav">协议能力</button>
+      <button name="nav_settings" pos="639,10,740,58" class="nav">偏好设置</button>
+      <text name="top_state" pos="760,10,-163,58" class="accent">未连接</text>
+      <button name="minimize" pos="-150,10,-106,58" class="nav" tip="最小化">
+        <img pos="|-9,|-9,@18,@18" skin="art_minus" msgTransparent="1"/>
+      </button>
+      <button name="maximize" pos="-103,10,-59,58" class="nav" tip="最大化">
+        <img pos="|-9,|-9,@18,@18" skin="art_maximize" msgTransparent="1"/>
+      </button>
+      <button name="close" pos="-56,10,-12,58" class="nav" skin="btn_window_close" tip="关闭">
+        <img pos="|-9,|-9,@18,@18" skin="art_close" msgTransparent="1"/>
+      </button>
+    </caption>
+
+    <window name="games_page" pos="0,68,-0,-46" colorBkgnd="#121A32">
+      <img pos="0,0,-0,-0" skin="hero_image" msgTransparent="1"/>
+      <text name="game_library" pos="64,29,380,65" class="accent">我的游戏</text>
+      <button name="scan_game" pos="64,70,172,111" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_scan" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">扫描游戏</text>
+      </button>
+      <button name="add_game" pos="182,70,290,111" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_plus" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">手动添加</text>
+      </button>
+      <button name="remove_game" pos="300,70,373,111" class="remove">移除</button>
+      <edit name="game_search" pos="-352,29,-49,73" class="field" notifyChange="1" cueText="搜索已添加的游戏"/>
+
+      <window name="game_identity" pos="64,-280,-320,@112">
+        <text name="game_name" pos="0,0,-0,65" class="headline">准备你的游戏库</text>
+        <text name="game_context" pos="2,66,-0,102" class="label"/>
+      </window>
+      <window name="game_connecting" pos="64,-227,546,-158" skin="hero_status" show="0">
+        <text name="game_phase" pos="17,4,-18,32" class="accent"/>
+        <text name="game_phase_detail" pos="17,33,-18,63" class="muted"/>
+      </window>
+      <window name="game_metrics" pos="64,-234,632,-157" layout="hbox" interval="14" show="0">
+        <window size="0,77" weight="1">
+          <text name="home_rtt" pos="0,0,-0,46" class="number">—</text>
+          <text pos="0,46,-0,72" class="muted">UDP 探测延迟</text>
+        </window>
+        <window size="0,77" weight="1">
+          <text name="home_loss" pos="0,0,-0,46" class="number">—</text>
+          <text pos="0,46,-0,72" class="muted">UDP 探测丢包</text>
+        </window>
+        <window size="0,77" weight="1">
+          <text name="home_traffic" pos="0,0,-0,46" class="number">—</text>
+          <text pos="0,46,-0,72" class="muted">累计流量</text>
+        </window>
+      </window>
+      <button name="accelerate" pos="64,-140,248,-84" class="hero_action" tip="开始加速">
+        <window pos="12,12,44,44" skin="hero_icon" msgTransparent="1">
+          <img name="accelerate_icon" pos="6,6,-6,-6" skin="art_bolt" msgTransparent="1"/>
+        </window>
+        <text name="accelerate_label" pos="49,0,-17,-0" class="hero_button_text" msgTransparent="1">开始加速</text>
+      </button>
+      <button name="select_node" pos="262,-140,385,-84" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_nodes" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">选择节点</text>
+      </button>
+      <button name="game_route" pos="399,-140,522,-84" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_sliders" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">加速规则</text>
+      </button>
+      <button name="home_monitor" pos="262,-140,404,-84" class="quiet" show="0">
+        <img pos="10,|-8,@16,@16" skin="art_pulse" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">查看连接</text>
+      </button>
+      <text name="home_elapsed" pos="422,-140,573,-84" class="accent" show="0"/>
+      <window name="game_tools" pos="-301,96,-49,337" skin="hero_tools" show="0">
+        <text pos="18,10,-16,48" class="section">连接工具</text>
+        <button name="tool_monitor" pos="17,61,-17,105" class="quiet">
+          <img pos="10,|-8,@16,@16" skin="art_pulse" msgTransparent="1"/>
+          <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">连接监测</text>
+        </button>
+        <button name="tool_nodes" pos="17,113,-17,157" class="quiet">
+          <img pos="10,|-8,@16,@16" skin="art_nodes" msgTransparent="1"/>
+          <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">节点管理</text>
+        </button>
+        <button name="tool_settings" pos="17,165,-17,209" class="quiet">
+          <img pos="10,|-8,@16,@16" skin="art_sliders" msgTransparent="1"/>
+          <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">加速规则</text>
+        </button>
+      </window>
+
+      <window pos="|-408,-74,@816,@65" skin="dock">
+        <button name="game_prev" pos="12,10,54,55" class="dock_action" tip="上一组游戏">
+          <img pos="|-9,|-9,@18,@18" skin="art_previous" msgTransparent="1"/>
+        </button>
+        <window pos="65,7,-117,58" layout="hbox" interval="8">
+          <button name="game_0" size="0,51" weight="1" class="dock_action">
+            <text name="game_source_0" pos="2,1,-2,29" class="dock_mark" msgTransparent="1"/>
+            <text name="game_title_0" pos="4,29,-4,49" class="dock_caption" msgTransparent="1"/>
+          </button>
+          <button name="game_1" size="0,51" weight="1" class="dock_action">
+            <text name="game_source_1" pos="2,1,-2,29" class="dock_mark" msgTransparent="1"/>
+            <text name="game_title_1" pos="4,29,-4,49" class="dock_caption" msgTransparent="1"/>
+          </button>
+          <button name="game_2" size="0,51" weight="1" class="dock_action">
+            <text name="game_source_2" pos="2,1,-2,29" class="dock_mark" msgTransparent="1"/>
+            <text name="game_title_2" pos="4,29,-4,49" class="dock_caption" msgTransparent="1"/>
+          </button>
+          <button name="game_3" size="0,51" weight="1" class="dock_action">
+            <text name="game_source_3" pos="2,1,-2,29" class="dock_mark" msgTransparent="1"/>
+            <text name="game_title_3" pos="4,29,-4,49" class="dock_caption" msgTransparent="1"/>
+          </button>
+          <button name="game_4" size="0,51" weight="1" class="dock_action">
+            <text name="game_source_4" pos="2,1,-2,29" class="dock_mark" msgTransparent="1"/>
+            <text name="game_title_4" pos="4,29,-4,49" class="dock_caption" msgTransparent="1"/>
+          </button>
+          <button name="game_5" size="0,51" weight="1" class="dock_action">
+            <text name="game_source_5" pos="2,1,-2,29" class="dock_mark" msgTransparent="1"/>
+            <text name="game_title_5" pos="4,29,-4,49" class="dock_caption" msgTransparent="1"/>
+          </button>
+        </window>
+        <text name="games_empty" pos="75,10,-123,55" class="muted" msgTransparent="1">扫描电脑上的游戏，或手动添加游戏主程序</text>
+        <button name="game_next" pos="-105,10,-63,55" class="dock_action" tip="下一组游戏">
+          <img pos="|-9,|-9,@18,@18" skin="art_next" msgTransparent="1"/>
+        </button>
+        <button name="dock_add" pos="-54,10,-12,55" class="action" tip="手动添加游戏">
+          <img pos="|-9,|-9,@18,@18" skin="art_plus" msgTransparent="1"/>
+        </button>
+      </window>
+    </window>
+
+    <window name="nodes_page" pos="0,68,-0,-46" show="0">
+      <text pos="30,14,315,57" class="title">节点管理</text>
+      <button name="add_subscription" pos="30,71,133,109" class="action">
+        <img pos="10,|-8,@16,@16" skin="art_plus" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">添加订阅</text>
+      </button>
+      <button name="paste_nodes" pos="143,71,245,109" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_clipboard" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">粘贴节点</text>
+      </button>
+      <button name="import_file" pos="255,71,352,109" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_file" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">导入文件</text>
+      </button>
+      <edit name="node_search" pos="370,71,-270,109" class="field" notifyChange="1" cueText="搜索节点名称、分组或协议"/>
+      <button name="test_all" pos="-256,71,-150,109" class="quiet">
+        <img pos="10,|-8,@16,@16" skin="art_pulse" msgTransparent="1"/>
+        <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">测试列表</text>
+      </button>
+      <button name="optimize" pos="-140,71,-30,109" class="quiet">优选节点</button>
+      <window pos="30,125,271,-52" skin="panel">
+        <text pos="16,8,-16,40" class="section">订阅分组</text>
+        <listbox name="groups" pos="12,49,-12,-112" itemHeight="42" margin="8,0,8,0" text-x="8" hotTrack="1" colorItemHotBkgnd="#24314D"
+                 colorText="#BBC6DF" colorSelText="#FFFFFF" colorItemBkgnd="#171F33" colorItemSelBkgnd="#39416C"/>
+        <text name="group_usage" pos="16,-107,-14,-79" class="muted"/>
+        <text name="group_expiry" pos="16,-80,-14,-51" class="muted"/>
+        <button name="refresh_group" pos="14,-44,113,-10" class="quiet">更新订阅</button>
+        <button name="remove_group" pos="125,-44,-14,-10" class="remove">移除分组</button>
+      </window>
+      <window pos="285,125,-30,-52" skin="panel">
+        <text name="node_count" pos="16,8,-16,40" class="section">节点列表</text>
+        <listctrl name="nodes" pos="11,48,-11,-94" itemHeight="44" headerHeight="38" hotTrack="1" text-x="10"
+                  colorText="#DDE6FC" colorSelText="#F2EDFF" colorItemBkgnd="#171F33" colorItemBkgnd2="#1A2338"
+                  colorItemHotBkgnd="#24314D" colorItemSelBkgnd="#37375E">
+          <headerStyle align="left" itemSkin="table_header" colorBkgnd="#202A42" colorText="#A3B0CD" fixWidth="1" sortHeader="0" itemSwapEnable="0">
+            <items>
+              <item width="205" weight="1">　节点名称</item>
+              <item width="152">　协议</item>
+              <item width="173">　分组</item>
+              <item width="126">　真实延迟</item>
+            </items>
+          </headerStyle>
+        </listctrl>
+        <text name="nodes_empty" pos="23,99,-20,134" class="muted" msgTransparent="1"/>
+        <text name="node_info" pos="15,-83,-16,-55" class="muted"/>
+        <button name="test_node" pos="15,-44,113,-10" class="quiet">测试连接</button>
+        <button name="connect_node" pos="-158,-44,-15,-10" class="action">连接节点</button>
+      </window>
+      <text name="node_status" pos="31,-46,-29,-12" class="muted"/>
+    </window>
+
+    <window name="monitor_page" pos="0,68,-0,-46" show="0">
+      <text pos="30,14,310,57" class="title">连接监测</text>
+      <window pos="30,71,-30,193" layout="hbox" interval="12">
+        <window size="0,-1" weight="1" skin="panel">
+          <text pos="18,15,-12,45" class="muted">UDP 探测延迟</text>
+          <text name="rtt" pos="18,43,-12,87" class="number">—</text>
+          <text name="rtt_note" pos="18,85,-12,110" class="muted"/>
+        </window>
+        <window size="0,-1" weight="1" skin="panel">
+          <text pos="18,15,-12,45" class="muted">UDP 探测丢包</text>
+          <text name="loss" pos="18,43,-12,87" class="number">—</text>
+          <text name="loss_note" pos="18,85,-12,110" class="muted"/>
+        </window>
+        <window size="0,-1" weight="1" skin="panel">
+          <text pos="18,15,-12,45" class="muted">STUN 出口映射</text>
+          <text name="mapping" pos="18,43,-12,87" class="section">—</text>
+          <text pos="18,85,-12,110" class="muted">STUN 返回的公网地址与端口</text>
+        </window>
+        <window size="0,-1" weight="1" skin="panel">
+          <text pos="18,15,-12,45" class="muted">UDP 优先转发</text>
+          <text name="priority" pos="18,43,-12,87" class="number">—</text>
+          <text pos="18,85,-12,110" class="muted">已发往本地代理</text>
+        </window>
+      </window>
+      <window pos="30,205,-30,289" skin="panel">
+        <text name="rate" pos="18,9,-16,42" class="section"/>
+        <text name="traffic" pos="18,44,-16,75" class="muted"/>
+      </window>
+      <window pos="30,302,-30,-20" skin="panel">
+        <text pos="18,8,-16,41" class="section">连接事件</text>
+        <listbox name="events" pos="11,44,-11,-13" itemHeight="31" margin="8,0,8,0"
+                 colorText="#BBC6DF" colorSelText="#FFFFFF" colorItemBkgnd="#171F33" colorItemSelBkgnd="#39416C"/>
+        <text name="events_empty" pos="21,50,-20,83" class="muted" msgTransparent="1">暂无连接事件</text>
+      </window>
+    </window>
+
+    <window name="protocols_page" pos="0,68,-0,-46" show="0">
+      <text pos="30,14,310,57" class="title">协议能力</text>
+      <window pos="30,71,-30,-20" skin="panel">
+        <listbox name="protocols" pos="12,12,-12,-12" itemHeight="40" margin="8,0,8,0"
+                 colorText="#BBC6DF" colorSelText="#FFFFFF" colorItemBkgnd="#171F33" colorItemSelBkgnd="#39416C"/>
+      </window>
+    </window>
+
+    <window name="settings_page" pos="0,68,-0,-46" show="0">
+      <text pos="30,14,310,57" class="title">偏好设置</text>
+      <window pos="30,71,-30,182" skin="panel">
+        <text pos="20,11,320,48" class="section">sing-box 核心</text>
+        <text name="core_path" pos="20,58,-160,97" class="muted"/>
+        <button name="choose_core" pos="-143,56,-17,96" class="quiet">
+          <img pos="10,|-8,@16,@16" skin="art_file" msgTransparent="1"/>
+          <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">选择核心</text>
+        </button>
+      </window>
+      <window pos="30,196,-30,307" skin="panel">
+        <text pos="20,11,320,48" class="section">真实连接测速地址</text>
+        <edit name="latency_target" pos="20,57,-160,97" class="field"/>
+        <button name="save_target" pos="-143,56,-17,96" class="quiet">
+          <img pos="10,|-8,@16,@16" skin="art_check" msgTransparent="1"/>
+          <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">保存地址</text>
+        </button>
+      </window>
+      <text name="settings_feedback" pos="207,490,-30,534" class="muted"/>
+      <window pos="30,321,-30,476" skin="panel">
+        <text pos="20,11,320,48" class="section">游戏规则与关联进程</text>
+        <text name="route_name" pos="20,50,-16,82" class="muted"/>
+        <button name="import_route" pos="20,93,140,134" class="quiet">
+          <img pos="10,|-8,@16,@16" skin="art_file" msgTransparent="1"/>
+          <text name="button_label" pos="28,0,-5,-0" class="icon_button_label" msgTransparent="1">导入规则</text>
+        </button>
+        <button name="clear_route" pos="150,93,270,134" class="quiet">恢复默认</button>
+        <button name="prefer_rules" pos="280,93,449,134" class="quiet"/>
+        <button name="platforms" pos="459,93,628,134" class="quiet"/>
+      </window>
+      <button name="legacy" pos="30,490,190,534" class="quiet">打开经典客户端</button>
+    </window>
+
+    <window pos="0,-46,-0,-0" colorBkgnd="#101522">
+      <text name="status" pos="24,0,-23,-0" class="muted"/>
+    </window>
+
+    <window name="dialog_shade" pos="0,68,-0,-0" skin="overlay" show="0">
+      <window name="dialog_panel" pos="|-278,|-177,@556,@354" skin="panel">
+        <text name="dialog_title" pos="24,18,-25,58" class="title"/>
+        <text name="dialog_hint" pos="24,66,-25,100" class="muted"/>
+        <text name="dialog_error" pos="24,-70,-227,-24" class="error"/>
+        <edit name="dialog_name" pos="24,110,-24,150" class="field" cueText="分组名称（选填）"/>
+        <edit name="dialog_input" pos="24,162,-24,202" class="field" cueText="订阅 URL"/>
+        <edit name="dialog_ua" pos="24,214,-24,254" class="field" cueText="User-Agent（选填）"/>
+        <edit name="dialog_links" pos="24,110,-24,257" multiLines="1" wantReturn="1" autoVscroll="1" vscrollBar="1"
+              class="field" cueText="vmess://…   hy2://…   vless://…"/>
+        <button name="dialog_cancel" pos="-221,-69,-126,-24" class="quiet">取消</button>
+        <button name="dialog_accept" pos="-115,-69,-24,-24" class="action">导入</button>
+      </window>
+    </window>
+  </root>
+</SOUI>

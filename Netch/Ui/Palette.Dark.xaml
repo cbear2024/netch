@@ -1,0 +1,136 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Obsidian Cyber & Emerald Dark Theme -->
+    <Color x:Key="AccentColor">#6366F1</Color>
+    <Color x:Key="ShadowColor">#000000</Color>
+
+    <!-- Canvas & Surface Hierarchy -->
+    <SolidColorBrush x:Key="Bg" Color="#070B13" />
+    <SolidColorBrush x:Key="NavBg" Color="#0A0F1C" />
+    <SolidColorBrush x:Key="TitleBarBg" Color="#080D18" />
+    <SolidColorBrush x:Key="Layer1" Color="#101828" />
+    <SolidColorBrush x:Key="Layer2" Color="#162136" />
+    <SolidColorBrush x:Key="Layer3" Color="#1E2C46" />
+    <SolidColorBrush x:Key="LayerHover" Color="#1F2E49" />
+    <SolidColorBrush x:Key="LayerPressed" Color="#141E30" />
+    <SolidColorBrush x:Key="ModalBackdrop" Color="#C004070D" />
+
+    <!-- Borders & Specular Highlights -->
+    <SolidColorBrush x:Key="Stroke" Color="#1C273B" />
+    <SolidColorBrush x:Key="StrokeStrong" Color="#31415D" />
+    <LinearGradientBrush x:Key="CardStroke" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#2D3E5B" Offset="0" />
+        <GradientStop Color="#182234" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HeroStroke" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#6366F1" Offset="0" />
+        <GradientStop Color="#243552" Offset="0.45" />
+        <GradientStop Color="#1B263B" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HeroStrokeConnected" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#10B981" Offset="0" />
+        <GradientStop Color="#06B6D4" Offset="0.45" />
+        <GradientStop Color="#1E3A4C" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Typography & Iconography -->
+    <SolidColorBrush x:Key="Text1" Color="#F8FAFC" />
+    <SolidColorBrush x:Key="Text2" Color="#94A3B8" />
+    <SolidColorBrush x:Key="Text3" Color="#64748B" />
+    <SolidColorBrush x:Key="IconMuted" Color="#8496B0" />
+
+    <!-- Primary Accent (Electric Indigo -> Royal Blue -> Cyan) -->
+    <SolidColorBrush x:Key="Accent" Color="#6366F1" />
+    <SolidColorBrush x:Key="AccentSecondary" Color="#06B6D4" />
+    <SolidColorBrush x:Key="AccentHover" Color="#818CF8" />
+    <SolidColorBrush x:Key="AccentPressed" Color="#4F46E5" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#1D1B4B" />
+    <SolidColorBrush x:Key="AccentSoftHover" Color="#2C286D" />
+    <SolidColorBrush x:Key="AccentBorder" Color="#6366F1" />
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+
+    <!-- Semantic Status Tokens -->
+    <SolidColorBrush x:Key="Success" Color="#10B981" />
+    <SolidColorBrush x:Key="SuccessSoft" Color="#062F24" />
+    <SolidColorBrush x:Key="SuccessBorder" Color="#10B981" />
+    <SolidColorBrush x:Key="Warning" Color="#F59E0B" />
+    <SolidColorBrush x:Key="WarningSoft" Color="#382506" />
+    <SolidColorBrush x:Key="WarningBorder" Color="#D97706" />
+    <SolidColorBrush x:Key="Danger" Color="#F43F5E" />
+    <SolidColorBrush x:Key="DangerSoft" Color="#3B101B" />
+    <SolidColorBrush x:Key="DangerBorder" Color="#E11D48" />
+
+    <!-- Interactive State Overlays -->
+    <SolidColorBrush x:Key="HoverLayer" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="PressLayer" Color="#28000000" />
+    <SolidColorBrush x:Key="CloseHoverBg" Color="#E11D48" />
+
+    <!-- Terminal Surface -->
+    <SolidColorBrush x:Key="TermBg" Color="#050810" />
+    <SolidColorBrush x:Key="TermText" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="TermMuted" Color="#64748B" />
+    <SolidColorBrush x:Key="TermStroke" Color="#1B263B" />
+
+    <!-- Signature Gradients & Ambient Glows (GPU-native, zero shader stutter) -->
+    <RadialGradientBrush x:Key="WorkspaceAura" Center="0.15,0.0" GradientOrigin="0.15,0.0" RadiusX="0.7" RadiusY="0.55">
+        <GradientStop Color="#146366F1" Offset="0" />
+        <GradientStop Color="#0606B6D4" Offset="0.5" />
+        <GradientStop Color="#00070B13" Offset="1" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#6366F1" Offset="0" />
+        <GradientStop Color="#3B82F6" Offset="0.55" />
+        <GradientStop Color="#06B6D4" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ConnectedGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#10B981" Offset="0" />
+        <GradientStop Color="#059669" Offset="0.55" />
+        <GradientStop Color="#06B6D4" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="HeroSurface" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#131D33" Offset="0" />
+        <GradientStop Color="#0F1728" Offset="0.6" />
+        <GradientStop Color="#0C1220" Offset="1" />
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="HeroGlowOff" Center="0.86,0.5" GradientOrigin="0.86,0.5" RadiusX="0.52" RadiusY="0.88">
+        <GradientStop Color="#266366F1" Offset="0" />
+        <GradientStop Color="#0A3B82F6" Offset="0.55" />
+        <GradientStop Color="#006366F1" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="HeroGlowBusy" Center="0.86,0.5" GradientOrigin="0.86,0.5" RadiusX="0.55" RadiusY="0.9">
+        <GradientStop Color="#3838BDF8" Offset="0" />
+        <GradientStop Color="#126366F1" Offset="0.5" />
+        <GradientStop Color="#0038BDF8" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="HeroGlowOn" Center="0.86,0.5" GradientOrigin="0.86,0.5" RadiusX="0.55" RadiusY="0.92">
+        <GradientStop Color="#3810B981" Offset="0" />
+        <GradientStop Color="#1606B6D4" Offset="0.48" />
+        <GradientStop Color="#0010B981" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="OrbGlowIdle" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#336366F1" Offset="0" />
+        <GradientStop Color="#006366F1" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="OrbGlowOn" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#5510B981" Offset="0" />
+        <GradientStop Color="#1A06B6D4" Offset="0.65" />
+        <GradientStop Color="#0010B981" Offset="1" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="ChartFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#666366F1" Offset="0" />
+        <GradientStop Color="#1806B6D4" Offset="0.65" />
+        <GradientStop Color="#0006B6D4" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ChartStroke" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#818CF8" Offset="0" />
+        <GradientStop Color="#38BDF8" Offset="0.55" />
+        <GradientStop Color="#10B981" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BrandGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#818CF8" Offset="0" />
+        <GradientStop Color="#38BDF8" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Shadows (reserved for static floating overlays: modals, context menus, tooltips) -->
+    <DropShadowEffect x:Key="PopupShadow" Color="#000000" BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.6" />
+</ResourceDictionary>
